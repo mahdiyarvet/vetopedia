@@ -41,7 +41,7 @@ export function PhotoCard({item}:{item:Item}){
 }
 export function Result({item}:{item:Item}){
   const Icon=symbols[item.kind]
-  const external=['reference','system'].includes(item.kind)
+  const external=!linkProps(item).href.startsWith('#')
   return <article className="result"><a {...linkProps(item)}>
     {item.picture?<img alt="" loading="lazy" src={photo(item)}/>:<span className="type-icon"><Icon size={24}/></span>}
     <div><small>{kinds[item.kind]} · {item.category}{item.pdf?' · PDF':''}</small>

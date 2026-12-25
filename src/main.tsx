@@ -10,6 +10,7 @@ import './pages.css'
 import './mobile.css'
 const Detail=lazy(()=>import('./Details'))
 const Credits=lazy(()=>import('./Credits'))
+const VetRef=lazy(()=>import('./VetRef'))
 
 function routeInfo(){
   const [path,query]=location.hash.slice(2).split('?')
@@ -21,6 +22,7 @@ function Route({path,start}:ReturnType<typeof routeInfo>){
   if(path==='about')return <About/>
   if(path==='credits')return <Credits/>
   if(path==='tools')return <Tools/>
+  if(path==='vetref')return <VetRef/>
   if(path==='saved'||isCollection(path))return <Browse path={path} start={start}/>
   const item=lookup.get(path)
   if(item&&item.kind!=='reference'&&item.kind!=='system')return <Detail item={item}/>

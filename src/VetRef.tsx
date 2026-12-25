@@ -1,0 +1,77 @@
+import {useEffect} from 'react'
+import {BookOpen, Check, ChevronLeft, CircleHelp, Download, FilePlus2, Minus, MessageSquareText, ShieldAlert, Tag} from 'lucide-react'
+import {SectionTitle} from './ui'
+import './vetref.css'
+
+// An empty value shows "به‌زودی" on the page.
+const prices={base:'',pro:''}
+const buy={text:'',url:''}
+
+const download='https://app.vetopedia.ir/download'
+const steps=[
+  {icon:FilePlus2,title:'کتاب‌هایتان را اضافه کنید',text:'فایل PDF کتاب‌ها را از کامپیوترتان انتخاب کنید. برنامه آن‌ها را یک بار می‌خواند و از آن به بعد آماده است.'},
+  {icon:MessageSquareText,title:'سؤالتان را بنویسید',text:'فارسی یا انگلیسی، همان‌طور که حرف می‌زنید. برنامه نام گونه و مشکل را به انگلیسی هم جست‌وجو می‌کند.'},
+  {icon:BookOpen,title:'صفحهٔ کتاب را ببینید',text:'متن خود کتاب با نام کتاب و شمارهٔ صفحه می‌آید. با یک کلیک تصویر همان صفحه هم باز می‌شود.'}
+]
+const plans:{key:keyof typeof prices,name:string,line:string,has:string[],not?:string}[]=[
+  {key:'base',name:'پایه',line:'جست‌وجو در متن کتاب‌ها',has:['تا ۵ گیگابایت کتاب','جست‌وجوی فارسی و انگلیسی، بدون اینترنت','پروندهٔ حیوان: مطالب هر گونه، دسته‌بندی‌شده','روی ۲ کامپیوتر'],not:'بدون پاسخ هوش مصنوعی'},
+  {key:'pro',name:'حرفه‌ای',line:'جست‌وجو و پاسخ هوش مصنوعی',has:['همهٔ امکانات اشتراک پایه','تا ۱۰ گیگابایت کتاب','تا ۵۰ پاسخ هوش مصنوعی در هر ۳۰ روز','خلاصه از متن کتاب‌های خودتان، با شمارهٔ صفحه','روی ۲ کامپیوتر']}
+]
+const questions=[
+  ['برنامه خودش کتاب دارد؟','نه. کتاب‌ها را خودتان اضافه می‌کنید و باید حق استفاده از آن‌ها را داشته باشید.'],
+  ['کتاب‌هایم کجا نگه‌داری می‌شوند؟','روی کامپیوتر خودتان. جست‌وجو هم همان‌جا انجام می‌شود. فقط وقتی از هوش مصنوعی می‌پرسید، سؤال شما و بخش‌های مرتبط از متن کتاب برای آماده شدن پاسخ از راه اینترنت فرستاده می‌شود.'],
+  ['همیشه اینترنت لازم است؟','برای ورود و پاسخ هوش مصنوعی بله، برای جست‌وجو نه. برنامه دست‌کم هر ۳۰ روز یک بار باید به اینترنت وصل شود تا اشتراک را بررسی کند.'],
+  ['کتاب اسکن‌شده را هم می‌خواند؟','فعلاً نه. اگر بتوانید در فایل PDF متن را انتخاب و کپی کنید، برنامه آن را می‌خواند. صفحه‌ای که فقط عکس است جست‌وجو نمی‌شود.'],
+  ['چرا ویندوز هنگام نصب هشدار می‌دهد؟','فایل نصب هنوز امضای دیجیتال ندارد و ویندوز برای چنین فایل‌هایی هشدار نشان می‌دهد. فایل را فقط از همین صفحه بگیرید.'],
+  ['روی موبایل یا مک هم کار می‌کند؟','نه. فعلاً فقط روی ویندوز ۱۰ و ۱۱ (۶۴ بیتی) نصب می‌شود.']
+]
+
+export default function VetRef(){
+  useEffect(()=>{document.title='VetRef Pro، جست‌وجو در کتاب‌های خودتان | وتوپدیا'},[])
+  const toPlans=()=>document.getElementById('plans')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})
+  return <div className="wrap page vetref">
+    <nav className="crumb" aria-label="مسیر صفحه"><a href="#/">خانه</a><ChevronLeft size={15}/><a href="#/systems">سامانه‌ها</a><ChevronLeft size={15}/><span>VetRef Pro</span></nav>
+    <section className="vr-top">
+      <div>
+        <div className="eyebrow">VetRef Pro، برنامهٔ ویندوز برای دامپزشکان</div>
+        <h1>جواب را در کتاب‌های خودتان پیدا کنید</h1>
+        <p>کتاب‌های PDF خود را اضافه کنید و سؤالتان را فارسی یا انگلیسی بنویسید. برنامه متن خود کتاب را با نام کتاب و شمارهٔ صفحه نشان می‌دهد.</p>
+        <div className="buttons">
+          <a className="primary" href={download}><Download size={18}/>دانلود برای ویندوز</a>
+          <button className="outline" onClick={toPlans}>مقایسهٔ اشتراک‌ها</button>
+        </div>
+        <small>۱۵۳ مگابایت، ویندوز ۱۰ و ۱۱. برای ورود به برنامه اشتراک لازم است.</small>
+      </div>
+      <figure>
+        {['light','dark'].map(look=><a key={look} className={'vr-'+look} href={`/vetref/search-${look}.webp`} target="_blank" rel="noreferrer">
+          <img src={`/vetref/search-${look}.webp`} width="1680" height="1010" loading="lazy" alt="جست‌وجوی «خرگوشم غذا نمی‌خوره» در VetRef Pro و صفحه‌ای از کتاب که پیدا شده است"/></a>)}
+        <figcaption>نمای واقعی برنامه با یک کتاب نمونه</figcaption>
+      </figure>
+    </section>
+
+    <section className="subsection">
+      <SectionTitle title="چطور کار می‌کند" icon={BookOpen}/>
+      <ol className="vr-steps">{steps.map(({icon:Icon,title,text})=><li key={title}><span className="type-icon"><Icon size={24}/></span><h3>{title}</h3><p>{text}</p></li>)}</ol>
+    </section>
+
+    <section className="subsection" id="plans">
+      <SectionTitle title="اشتراک‌ها" icon={Tag}/>
+      <div className="vr-plans">{plans.map(p=><article key={p.key} className={'vr-'+p.key}>
+        <h3>{p.name}</h3><p>{p.line}</p>
+        <strong className={prices[p.key]?'':'soon'}>{prices[p.key]||'قیمت به‌زودی اعلام می‌شود'}</strong>
+        <ul>{p.has.map(x=><li key={x}><Check size={18}/>{x}</li>)}{p.not&&<li className="not"><Minus size={18}/>{p.not}</li>}</ul>
+      </article>)}</div>
+      <div className="vr-buy">
+        <div><h3>خرید اشتراک</h3><p>بعد از خرید، نام کاربری و رمز می‌گیرید و با آن وارد برنامه می‌شوید.</p></div>
+        {buy.url?<a className="primary" href={buy.url} target="_blank" rel="noreferrer">{buy.text}</a>:<span className="soon">راه خرید به‌زودی اعلام می‌شود</span>}
+      </div>
+    </section>
+
+    <section className="subsection">
+      <SectionTitle title="پرسش‌های رایج" icon={CircleHelp}/>
+      <div className="vr-questions">{questions.map(([q,a])=><details key={q}><summary>{q}<ChevronLeft size={18}/></summary><p>{a}</p></details>)}</div>
+    </section>
+    <div className="warning vr-note"><ShieldAlert size={20}/><div>VetRef Pro ابزار پیدا کردن مطلب در کتاب است و جای نظر دامپزشک را نمی‌گیرد. دوز و پاسخ هوش مصنوعی را همیشه با صفحهٔ کتاب مقایسه کنید.</div></div>
+    <p className="source">VetRef Pro نرم‌افزار آزاد با مجوز AGPL نسخهٔ ۳ است و کد آن از داخل برنامه، صفحهٔ «حساب»، گرفته می‌شود.</p>
+  </div>
+}

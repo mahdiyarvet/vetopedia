@@ -9,7 +9,7 @@ const links=[
   {label:'بانک داروها',to:'drugs'},
   {label:'ابزارهای بالینی',to:'tools',sub:[['همه ابزارها','tools'],['محاسبه دوز دارو','calc/dose'],['سرعت انفوزیون','calc/infusion'],['تغییر وزن','calc/weight'],['تبدیل واحدها','calc/convert']]},
   {label:'کتابخانه',to:'library'},
-  {label:'سامانه‌ها',to:'systems'},
+  {label:'سامانه‌ها',to:'systems',sub:[['همه سامانه‌ها','systems'],['VetRef Pro','vetref']]},
   {label:'درباره وتوپدیا',to:'about'}
 ]
 export function Header({path}:{path:string}){
