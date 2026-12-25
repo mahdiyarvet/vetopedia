@@ -1,0 +1,890 @@
+{
+  "goldfinch-3.jpg": {
+    "artist": "Alexis Lours",
+    "title": "File:European Goldfinch Saint-Jean-de-Monts.jpg",
+    "license": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:European_Goldfinch_Saint-Jean-de-Monts.jpg"
+  },
+  "boa-constrictor-1.jpg": {
+    "artist": "Photograph by Mike Peel (www.mikepeel.net).",
+    "title": "File:Instituto Butantan, Boa constrictor 2018 02.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Instituto_Butantan%2C_Boa_constrictor_2018_02.jpg"
+  },
+  "canary-3.jpg": {
+    "artist": "3268zauber",
+    "title": "File:Kanarienvogel grün.JPG",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Kanarienvogel_gr%C3%BCn.JPG"
+  },
+  "backyard-chicken-2.jpg": {
+    "artist": "Bernard Spragg. NZ from Christchurch, New Zealand",
+    "title": "File:Just a barnyard hen. (Gallus gallus domesticus) (11177385473).jpg",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Just_a_barnyard_hen._(Gallus_gallus_domesticus)_(11177385473).jpg"
+  },
+  "bearded-dragon-1.jpg": {
+    "artist": "jjron",
+    "title": "File:Eastern-Bearded-Dragon-2.2,-Vic,-3.1.2008.jpg",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Eastern-Bearded-Dragon-2.2%2C-Vic%2C-3.1.2008.jpg"
+  },
+  "sulcata-tortoise-1.jpg": {
+    "artist": "H. Zell",
+    "title": "File:Centrochelys sulcata - Maroparque 01.jpg",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Centrochelys_sulcata_-_Maroparque_01.jpg"
+  },
+  "pionus-1.jpg": {
+    "artist": "Ricardo Sánchez",
+    "title": "File:Pionus menstruus -Peru -flying-8.jpg",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Pionus_menstruus_-Peru_-flying-8.jpg"
+  },
+  "budgerigar-1.jpg": {
+    "artist": "JJ Harrison",
+    "title": "File:Budgerigar- Mount Hope.jpg",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Budgerigar-_Mount_Hope.jpg"
+  },
+  "goldfinch-1.jpg": {
+    "artist": "Isiwal",
+    "title": "File:Stieglitz Carduelis carduelis male a.jpg",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Stieglitz_Carduelis_carduelis_male_a.jpg"
+  },
+  "leopard-gecko-2.jpg": {
+    "artist": "Christian von Faber-Castell",
+    "title": "File:EUBLEPHARIS-MACULARIUS Leopard-Gecko Leopardgecko 201705276007.jpg",
+    "license": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:EUBLEPHARIS-MACULARIUS_Leopard-Gecko_Leopardgecko_201705276007.jpg"
+  },
+  "ferret-2.jpg": {
+    "artist": "KoS",
+    "title": "File:Salon agriculture 2009 - furet recentre.jpg",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Salon_agriculture_2009_-_furet_recentre.jpg"
+  },
+  "hermanns-tortoise-1.jpg": {
+    "artist": "Björn S.",
+    "title": "File:Hermann's tortoise - Testudo hermanni hermanni - panoramio.jpg",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Hermann's_tortoise_-_Testudo_hermanni_hermanni_-_panoramio.jpg"
+  },
+  "tegu-1.jpg": {
+    "artist": "Bernard DUPONT from FRANCE",
+    "title": "File:Argentine Black and White Tegu (Salvator merianae) female - Flickr - berniedup.jpg",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Argentine_Black_and_White_Tegu_(Salvator_merianae)_female_-_Flickr_-_berniedup.jpg"
+  },
+  "pet-dove-3.jpg": {
+    "artist": "Joe Mabel",
+    "title": "File:White Barbary Dove 01.jpg",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:White_Barbary_Dove_01.jpg"
+  },
+  "cockatiel-2.jpg": {
+    "artist": "Jim  Bendon from Karratha, Australia",
+    "title": "File:Nymphicus hollandicus Karratha 3.jpg",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Nymphicus_hollandicus_Karratha_3.jpg"
+  },
+  "rabbit-2.jpg": {
+    "artist": "Paul Korecky",
+    "title": "File:2017-10-01 AT Wien 13 Hietzing, Tiergarten Schönbrunn, Oryctolagus cuniculus f. domesticus (46232385901).jpg",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:2017-10-01_AT_Wien_13_Hietzing%2C_Tiergarten_Sch%C3%B6nbrunn%2C_Oryctolagus_cuniculus_f._domesticus_(46232385901).jpg"
+  },
+  "lovebird-1.jpg": {
+    "artist": "Peter Békési",
+    "title": "File:Agapornis roseicollis- Peach-faced Lovebird and yellow mutant.jpg",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Agapornis_roseicollis-_Peach-faced_Lovebird_and_yellow_mutant.jpg"
+  },
+  "rabbit-3.jpg": {
+    "artist": "Paul Korecky",
+    "title": "File:2017-08-19 AT Wien 13 Hietzing, Tiergarten Schönbrunn, Oryctolagus cuniculus f. domesticus (48273311237).jpg",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:2017-08-19_AT_Wien_13_Hietzing%2C_Tiergarten_Sch%C3%B6nbrunn%2C_Oryctolagus_cuniculus_f._domesticus_(48273311237).jpg"
+  },
+  "budgerigar-2.jpg": {
+    "artist": "Carlos Valenzuela",
+    "title": "File:Melopsittacus undulatus mex180102.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Melopsittacus_undulatus_mex180102.jpg"
+  },
+  "corn-snake-1.jpg": {
+    "artist": "John Stone (talk)",
+    "title": "File:Hatchling Corn Snake Being Handled.jpg",
+    "license": "CC BY 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Hatchling_Corn_Snake_Being_Handled.jpg"
+  },
+  "eclectus-3.jpg": {
+    "artist": "Drcbrothephotographer",
+    "title": "File:Mollucan eclectus hen in South Korea (1).jpg",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Mollucan_eclectus_hen_in_South_Korea_(1).jpg"
+  },
+  "red-eared-slider-2.jpg": {
+    "artist": "Bernard DUPONT from FRANCE",
+    "title": "File:Red-eared Slider Turtle (Trachemys scripta elegans) (26291945690).jpg",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Red-eared_Slider_Turtle_(Trachemys_scripta_elegans)_(26291945690).jpg"
+  },
+  "ball-python-2.jpg": {
+    "artist": "Shasshen",
+    "title": "File:2009 0921 155133 marca de agua.jpg",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:2009_0921_155133_marca_de_agua.jpg"
+  },
+  "whites-tree-frog-2.jpg": {
+    "artist": "Raita Futo from Tokyo, Japan",
+    "title": "File:Green tree frog (Litoria caerulea) (23700323989).jpg",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Green_tree_frog_(Litoria_caerulea)_(23700323989).jpg"
+  },
+  "eclectus-1.jpg": {
+    "artist": "H. Zell",
+    "title": "File:Eclectus roratus 01.jpg",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Eclectus_roratus_01.jpg"
+  },
+  "hermanns-tortoise-2.jpg": {
+    "artist": "NorbertNagel",
+    "title": "File:Testudo hermanni Boettgeri - 01.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Testudo_hermanni_Boettgeri_-_01.jpg"
+  },
+  "pionus-2.jpg": {
+    "artist": "Fernando Flores from Caracas, Venezuela",
+    "title": "File:Blue-headed Parrot Cotorra Cabeciazul (Pionus menstruus menstruus) (26718134883).jpg",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Blue-headed_Parrot_Cotorra_Cabeciazul_(Pionus_menstruus_menstruus)_(26718134883).jpg"
+  },
+  "rabbit-1.jpg": {
+    "artist": "Paul Korecky",
+    "title": "File:2018-01-28 AT Wien 13 Hietzing, Tiergarten Schönbrunn, Oryctolagus cuniculus f. domesticus (43463845934).jpg",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:2018-01-28_AT_Wien_13_Hietzing%2C_Tiergarten_Sch%C3%B6nbrunn%2C_Oryctolagus_cuniculus_f._domesticus_(43463845934).jpg"
+  },
+  "amazon-parrot-3.jpg": {
+    "artist": "Hou092",
+    "title": "File:Pet parrot named Alexander (Amazona aestiva).jpg",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Pet_parrot_named_Alexander_(Amazona_aestiva).jpg"
+  },
+  "guinea-pig-1.jpg": {
+    "artist": "Gzen92",
+    "title": "File:Cochon d'Inde (Cavia porcellus) (2).jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Cochon_d'Inde_(Cavia_porcellus)_(2).jpg"
+  },
+  "cockatiel-1.jpg": {
+    "artist": "Ganatron",
+    "title": "File:Wild cockatiel - panoramio.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Wild_cockatiel_-_panoramio.jpg"
+  },
+  "bearded-dragon-3.jpg": {
+    "artist": "Andrew Mercer (www.baldwhiteguy.co.nz)",
+    "title": "File:Eastern Bearded Dragon - AndrewMercer IMG16971.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Eastern_Bearded_Dragon_-_AndrewMercer_IMG16971.jpg"
+  },
+  "ferret-1.jpg": {
+    "artist": "USFWS Mountain Prairie",
+    "title": "File:Chigger Posing for the Camera (32352798546).jpg",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Chigger_Posing_for_the_Camera_(32352798546).jpg"
+  },
+  "african-grey-1.jpg": {
+    "artist": "Robert01",
+    "title": "File:Psittacus erithacus -flying-8a.jpg",
+    "license": "CC BY-SA 3.0 de",
+    "url": "https://commons.wikimedia.org/wiki/File:Psittacus_erithacus_-flying-8a.jpg"
+  },
+  "chameleon-1.jpg": {
+    "artist": "Σ64",
+    "title": "File:Chamaeleo calyptratus 03.jpg",
+    "license": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Chamaeleo_calyptratus_03.jpg"
+  },
+  "box-turtle-3.jpg": {
+    "artist": "Maximilian Paradiz from Amsterdam, Netherlands",
+    "title": "File:Terrapene carolina yucatana (4172058859).jpg",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Terrapene_carolina_yucatana_(4172058859).jpg"
+  },
+  "african-grey-3.jpg": {
+    "artist": "Acabashi",
+    "title": "File:African grey parrot, Psittacus erithacus 01.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:African_grey_parrot%2C_Psittacus_erithacus_01.jpg"
+  },
+  "hamster-1.jpg": {
+    "artist": "Bluerasberry",
+    "title": "File:Cream-colored long-hair pet Syrian hamster on leaves.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Cream-colored_long-hair_pet_Syrian_hamster_on_leaves.jpg"
+  },
+  "cockatiel-3.jpg": {
+    "artist": "Jim  Bendon from Karratha, Australia",
+    "title": "File:Cockatiel 2.jpg",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Cockatiel_2.jpg"
+  },
+  "conure-3.jpg": {
+    "artist": "Shiv's fotografia",
+    "title": "File:JENDAY CONURE with SUN CONURES LOVELY PARAKEETS.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:JENDAY_CONURE_with_SUN_CONURES_LOVELY_PARAKEETS.jpg"
+  },
+  "leopard-gecko-3.jpg": {
+    "artist": "Ryan Somma",
+    "title": "File:Leopard Gecko, Eublepharis macularius.jpg",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Leopard_Gecko%2C_Eublepharis_macularius.jpg"
+  },
+  "pet-rat-1.jpg": {
+    "artist": "Cat Ball",
+    "title": "File:Shy baby rat looking curious.jpg",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Shy_baby_rat_looking_curious.jpg"
+  },
+  "eclectus-2.jpg": {
+    "artist": "Harrybalais",
+    "title": "File:Eclectus parrot (Eclectus roratus).jpg",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Eclectus_parrot_(Eclectus_roratus).jpg"
+  },
+  "ball-python-3.jpg": {
+    "artist": "Michael McConville",
+    "title": "File:Juvenile ball python.jpg",
+    "license": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Juvenile_ball_python.jpg"
+  },
+  "sugar-glider-1.jpg": {
+    "artist": "OberonNightSeer",
+    "title": "File:Sugar Gliders eating Mealworms.jpg",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Sugar_Gliders_eating_Mealworms.jpg"
+  },
+  "indian-ringneck-3.jpg": {
+    "artist": "Prasan Shrestha",
+    "title": "File:The Rose Ringed Parakeet in flight.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:The_Rose_Ringed_Parakeet_in_flight.jpg"
+  },
+  "corn-snake-3.jpg": {
+    "artist": "Gilles San Martin from Namur, Belgium",
+    "title": "File:Pantherophis guttatus (48325672551).jpg",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Pantherophis_guttatus_(48325672551).jpg"
+  },
+  "quaker-parrot-2.jpg": {
+    "artist": "Thomas Quine",
+    "title": "File:Monk parakeet with sprig (5957121842).jpg",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Monk_parakeet_with_sprig_(5957121842).jpg"
+  },
+  "russian-tortoise-2.jpg": {
+    "artist": "Michael Barera",
+    "title": "File:Milwaukee Public Museum March 2023 21 (Survival of the Slowest--Russian tortoise).jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Milwaukee_Public_Museum_March_2023_21_(Survival_of_the_Slowest--Russian_tortoise).jpg"
+  },
+  "hedgehog-1.jpg": {
+    "artist": "Michael Barera",
+    "title": "File:Milwaukee Public Museum March 2023 18 (Survival of the Slowest--four-toed hedgehog).jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Milwaukee_Public_Museum_March_2023_18_(Survival_of_the_Slowest--four-toed_hedgehog).jpg"
+  },
+  "lovebird-3.jpg": {
+    "artist": "Giles Laurent",
+    "title": "File:046 Fischer's lovebird in the Serengeti National Park Photo by Giles Laurent.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:046_Fischer's_lovebird_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg"
+  },
+  "sugar-glider-3.jpg": {
+    "artist": "Mew Pet Shop",
+    "title": "File:Sóc Bay Úc - Sugar Glider cực dễ thương 01.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:S%C3%B3c_Bay_%C3%9Ac_-_Sugar_Glider_c%E1%BB%B1c_d%E1%BB%85_th%C6%B0%C6%A1ng_01.jpg"
+  },
+  "chinese-water-dragon-2.jpg": {
+    "artist": "Rushenb",
+    "title": "File:Chinese Water Dragon (Physignathus cocincinus) - Khao Yai National Park - 1.jpg",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Chinese_Water_Dragon_(Physignathus_cocincinus)_-_Khao_Yai_National_Park_-_1.jpg"
+  },
+  "indian-ringneck-2.jpg": {
+    "artist": "Tisha Mukherjee",
+    "title": "File:Rose-ringed parakeet 11.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Rose-ringed_parakeet_11.jpg"
+  },
+  "pet-dove-1.jpg": {
+    "artist": "Polinova",
+    "title": "File:Barbary Dove on Tenerife.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Barbary_Dove_on_Tenerife.jpg"
+  },
+  "garter-snake-1.jpg": {
+    "artist": "Brian Gratwicke",
+    "title": "File:Thamnophis sirtalis (Common Garter Snake).jpg",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Thamnophis_sirtalis_(Common_Garter_Snake).jpg"
+  },
+  "amazon-parrot-1.jpg": {
+    "artist": "John Bäckstrand",
+    "title": "File:Amazona barbadensis -pet parrot-7.jpg",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Amazona_barbadensis_-pet_parrot-7.jpg"
+  },
+  "hamster-3.jpg": {
+    "artist": "Augustus Binu : flickr : Instagram",
+    "title": "File:Baby Hamster - 2 Weeks Old.jpg",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Baby_Hamster_-_2_Weeks_Old.jpg"
+  },
+  "macaw-1.jpg": {
+    "artist": "Charles J. Sharp",
+    "title": "File:Red-and-green macaw (Ara chloropterus) juvenile.JPG",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Red-and-green_macaw_(Ara_chloropterus)_juvenile.JPG"
+  },
+  "indian-ringneck-1.jpg": {
+    "artist": "SONAM CHOROL (THIKSAY)",
+    "title": "File:ROSE RINGED PARAKEET COUPLE.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:ROSE_RINGED_PARAKEET_COUPLE.jpg"
+  },
+  "african-grey-2.jpg": {
+    "artist": "Tom Woodward",
+    "title": "File:African Grey Parrot (Psittacus erithacus)4.jpg",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:African_Grey_Parrot_(Psittacus_erithacus)4.jpg"
+  },
+  "corn-snake-2.jpg": {
+    "artist": "Judy Gallagher",
+    "title": "File:Corn Snake - Pantherophis guttatus, Sapelo Island, Georgia - 16880785352.jpg",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Corn_Snake_-_Pantherophis_guttatus%2C_Sapelo_Island%2C_Georgia_-_16880785352.jpg"
+  },
+  "leopard-gecko-1.jpg": {
+    "artist": "Ashahar alias Krishna Khan",
+    "title": "File:West Indian leopard gecko Eublepharis fuscus by Krishna Khan Amravati.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:West_Indian_leopard_gecko_Eublepharis_fuscus_by_Krishna_Khan_Amravati.jpg"
+  },
+  "quaker-parrot-1.jpg": {
+    "artist": "Thomas Quine",
+    "title": "File:Myiopsitta monachus -Barcelona, Spain-8 (1).jpg",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Myiopsitta_monachus_-Barcelona%2C_Spain-8_(1).jpg"
+  },
+  "conure-2.jpg": {
+    "artist": "therouxdown",
+    "title": "File:Parrot in cage with toys and ropes.jpg",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Parrot_in_cage_with_toys_and_ropes.jpg"
+  },
+  "budgerigar-3.jpg": {
+    "artist": "NasserHalaweh",
+    "title": "File:Psittaculidae Melopsittacus undulatus 4.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Psittaculidae_Melopsittacus_undulatus_4.jpg"
+  },
+  "pet-rat-2.jpg": {
+    "artist": "AlexK100",
+    "title": "File:Fancy rat blaze.jpg",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Fancy_rat_blaze.jpg"
+  },
+  "crested-gecko-3.jpg": {
+    "artist": "DigitalLem0n",
+    "title": "File:Baby crested gecko.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Baby_crested_gecko.jpg"
+  },
+  "conure-1.jpg": {
+    "artist": "Eric Sonstroem from California, USA",
+    "title": "File:Pyrrhura molinae -pet-8a.jpg",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Pyrrhura_molinae_-pet-8a.jpg"
+  },
+  "red-eared-slider-3.jpg": {
+    "artist": "Shadow Ayush",
+    "title": "File:Red eared slider turtle basking at Taudaha Lake.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Red_eared_slider_turtle_basking_at_Taudaha_Lake.jpg"
+  },
+  "finch-3.jpg": {
+    "artist": "HLI-Photography",
+    "title": "File:Zebrafink (Taeniopygia guttata).jpg",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Zebrafink_(Taeniopygia_guttata).jpg"
+  },
+  "iguana-2.jpg": {
+    "artist": "Carlos Valenzuela",
+    "title": "File:Iguana portrait acapulco 201905 1.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Iguana_portrait_acapulco_201905_1.jpg"
+  },
+  "cockatoo-2.jpg": {
+    "artist": "Jesús Rodriguez",
+    "title": "File:Cacatua moluccensis -pet -upper body-8a.jpg",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Cacatua_moluccensis_-pet_-upper_body-8a.jpg"
+  },
+  "bearded-dragon-2.jpg": {
+    "artist": "George Chernilevsky",
+    "title": "File:Pogona vitticeps close-up 2009 G3.jpg",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Pogona_vitticeps_close-up_2009_G3.jpg"
+  },
+  "chinchilla-1.jpg": {
+    "artist": "Blair Gannon",
+    "title": "File:Chinchilla in captivity.jpg",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Chinchilla_in_captivity.jpg"
+  },
+  "pet-dove-2.jpg": {
+    "artist": "Linita Kappetijn",
+    "title": "File:Streptopelia risoria, broeiend, a, Paarl.jpg",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Streptopelia_risoria%2C_broeiend%2C_a%2C_Paarl.jpg"
+  },
+  "toucan-3.jpg": {
+    "artist": "Giles Laurent",
+    "title": "File:006 Toco toucan in Encontro das Águas State Park Photo by Giles Laurent.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:006_Toco_toucan_in_Encontro_das_%C3%81guas_State_Park_Photo_by_Giles_Laurent.jpg"
+  },
+  "guinea-pig-2.jpg": {
+    "artist": "Diego Delso",
+    "title": "File:Cobaya (Cavia porcellus), Tierpark Hellabrunn, Múnich, Alemania, 2012-06-17, DD 01.JPG",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Cobaya_(Cavia_porcellus)%2C_Tierpark_Hellabrunn%2C_M%C3%BAnich%2C_Alemania%2C_2012-06-17%2C_DD_01.JPG"
+  },
+  "russian-tortoise-1.jpg": {
+    "artist": "Schorle",
+    "title": "File:Testudo horsfieldii kopf.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Testudo_horsfieldii_kopf.jpg"
+  },
+  "macaw-3.jpg": {
+    "artist": "Jud McCranie",
+    "title": "File:Parrot (macaw).jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Parrot_(macaw).jpg"
+  },
+  "red-eared-slider-1.jpg": {
+    "artist": "Larry D. Moore",
+    "title": "File:Turtle Pond University of Texas Austin 2.jpg",
+    "license": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Turtle_Pond_University_of_Texas_Austin_2.jpg"
+  },
+  "fancy-rat-1.jpg": {
+    "artist": "6th Happiness",
+    "title": "File:Hooded rat.jpg",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Hooded_rat.jpg"
+  },
+  "box-turtle-2.jpg": {
+    "artist": "Original uploaded by Carnopod (Transfered by L.tak)",
+    "title": "File:Three-toed Box Turtle.jpg",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Three-toed_Box_Turtle.jpg"
+  },
+  "amazon-parrot-2.jpg": {
+    "artist": "Nellu Mazilu from Mobile, Terra, Sol, Milky Way",
+    "title": "File:Amazona aestiva -Buenos Aires, Argentina -pet-8a (2).jpg",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Amazona_aestiva_-Buenos_Aires%2C_Argentina_-pet-8a_(2).jpg"
+  },
+  "lovebird-2.jpg": {
+    "artist": "Charles J. Sharp",
+    "title": "File:Rosy-faced lovebird (Agapornis roseicollis roseicollis) flock.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Rosy-faced_lovebird_(Agapornis_roseicollis_roseicollis)_flock.jpg"
+  },
+  "hamster-2.jpg": {
+    "artist": "John Stockla",
+    "title": "File:Syrian Hamster Mid-grooming.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Syrian_Hamster_Mid-grooming.jpg"
+  },
+  "degu-2.jpg": {
+    "artist": "Leo Vietor",
+    "title": "File:Degu Dolly.jpg",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Degu_Dolly.jpg"
+  },
+  "dart-frog-1.jpg": {
+    "artist": "Charles J. Sharp",
+    "title": "File:Black and green poison dart frog (Dendrobates auratu) juvenile.jpg",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Black_and_green_poison_dart_frog_(Dendrobates_auratu)_juvenile.jpg"
+  },
+  "hedgehog-2.jpg": {
+    "artist": "B. P. White",
+    "title": "File:Atelerix albiventris 56779917.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Atelerix_albiventris_56779917.jpg"
+  },
+  "finch-1.jpg": {
+    "artist": "christoph_moning",
+    "title": "File:2014-08-19 Zebra Finch, Sumba, Nusa Tenggara Timur, Indonesia 3.jpg",
+    "license": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:2014-08-19_Zebra_Finch%2C_Sumba%2C_Nusa_Tenggara_Timur%2C_Indonesia_3.jpg"
+  },
+  "ball-python-1.jpg": {
+    "artist": "Dirk Vorderstraße",
+    "title": "File:Königspython - Python regius (10569184453).jpg",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:K%C3%B6nigspython_-_Python_regius_(10569184453).jpg"
+  },
+  "chinchilla-2.jpg": {
+    "artist": "MN Senate DFL",
+    "title": "File:Minnesota Zoo Visit Clausen Chinchilla.jpg",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Minnesota_Zoo_Visit_Clausen_Chinchilla.jpg"
+  },
+  "finch-2.jpg": {
+    "artist": "Björn S...",
+    "title": "File:Zebra Finch - Taeniopygia guttata (40951271992).jpg",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Zebra_Finch_-_Taeniopygia_guttata_(40951271992).jpg"
+  },
+  "axolotl-2.jpg": {
+    "artist": "Fernando Losada Rodríguez",
+    "title": "File:Ambystoma mexicanum.007 - Aquarium Finisterrae.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Ambystoma_mexicanum.007_-_Aquarium_Finisterrae.jpg"
+  },
+  "degu-1.jpg": {
+    "artist": "AnemoneProjectors (talk)",
+    "title": "File:Degu (Octodon degus).jpg",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Degu_(Octodon_degus).jpg"
+  },
+  "crested-gecko-2.jpg": {
+    "artist": "Lennart Hudel",
+    "title": "File:Crested gecko - 1.jpg",
+    "license": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Crested_gecko_-_1.jpg"
+  },
+  "axolotl-1.jpg": {
+    "artist": "Emőke Dénes",
+    "title": "File:Ke - Ambystoma mexicanum - 6.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Ke_-_Ambystoma_mexicanum_-_6.jpg"
+  },
+  "blue-tongued-skink-3.jpg": {
+    "artist": "Andrew Mercer (www.baldwhiteguy.co.nz)",
+    "title": "File:Eastern blue-tongue lizard - AndrewMercer - DSC03155.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Eastern_blue-tongue_lizard_-_AndrewMercer_-_DSC03155.jpg"
+  },
+  "green-anole-2.jpg": {
+    "artist": "Judy Gallagher",
+    "title": "File:Green Anole - Anolis carolinensis, Little River Canyon National Preserve, Fort Payne, Alabama.jpg",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Green_Anole_-_Anolis_carolinensis%2C_Little_River_Canyon_National_Preserve%2C_Fort_Payne%2C_Alabama.jpg"
+  },
+  "hognose-snake-2.jpg": {
+    "artist": "Hshuvaeva",
+    "title": "File:Western Hognose Snake at Elmwood Park Zoo.JPG",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Western_Hognose_Snake_at_Elmwood_Park_Zoo.JPG"
+  },
+  "king-snake-2.jpg": {
+    "artist": "Riley Stanton",
+    "title": "File:Lampropeltis getula Stanton 1.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Lampropeltis_getula_Stanton_1.jpg"
+  },
+  "russian-tortoise-3.jpg": {
+    "artist": "Futureman1199",
+    "title": "File:Russian tortoise (Testudo horsfieldii) 2.jpg",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Russian_tortoise_(Testudo_horsfieldii)_2.jpg"
+  },
+  "dart-frog-3.jpg": {
+    "artist": "Cliff",
+    "title": "File:Poison Dart Frog (Dendrobates azureus).jpg",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Poison_Dart_Frog_(Dendrobates_azureus).jpg"
+  },
+  "uromastyx-2.jpg": {
+    "artist": "JNguyenFlohic",
+    "title": "File:Uromastyx thomasi ZG Berlin.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Uromastyx_thomasi_ZG_Berlin.jpg"
+  },
+  "chinese-water-dragon-1.jpg": {
+    "artist": "Wich'yanan L",
+    "title": "File:Physignathus cocincinus 86116951.jpg",
+    "license": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Physignathus_cocincinus_86116951.jpg"
+  },
+  "monitor-lizard-1.jpg": {
+    "artist": "Bjoertvedt",
+    "title": "File:Varanus exanthematicus Savannah Monitor LoroParque IMG 6864.JPG",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Varanus_exanthematicus_Savannah_Monitor_LoroParque_IMG_6864.JPG"
+  },
+  "chameleon-3.jpg": {
+    "artist": "frank wouters from antwerpen, belgium",
+    "title": "File:Chameleon head.jpg",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Chameleon_head.jpg"
+  },
+  "iguana-1.jpg": {
+    "artist": "Charles J. Sharp",
+    "title": "File:Green iguana (Iguana iguana).JPG",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Green_iguana_(Iguana_iguana).JPG"
+  },
+  "crested-gecko-1.jpg": {
+    "artist": "Lennart Hudel",
+    "title": "File:Correlophus ciliatus 33606516.jpg",
+    "license": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Correlophus_ciliatus_33606516.jpg"
+  },
+  "macaw-2.jpg": {
+    "artist": "Mukesh goala",
+    "title": "File:Parrot Macaw Gossip.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Parrot_Macaw_Gossip.jpg"
+  },
+  "backyard-chicken-3.jpg": {
+    "artist": "Julián Monge-Nájera",
+    "title": "File:2013 chickens.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:2013_chickens.jpg"
+  },
+  "black-throated-monitor-3.jpg": {
+    "artist": "Derek Keats from Johannesburg, South Africa",
+    "title": "File:Rock monitor, Varanus albigularis, also called commonly the white-throated monitor or leguaan. (48206380971).jpg",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Rock_monitor%2C_Varanus_albigularis%2C_also_called_commonly_the_white-throated_monitor_or_leguaan._(48206380971).jpg"
+  },
+  "blue-tongued-skink-1.jpg": {
+    "artist": "Yinan Chen",
+    "title": "File:Gfp-blue-tongued-skink.jpg",
+    "license": "Public Domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Gfp-blue-tongued-skink.jpg"
+  },
+  "boa-constrictor-3.jpg": {
+    "artist": "Diego Tirira from Quito, Ecuador",
+    "title": "File:Boa constrictor constrictor DT -CO Pereira Zoo- (1) (20555183000).jpg",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Boa_constrictor_constrictor_DT_-CO_Pereira_Zoo-_(1)_(20555183000).jpg"
+  },
+  "dart-frog-2.jpg": {
+    "artist": "PeCeT_full",
+    "title": "File:Blue poison arrow frog (Dendrobates tinctorius \"azureus\").jpg",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Blue_poison_arrow_frog_(Dendrobates_tinctorius_%22azureus%22).jpg"
+  },
+  "falcon-1.jpg": {
+    "artist": "Tim Sträter",
+    "title": "File:Saker Falcon (Falco cherrug) image.jpg",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Saker_Falcon_(Falco_cherrug)_image.jpg"
+  },
+  "fire-bellied-toad-1.jpg": {
+    "artist": "bsmouse",
+    "title": "File:Bombina orientalis 76063519.jpg",
+    "license": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Bombina_orientalis_76063519.jpg"
+  },
+  "gerbil-1.jpg": {
+    "artist": "Graph dracula",
+    "title": "File:Mongolische Rennmaus.JPG",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Mongolische_Rennmaus.JPG"
+  },
+  "giant-african-snail-1.jpg": {
+    "artist": "Charles J. Sharp",
+    "title": "File:Giant African land snail (Achatina fulica) Ranomafana.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Giant_African_land_snail_(Achatina_fulica)_Ranomafana.jpg"
+  },
+  "goldfinch-2.jpg": {
+    "artist": "מינוזיג - MinoZig",
+    "title": "File:European goldfinch (Carduelis carduelis), Israel 01.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:European_goldfinch_(Carduelis_carduelis)%2C_Israel_01.jpg"
+  },
+  "hermit-crab-3.jpg": {
+    "artist": "Paul Harrison",
+    "title": "File:Caribbean Hermit Crab Coenobita clypeatusYucatan 1554.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Caribbean_Hermit_Crab_Coenobita_clypeatusYucatan_1554.jpg"
+  },
+  "hognose-snake-3.jpg": {
+    "artist": "Don F Becker",
+    "title": "File:Iowaherps-heterodon nasicus.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Iowaherps-heterodon_nasicus.jpg"
+  },
+  "musk-turtle-1.jpg": {
+    "artist": "Ontley",
+    "title": "File:Stinkpot Turtle.jpg",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Stinkpot_Turtle.jpg"
+  },
+  "mynah-1.jpg": {
+    "artist": "Nafis Ameen",
+    "title": "File:Common Hill Myna, Satchari NP, Bangladesh 1.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Common_Hill_Myna%2C_Satchari_NP%2C_Bangladesh_1.jpg"
+  },
+  "owl-1.jpg": {
+    "artist": "Brocken Inaglory",
+    "title": "File:Eagle Owl IMG 9203.JPG",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Eagle_Owl_IMG_9203.JPG"
+  },
+  "pet-mouse-3.jpg": {
+    "artist": "Tiia Monto",
+    "title": "File:Brown pet mouse.jpg",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Brown_pet_mouse.jpg"
+  },
+  "pigeon-2.jpg": {
+    "artist": "NBlart23",
+    "title": "File:Norbert Balog - Domestic pigeon.jpg",
+    "license": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Norbert_Balog_-_Domestic_pigeon.jpg"
+  },
+  "prairie-dog-1.jpg": {
+    "artist": "Musicaline",
+    "title": "File:Chien de prairie DSCF7807.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Chien_de_prairie_DSCF7807.jpg"
+  },
+  "savannah-monitor-1.jpg": {
+    "artist": "Σ64",
+    "title": "File:Varanus exanthematicus 01.jpg",
+    "license": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Varanus_exanthematicus_01.jpg"
+  },
+  "sulcata-tortoise-2.jpg": {
+    "artist": "Emőke Dénes",
+    "title": "File:Hul - Centrochelys sulcata - 5.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Hul_-_Centrochelys_sulcata_-_5.jpg"
+  },
+  "tarantula-1.jpg": {
+    "artist": "Fucesa",
+    "title": "File:Grammostola rosea IV.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Grammostola_rosea_IV.jpg"
+  },
+  "tegu-3.jpg": {
+    "artist": "Giles Laurent",
+    "title": "File:043 Argentine black and white tegu in Encontro das Águas State Park Photo by Giles Laurent.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:043_Argentine_black_and_white_tegu_in_Encontro_das_%C3%81guas_State_Park_Photo_by_Giles_Laurent.jpg"
+  },
+  "tiger-salamander-2.jpg": {
+    "artist": "USFWS Mountain Prairie",
+    "title": "File:Tiger Salamander (Ambystoma tigrinum).jpg",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Tiger_Salamander_(Ambystoma_tigrinum).jpg"
+  },
+  "toucan-2.jpg": {
+    "artist": "Pablo",
+    "title": "File:Ramphastos toco 407212656.jpg",
+    "license": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Ramphastos_toco_407212656.jpg"
+  },
+  "water-monitor-2.jpg": {
+    "artist": "Carlos Delgado",
+    "title": "File:Varanus salvator - 01.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Varanus_salvator_-_01.jpg"
+  },
+  "whites-tree-frog-3.jpg": {
+    "artist": "LiquidGhoul",
+    "title": "File:Australia green tree frog (Litoria caerulea) crop.jpg",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Australia_green_tree_frog_(Litoria_caerulea)_crop.jpg"
+  },
+  "dog.webp": {
+    "artist": "Anita Peeples anitapeeples",
+    "title": "File:Ottawa dog (Unsplash).jpg",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Ottawa_dog_(Unsplash).jpg"
+  },
+  "cat.webp": {
+    "artist": "Anton Petrov aptrov",
+    "title": "File:Cat portrait (Unsplash).jpg",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Cat_portrait_(Unsplash).jpg"
+  },
+  "horse.webp": {
+    "artist": "Ivan Bertona ibrt",
+    "title": "File:Close-up on a skewbald horse (Unsplash).jpg",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Close-up_on_a_skewbald_horse_(Unsplash).jpg"
+  },
+  "cow.webp": {
+    "artist": "Amanda Kerr amandakerr",
+    "title": "File:Crazy Cow (Unsplash).jpg",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Crazy_Cow_(Unsplash).jpg"
+  },
+  "sheep.webp": {
+    "artist": "Michal Janek michalmichal",
+    "title": "File:Sheep laying down (Unsplash).jpg",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Sheep_laying_down_(Unsplash).jpg"
+  },
+  "goat.webp": {
+    "artist": "Caleb Woods caleb_woods",
+    "title": "File:Caleb Woods 2017-06-05 (Unsplash).jpg",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Caleb_Woods_2017-06-05_(Unsplash).jpg"
+  },
+  "rabbit.webp": {
+    "artist": "Themium",
+    "title": "File:Rabbit paying attention around a burrow 1.jpg",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Rabbit_paying_attention_around_a_burrow_1.jpg"
+  },
+  "bird.webp": {
+    "artist": "Andrew Pons a_pons",
+    "title": "File:Macaw parrot (Unsplash).jpg",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Macaw_parrot_(Unsplash).jpg"
+  },
+  "turtle.webp": {
+    "artist": "Ray Hennessy rayhennessy",
+    "title": "File:Turtle crawling (Unsplash).jpg",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Turtle_crawling_(Unsplash).jpg"
+  },
+  "lizard.webp": {
+    "artist": "Tomáš Lištiak tomexx",
+    "title": "File:Lizard on a branch (Unsplash).jpg",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Lizard_on_a_branch_(Unsplash).jpg"
+  },
+  "frog.webp": {
+    "artist": "Nosferattus",
+    "title": "File:Red-eyed tree frog Belize 01.jpg",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Red-eyed_tree_frog_Belize_01.jpg"
+  },
+  "chicken.webp": {
+    "artist": "Mickaela Scarpedis-Casper scarpedis",
+    "title": "File:Chicken its turning head (Unsplash).jpg",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Chicken_its_turning_head_(Unsplash).jpg"
+  }
+}

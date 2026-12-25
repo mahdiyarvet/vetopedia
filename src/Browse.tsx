@@ -1,0 +1,90 @@
+import {useState,useContext} from 'react'
+import {ArrowLeft, ArrowUpLeft, Bookmark, ChevronLeft, FileText, Globe2, LibraryBig, ShieldAlert, Stethoscope} from 'lucide-react'
+import {articles, books, calculators, catalogue, domestic, glossary, handouts, kinds, linkProps, lookup, number, photo, references, search, systems, type Item} from './catalog'
+import {Filter, List, More, Page, PhotoCard, Save, Saved, SectionTitle} from './ui'
+import {sections} from './Home'
+
+const collections:Record<string,[string,string,Item[],string]>={
+  articles:['مقالات دانشنامه','مجموعهٔ فارسی اگزوتیک با مهدیار برای مطالعه و آموزش صاحبان حیوانات.',articles,'جست‌وجو در عنوان، موضوع و گونه'],
+  species:['اطلس گونه‌ها','یک حیوان را انتخاب کنید تا راهنماها و منابع مرتبط را ببینید.',[...domestic,...handouts],'نام فارسی یا انگلیسی حیوان'],
+  guides:['راهنمای صاحب حیوان','راهنمای هر حیوان را برای چاپ باز کنید یا با کد QR و لینک عمومی به صاحب حیوان بدهید.',handouts,'انتخاب حیوان، مثلاً عروس هلندی'],
+  drugs:['بانک داروها','واژه‌نامهٔ فارسی و انگلیسی نام‌های دارویی، مکمل‌ها و اقلام درمانی از Vet Hospital.',glossary,'نام فارسی، انگلیسی یا گروه دارویی'],
+  systems:['سامانه‌ها','از اینجا به خدمات و سامانه‌های مستقل دسترسی دارید. هر سامانه حساب و سطح دسترسی خودش را دارد.',systems,'جست‌وجوی سامانه یا خدمت'],
+  library:['کتابخانه','راهنماهای بالینی بین‌المللی، معرفی کتاب‌های تخصصی و برگه‌های مراقبت فارسی.',[...references,...books,...handouts],'جست‌وجوی عنوان، ناشر یا موضوع'],
+  search:['جست‌وجوی سراسری','با نام فارسی یا انگلیسی در همهٔ بخش‌ها جست‌وجو کنید.',catalogue,'نام دارو، بیماری، حیوان یا ابزار']
+}
+export const isCollection=(path:string)=>Object.hasOwn(collections,path)
+export function Browse({path,start}:{path:string,start:URLSearchParams}){
+  const {ids}=useContext(Saved)
+  const [title,desc,items,hint]=path==='saved'
+    ? ['نشان‌شده‌ها','این فهرست فقط در همین مرورگر نگهداری می‌شود.',ids.map(id=>lookup.get(id)).filter((i):i is Item=>!!i),'جست‌وجو در نشان‌شده‌ها'] as const
+    : collections[path]
+  const [query,setQuery]=useState(start.get('q')||'')
+  const [group,setGroup]=useState(start.get('group')||'')
+  const [limit,more]=useState(Math.max(16,Number(history.state?.limit)||0))
+  const byKind=['search','saved','library'].includes(path)
+  function tags(x:Item){return byKind?[kinds[x.kind]]:path==='drugs'?x.groups!:[x.category]}
+  const allGroups=[...new Set(items.flatMap(tags))]
+  const matches=search(query,items)
+  const active=allGroups.includes(group)?group:''
+  const filtered=active?matches.filter(item=>tags(item).includes(active)):matches
+  const shown=filtered.slice(0,limit)
+  function update(q:string,g:string){
+    setQuery(q);setGroup(g);more(16)
+    const params=new URLSearchParams()
+    if(q)params.set('q',q)
+    if(g)params.set('group',g)
+    history.replaceState({limit:16},'','#/'+path+(params.size?'?'+params:''))
+  }
+  const action=path==='drugs'?<a className="primary" href="#/calc/dose">محاسبه دوز<ArrowLeft size={17}/></a>:undefined
+  return <Page title={title} desc={desc} action={action}>
+    {path==='drugs'&&<div className="warning"><ShieldAlert size={20}/>این فهرست پیش‌نویس است. معادل‌ها و گروه‌ها نیاز به بازبینی دارند و مبنای انتخاب دارو یا تجویز نیستند.</div>}
+    {items.length>0&&<>
+      <div className="filter-row">
+        <Filter value={query} change={s=>update(s,active)} hint={hint}/>
+        {path==='drugs'&&<select value={active} aria-label="گروه دارویی" onChange={e=>update(query,e.target.value)}>
+          <option value="">همه گروه‌ها</option>{allGroups.sort((a,b)=>a.localeCompare(b,'fa')).map(g=><option key={g}>{g}</option>)}
+        </select>}
+        <span aria-live="polite">{number(filtered.length)} مورد</span>
+      </div>
+      {path!=='drugs'&&<div className="tabs filters">{['',...allGroups].map(g=><button key={g} aria-pressed={g===active} onClick={()=>update(query,g)}>{g||'همه'}</button>)}</div>}
+    </>}
+    {path==='saved'&&!items.length?<div className="blank"><Bookmark size={40}/><h3>هنوز چیزی نشان نکرده‌اید</h3><p>کنار مقاله، ابزار یا دارو روی نشانک بزنید تا اینجا در دسترس باشد.</p><a className="primary" href="#/explore">مرور بخش‌ها<ArrowLeft size={17}/></a></div>
+    :shown.length&&path==='articles'?<div className="cards">{shown.map(x=><PhotoCard key={x.id} item={x}/>)}</div>
+    :shown.length&&['species','guides'].includes(path)?<div className="cards species-grid">{shown.map(x=><article key={x.id} className="animal">
+      <a {...linkProps(x)}><img alt="" src={photo(x)} loading="lazy"/><div><h3>{x.species}</h3><small dir="ltr">{x.subtitle}</small></div></a><Save item={x}/>
+    </article>)}</div>
+    :<List items={shown}/>}
+    <More total={filtered.length} shown={limit} increase={()=>{history.replaceState({limit:limit+16},'');more(limit+16)}}/>
+    {path==='systems'&&<div className="note">
+      <h3>برنامه‌های داخلی</h3><p>مانوک برای پیگیری ویزیت و پروندهٔ حیوان، Vet Hospital برای مدیریت درمانگاه و VetRef Pro برای جست‌وجو در کتابخانهٔ محلی طراحی شده‌اند. وتوپدیا به داده‌های این برنامه‌ها دسترسی ندارد.</p>
+    </div>}
+  </Page>
+}
+export function Tools(){
+  return <Page title="ابزارهای بالینی" desc="محاسبه‌گرهای وتوپدیا روی همین دستگاه اجرا می‌شوند. مقدارهای واردشده ذخیره یا ارسال نمی‌شوند.">
+    <SectionTitle title="محاسبه‌گرها" icon={Stethoscope}/><List items={calculators}/>
+    <div className="subsection"><SectionTitle title="ابزارهای دیگر" icon={Globe2} link="#/systems" text="همه سامانه‌ها"/>
+      <List items={systems.slice(0,4)}/></div>
+  </Page>
+}
+export function Explore(){
+  return <Page title="همه بخش‌ها" desc="برای پیدا کردن یک منبع یا انجام یک کار بالینی، از اینجا شروع کنید.">
+    <div className="directory">{sections.map(({to,icon:Icon,title,info})=><a href={'#/'+to} key={to}><span className="type-icon"><Icon/></span><div><h3>{title}</h3><p>{info}</p></div><ChevronLeft size={18}/></a>)}</div>
+  </Page>
+}
+export function About(){
+  return <Page title="درباره وتوپدیا" narrow>
+    <div className="about-intro"><img src="/images/animals.webp" alt=""/><div><h2>از معاینه تا پیگیری</h2>
+      <p>وتوپدیا حاصل کار دکتر مهدیار رمزگویان در طب پرندگان، خزندگان و حیوانات اگزوتیک و توسعهٔ ابزارهای دامپزشکی است. هدف این است که دامپزشک در فاصلهٔ کوتاه بین دو ویزیت بتواند به منبع برگردد، یک محاسبه را بررسی کند و راهنمای فارسی مراقبت را به صاحب حیوان بدهد.</p>
+      <a className="textlink" href="https://exoticsbymahdiyar.ir/about/" target="_blank" rel="noreferrer">درباره دکتر مهدیار رمزگویان<ArrowUpLeft size={17}/></a></div>
+    </div>
+    <div className="prose about">
+      <h2>منابع و حدود استفاده</h2>
+      <p>مقاله‌ها و برگه‌های مراقبت از «اگزوتیک با مهدیار» برای آموزش صاحبان حیوانات گردآوری شده‌اند. برای مطالعهٔ حرفه‌ای، در <a href="#/library">کتابخانه</a> به راهنماهای انجمن‌های دامپزشکی و منابع اصلی مراجعه کنید. هماهنگی هر راهنما با گونه، شرایط بیمار و ضوابط محل کار به بررسی دامپزشک نیاز دارد.</p>
+      <p>فهرست دارویی Vet Hospital در مرحلهٔ بازبینی است. محاسبه‌گرها فقط مقادیر ورودی را به کمک فرمول نمایش‌داده‌شده تبدیل می‌کنند. انتخاب دارو و دوز با دامپزشک است.</p>
+      <h2>حریم خصوصی</h2>
+      <p>نشانک‌ها و انتخاب حالت نمایش در مرورگرتان می‌مانند. جست‌وجو روی همین دستگاه انجام می‌شود و عبارت جست‌وجو ممکن است در تاریخچهٔ مرورگر دیده شود. اطلاعات هویتی و مشخصات بیماران را در جست‌وجو وارد نکنید. سامانه‌های بیرونی، از جمله ابزارهای هوش مصنوعی، سیاست‌های مستقل دارند.</p>
+    </div>
+  </Page>
+}

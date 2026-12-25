@@ -1,0 +1,70 @@
+import {useEffect, useState} from 'react'
+import {ArrowLeft, BookOpen, Calculator, ChevronLeft, Compass, Globe2, LayoutGrid, LibraryBig, MapPin, PawPrint, Pill, Stethoscope, Sun, ScanLine, FileText} from 'lucide-react'
+import {articles, lookup, number, handouts, references, searchURL, type Item} from './catalog'
+import {PhotoCard, SearchBox, SectionTitle, List} from './ui'
+
+const quick=[
+  ['drugs','بانک داروها','جست‌وجوی فارسی و انگلیسی','vials'],
+  ['tools','محاسبه‌گرها','دوز، مایعات و تبدیل واحد','calculator'],
+  ['species','اطلس گونه‌ها','شناخت و مراقبت از حیوانات','animals'],
+  ['library','کتابخانه','کتاب‌ها و راهنماهای بالینی','books']
+]
+const suggestions=['ملوکسیکام','عروس هلندی','مایع‌درمانی','ایگوانا']
+const choices=['همه','دام کوچک','پرندگان','خزندگان','پستانداران کوچک','دام بزرگ']
+const featured=['article/chronic-egg-laying-birds','article/reptile-uvb-lighting','article/dental-jaw-abscess-rabbits','reference/fluids'].map(key=>lookup.get(key)!)
+export const sections=[
+ {to:'articles',icon:BookOpen,title:'مقالات دانشنامه',info:number(articles.length)+' مقالهٔ فارسی'},
+ {to:'drugs',icon:Pill,title:'بانک داروها',info:'فرهنگ نام‌های دارویی'},
+ {to:'tools',icon:Calculator,title:'محاسبه‌گرها',info:'محاسبات کاربردی بالینی'},
+ {to:'species',icon:PawPrint,title:'اطلس گونه‌ها',info:'مرور منابع بر اساس حیوان'},
+ {to:'guides',icon:FileText,title:'راهنمای صاحب حیوان',info:number(handouts.length)+' فایل برای بعد از ویزیت'},
+ {to:'library',icon:LibraryBig,title:'کتابخانه',info:'کتاب‌ها و دستورالعمل‌ها'},
+ {to:'systems',icon:Globe2,title:'سامانه‌ها',info:'خدمات دامپزشکی و ارجاع'},
+ {to:'systems?group=ارجاع',icon:MapPin,title:'ارجاع بیمار',info:'دامپزشکان و بیمارستان‌ها'},
+ {to:'search',icon:Compass,title:'جست‌وجوی سراسری',info:'همهٔ منابع وتوپدیا'}
+]
+export default function Home(){
+  const [category,choose]=useState(choices[0])
+  useEffect(()=>{document.title='وتوپدیا | مرجع جامع دامپزشکی ایران'},[])
+  const picks=category==='همه'?featured:[...articles,...references].filter(a=>a.category===category||(category==='دام بزرگ'&&['اسب','دام سبک'].includes(a.category))).slice(0,4)
+  return <>
+    <section className="hero">
+      <div className="wrap hero-inner">
+        <div className="hero-text">
+          <div className="eyebrow"><Stethoscope size={21} strokeWidth={2}/>ویژه دامپزشکان و دانشجویان دامپزشکی</div>
+          <h1>مرجع جامع <span>دامپزشکی<svg viewBox="0 0 210 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 11Q78 -4 204 6Q215 8 204 10Q101 4 2 13Z"/></svg></span> ایران</h1>
+          <p>دسترسی سریع به منابع علمی، اطلاعات دارویی و ابزارهای بالینی</p>
+          <SearchBox/>
+          <div className="frequent"><span>پرجست‌وجوها</span>{suggestions.map(q=><a key={q} href={searchURL(q)}>{q}</a>)}</div>
+        </div>
+        <div className="hero-art"><img alt="تصویرسازی اسب، طوطی، سگ، گربه و ایگوانا" fetchPriority="high" src="/images/animals.webp" width="1320" height="880"/></div>
+      </div>
+    </section>
+    <div className="wrap home">
+      <section>
+        <SectionTitle title="دسترسی سریع" icon={LayoutGrid} link="#/explore" text="همه بخش‌ها"/>
+        <div className="quick">
+          {quick.map(([path,title,info,which])=><a href={'#/'+path} key={path} className={'quick-card '+which}>
+            <div><h3>{title}</h3><p>{info}</p><ArrowLeft size={22} strokeWidth={1.9}/></div>
+            <span className="art" aria-hidden="true"/>
+          </a>)}
+        </div>
+      </section>
+      <section className="collection">
+        <SectionTitle title="منتخب دانشنامه" icon={BookOpen} link={['دام کوچک','دام بزرگ'].includes(category)?'#/library':'#/articles'+(category==='همه'?'':'?group='+category)} text="مشاهده همه">
+          <div className="tabs">{choices.map(c=><button key={c} aria-pressed={c===category} onClick={()=>choose(c)}>{c}</button>)}</div>
+        </SectionTitle>
+        <div className="cards">{picks.map((item:Item)=><PhotoCard key={item.id} item={item}/>)}</div>
+      </section>
+      <section className="handout-band">
+        <span className="big-qr"><ScanLine size={43}/></span><div><h2>راهنمای مراقبت بعد از ویزیت</h2>
+          <p>راهنمای فارسی هر حیوان را روی گوشی صاحبش باز کنید. کافی است کد QR را اسکن کند.</p></div>
+        <a className="primary" href="#/guides">انتخاب از {number(handouts.length)} راهنما<ChevronLeft size={17}/></a>
+      </section>
+      <section>
+        <SectionTitle title="خدمات دامپزشکی" icon={Stethoscope} link="#/systems" text="همه سامانه‌ها"/>
+        <List items={['vetdose','map','uvb','hospitals'].map(k=>lookup.get('system/'+k)!)}/>
+      </section>
+    </div>
+  </>
+}

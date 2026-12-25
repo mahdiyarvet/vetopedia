@@ -1,0 +1,3919 @@
+[
+  {
+    "en": "Enrofloxacin",
+    "fa": "انروفلوکساسین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Amoxicillin",
+    "fa": "آموکسی‌سیلین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Doxycycline",
+    "fa": "داکسی‌سایکلین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Tylosin",
+    "fa": "تایلوزین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Lincospectin",
+    "fa": "لینکواسپکتین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Tetracycline",
+    "fa": "تتراسایکلین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Cefalexin",
+    "fa": "سفالکسین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Ciprofloxacin",
+    "fa": "سیپروفلوکساسین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Erythromycin",
+    "fa": "اریترومایسین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Trimethoprim-Sulfa",
+    "fa": "تری‌متوپریم سولفا",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Florfenicol",
+    "fa": "فلورفنیکل",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Gentamicin",
+    "fa": "جنتامایسین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Neomycin",
+    "fa": "نئومایسین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Chloramphenicol",
+    "fa": "کلرامفنیکل",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Ampicillin",
+    "fa": "آمپی‌سیلین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Penicillin G",
+    "fa": "پنی‌سیلین جی",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Penicillin V",
+    "fa": "پنی‌سیلین وی",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Amoxicillin-Clavulanate",
+    "fa": "آموکسی‌کلاو",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Ceftiofur",
+    "fa": "سفتیوفور",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Cefazolin",
+    "fa": "سفازولین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Ceftazidime",
+    "fa": "سفتازیدیم",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Cefotaxime",
+    "fa": "سفوتاکسیم",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Ceftriaxone",
+    "fa": "سفتریاکسون",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Cefepime",
+    "fa": "سفپیم",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Cefapirin",
+    "fa": "سفاپیرین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Cefadroxil",
+    "fa": "سفادروکسیل",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Imipenem",
+    "fa": "ایمی‌پنم",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Meropenem",
+    "fa": "مروپنم",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Azithromycin",
+    "fa": "آزیترومایسین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Clarithromycin",
+    "fa": "کلاریترومایسین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Tilmicosin",
+    "fa": "تیلمیکوزین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Tobramycin",
+    "fa": "توبرامایسین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Amikacin",
+    "fa": "آمیکاسین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Streptomycin",
+    "fa": "استرپتومایسین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Bacitracin",
+    "fa": "باسیتراسین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Polymyxin B",
+    "fa": "پلی‌میکسین بی",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Colistin",
+    "fa": "کلیستین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Rifampin",
+    "fa": "ریفامپین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Vancomycin",
+    "fa": "وانکومایسین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Lincomycin",
+    "fa": "لینکومایسین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Clindamycin",
+    "fa": "کلیندامایسین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Spectinomycin",
+    "fa": "اسپکتینومایسین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Nitrofurantoin",
+    "fa": "نیتروفورانتوئین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Sulfadiazine",
+    "fa": "سولفادیازین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Sulfamethoxazole",
+    "fa": "سولفامتوکسازول",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Sulfadimethoxine",
+    "fa": "سولفادیمتوکسین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Danofloxacin",
+    "fa": "دانوفلوکساسین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Pradofloxacin",
+    "fa": "پرادوفلوکساسین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Difloxacin",
+    "fa": "دی‌فلوکساسین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Norfloxacin",
+    "fa": "نورفلوکساسین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Oxytetracycline",
+    "fa": "اکسی‌تتراسایکلین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Chlortetracycline",
+    "fa": "کلرتتراسایکلین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Minocycline",
+    "fa": "مینوسایکلین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Tiamulin",
+    "fa": "تیامولین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Valnemulin",
+    "fa": "والنمولین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Enramycin",
+    "fa": "انرامایسین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Avilamycin",
+    "fa": "آویلامایسین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Bambermycin",
+    "fa": "بامبرمایسین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Metronidazole",
+    "fa": "مترونیدازول",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Fenbendazole",
+    "fa": "فنبندازول",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Albendazole",
+    "fa": "آلبندازول",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Levamisole",
+    "fa": "لوامیزول",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Ivermectin",
+    "fa": "ایورمکتین",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Praziquantel",
+    "fa": "پرازیکوانتل",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Toltrazuril",
+    "fa": "تولترازوریل",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Amprolium",
+    "fa": "آمپرولیوم",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Mebendazole",
+    "fa": "مبندازول",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Thiabendazole",
+    "fa": "تیابندازول",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Oxfendazole",
+    "fa": "اکسفندازول",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Febantel",
+    "fa": "فبانتل",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Pyrantel",
+    "fa": "پیرانتل",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Morantel",
+    "fa": "مورانتل",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Doramectin",
+    "fa": "دورامکتین",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Eprinomectin",
+    "fa": "اپرینومکتین",
+    "aliases": [
+      "اپری‌مکتین"
+    ],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Moxidectin",
+    "fa": "مکسیدکتین",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Selamectin",
+    "fa": "سلامکتین",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Milbemycin",
+    "fa": "میلبمایسین",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Decoquinate",
+    "fa": "دکوکینات",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Diclazuril",
+    "fa": "دیکلازوریل",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Maduramicin",
+    "fa": "مادورامایسین",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Monensin",
+    "fa": "موننزین",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Salinomycin",
+    "fa": "سالینومایسین",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Nicarbazin",
+    "fa": "نیکاربازین",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Lasalocid",
+    "fa": "لازالوسید",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Robenidine",
+    "fa": "رابنیدین",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Tinidazole",
+    "fa": "تینیدازول",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Ronidazole",
+    "fa": "رونیدازول",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Dimetridazole",
+    "fa": "دیمتریدازول",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Clopidol",
+    "fa": "کلوپیدول",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Fipronil",
+    "fa": "فیپرونیل",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Imidacloprid",
+    "fa": "ایمیداکلوپرید",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Permethrin",
+    "fa": "پرمترین",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Amitraz",
+    "fa": "آمیتراز",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Carbaryl",
+    "fa": "کاربریل",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Lufenuron",
+    "fa": "لوفنورون",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Nitenpyram",
+    "fa": "نیتنپیرام",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Spinosad",
+    "fa": "اسپینوساد",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Fluralaner",
+    "fa": "فلورالانر",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Afoxolaner",
+    "fa": "آفوکسولانر",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Lotilaner",
+    "fa": "لوتیلانر",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Meloxicam",
+    "fa": "ملوکسیکام",
+    "aliases": [],
+    "groups": [
+      "ضد التهاب"
+    ]
+  },
+  {
+    "en": "Ketoprofen",
+    "fa": "کتوپروفن",
+    "aliases": [],
+    "groups": [
+      "ضد التهاب"
+    ]
+  },
+  {
+    "en": "Flunixin Meglumine",
+    "fa": "فلونیکسین مگلومین",
+    "aliases": [],
+    "groups": [
+      "ضد التهاب"
+    ]
+  },
+  {
+    "en": "Carprofen",
+    "fa": "کارپروفن",
+    "aliases": [],
+    "groups": [
+      "ضد التهاب"
+    ]
+  },
+  {
+    "en": "Phenylbutazone",
+    "fa": "فنیل‌بوتازون",
+    "aliases": [],
+    "groups": [
+      "ضد التهاب"
+    ]
+  },
+  {
+    "en": "Aspirin",
+    "fa": "آسپرین",
+    "aliases": [],
+    "groups": [
+      "ضد التهاب"
+    ]
+  },
+  {
+    "en": "Deracoxib",
+    "fa": "دراکوکسیب",
+    "aliases": [],
+    "groups": [
+      "ضد التهاب"
+    ]
+  },
+  {
+    "en": "Firocoxib",
+    "fa": "فیروکوکسیب",
+    "aliases": [],
+    "groups": [
+      "ضد التهاب"
+    ]
+  },
+  {
+    "en": "Robenacoxib",
+    "fa": "روبناکوکسیب",
+    "aliases": [],
+    "groups": [
+      "ضد التهاب"
+    ]
+  },
+  {
+    "en": "Meclofenamic Acid",
+    "fa": "مکلوفنامیک اسید",
+    "aliases": [],
+    "groups": [
+      "ضد التهاب"
+    ]
+  },
+  {
+    "en": "Piroxicam",
+    "fa": "پیروکسیکام",
+    "aliases": [],
+    "groups": [
+      "ضد التهاب"
+    ]
+  },
+  {
+    "en": "Tepoxalin",
+    "fa": "تپوکسالین",
+    "aliases": [],
+    "groups": [
+      "ضد التهاب"
+    ]
+  },
+  {
+    "en": "Etodolac",
+    "fa": "اتودولاک",
+    "aliases": [],
+    "groups": [
+      "ضد التهاب"
+    ]
+  },
+  {
+    "en": "Naproxen",
+    "fa": "ناپروکسن",
+    "aliases": [],
+    "groups": [
+      "ضد التهاب"
+    ]
+  },
+  {
+    "en": "Ibuprofen",
+    "fa": "ایبوپروفن",
+    "aliases": [],
+    "groups": [
+      "ضد التهاب"
+    ]
+  },
+  {
+    "en": "Dimethyl Sulfoxide",
+    "fa": "دیمتیل سولفوکسید",
+    "aliases": [],
+    "groups": [
+      "ضد التهاب"
+    ]
+  },
+  {
+    "en": "Dexamethasone",
+    "fa": "دگزامتازون",
+    "aliases": [],
+    "groups": [
+      "کورتیکواستروئید"
+    ]
+  },
+  {
+    "en": "Prednisolone",
+    "fa": "پردنیزولون",
+    "aliases": [],
+    "groups": [
+      "کورتیکواستروئید"
+    ]
+  },
+  {
+    "en": "Hydrocortisone",
+    "fa": "هیدروکورتیزون",
+    "aliases": [],
+    "groups": [
+      "کورتیکواستروئید"
+    ]
+  },
+  {
+    "en": "Prednisone",
+    "fa": "پردنیزون",
+    "aliases": [],
+    "groups": [
+      "کورتیکواستروئید"
+    ]
+  },
+  {
+    "en": "Triamcinolone",
+    "fa": "تریامسینولون",
+    "aliases": [],
+    "groups": [
+      "کورتیکواستروئید"
+    ]
+  },
+  {
+    "en": "Methylprednisolone",
+    "fa": "متیل‌پردنیزولون",
+    "aliases": [],
+    "groups": [
+      "کورتیکواستروئید"
+    ]
+  },
+  {
+    "en": "Betamethasone",
+    "fa": "بتامتازون",
+    "aliases": [],
+    "groups": [
+      "کورتیکواستروئید"
+    ]
+  },
+  {
+    "en": "Flumethasone",
+    "fa": "فلومتازون",
+    "aliases": [],
+    "groups": [
+      "کورتیکواستروئید"
+    ]
+  },
+  {
+    "en": "Isoflupredone",
+    "fa": "ایزوفلوپردون",
+    "aliases": [],
+    "groups": [
+      "کورتیکواستروئید"
+    ]
+  },
+  {
+    "en": "Budesonide",
+    "fa": "بودزوناید",
+    "aliases": [],
+    "groups": [
+      "کورتیکواستروئید"
+    ]
+  },
+  {
+    "en": "Fluticasone",
+    "fa": "فلوتیکازون",
+    "aliases": [],
+    "groups": [
+      "کورتیکواستروئید"
+    ]
+  },
+  {
+    "en": "Chlorpheniramine",
+    "fa": "کلرفنیرامین",
+    "aliases": [],
+    "groups": [
+      "ضد حساسیت"
+    ]
+  },
+  {
+    "en": "Diphenhydramine",
+    "fa": "دیفن‌هیدرامین",
+    "aliases": [],
+    "groups": [
+      "ضد حساسیت"
+    ]
+  },
+  {
+    "en": "Hydroxyzine",
+    "fa": "هیدروکسی‌زین",
+    "aliases": [],
+    "groups": [
+      "ضد حساسیت"
+    ]
+  },
+  {
+    "en": "Cetirizine",
+    "fa": "ستیریزین",
+    "aliases": [],
+    "groups": [
+      "ضد حساسیت"
+    ]
+  },
+  {
+    "en": "Loratadine",
+    "fa": "لوراتادین",
+    "aliases": [],
+    "groups": [
+      "ضد حساسیت"
+    ]
+  },
+  {
+    "en": "Fexofenadine",
+    "fa": "فکسوفنادین",
+    "aliases": [],
+    "groups": [
+      "ضد حساسیت"
+    ]
+  },
+  {
+    "en": "Cyproheptadine",
+    "fa": "سیپروهپتادین",
+    "aliases": [],
+    "groups": [
+      "ضد حساسیت"
+    ]
+  },
+  {
+    "en": "Clemastine",
+    "fa": "کلماستین",
+    "aliases": [],
+    "groups": [
+      "ضد حساسیت"
+    ]
+  },
+  {
+    "en": "Ketamine",
+    "fa": "کتامین",
+    "aliases": [],
+    "groups": [
+      "بیهوشی"
+    ]
+  },
+  {
+    "en": "Xylazine",
+    "fa": "زایلازین",
+    "aliases": [],
+    "groups": [
+      "بیهوشی"
+    ]
+  },
+  {
+    "en": "Isoflurane",
+    "fa": "ایزوفلوران",
+    "aliases": [],
+    "groups": [
+      "بیهوشی"
+    ]
+  },
+  {
+    "en": "Diazepam",
+    "fa": "دیازپام",
+    "aliases": [],
+    "groups": [
+      "بیهوشی"
+    ]
+  },
+  {
+    "en": "Midazolam",
+    "fa": "میدازولام",
+    "aliases": [],
+    "groups": [
+      "بیهوشی"
+    ]
+  },
+  {
+    "en": "Propofol",
+    "fa": "پروپوفول",
+    "aliases": [],
+    "groups": [
+      "بیهوشی"
+    ]
+  },
+  {
+    "en": "Tiletamine-Zolazepam",
+    "fa": "تیلتامین-زولازپام",
+    "aliases": [],
+    "groups": [
+      "بیهوشی"
+    ]
+  },
+  {
+    "en": "Alfaxalone",
+    "fa": "آلفاکسالون",
+    "aliases": [],
+    "groups": [
+      "بیهوشی"
+    ]
+  },
+  {
+    "en": "Sevoflurane",
+    "fa": "سووفلوران",
+    "aliases": [],
+    "groups": [
+      "بیهوشی"
+    ]
+  },
+  {
+    "en": "Thiopental",
+    "fa": "تیوپنتال",
+    "aliases": [],
+    "groups": [
+      "بیهوشی"
+    ]
+  },
+  {
+    "en": "Pentobarbital",
+    "fa": "پنتوباربیتال",
+    "aliases": [],
+    "groups": [
+      "بیهوشی"
+    ]
+  },
+  {
+    "en": "Medetomidine",
+    "fa": "مدتومیدین",
+    "aliases": [],
+    "groups": [
+      "بیهوشی"
+    ]
+  },
+  {
+    "en": "Dexmedetomidine",
+    "fa": "دکسمدتومیدین",
+    "aliases": [],
+    "groups": [
+      "بیهوشی"
+    ]
+  },
+  {
+    "en": "Acepromazine",
+    "fa": "آسپرومازین",
+    "aliases": [],
+    "groups": [
+      "بیهوشی"
+    ]
+  },
+  {
+    "en": "Atipamezole",
+    "fa": "آتیپامزول",
+    "aliases": [],
+    "groups": [
+      "بیهوشی"
+    ]
+  },
+  {
+    "en": "Flumazenil",
+    "fa": "فلومازنیل",
+    "aliases": [],
+    "groups": [
+      "بیهوشی"
+    ]
+  },
+  {
+    "en": "Doxapram",
+    "fa": "دوکساپرام",
+    "aliases": [],
+    "groups": [
+      "بیهوشی"
+    ]
+  },
+  {
+    "en": "Yohimbine",
+    "fa": "یوهمبین",
+    "aliases": [],
+    "groups": [
+      "بیهوشی"
+    ]
+  },
+  {
+    "en": "Glycopyrrolate",
+    "fa": "گلیکوپیرولات",
+    "aliases": [],
+    "groups": [
+      "بیهوشی"
+    ]
+  },
+  {
+    "en": "Phenobarbital",
+    "fa": "فنوباربیتال",
+    "aliases": [],
+    "groups": [
+      "بیهوشی",
+      "ضد تشنج"
+    ]
+  },
+  {
+    "en": "Chloral Hydrate",
+    "fa": "کلرال هیدرات",
+    "aliases": [],
+    "groups": [
+      "بیهوشی"
+    ]
+  },
+  {
+    "en": "Romifidine",
+    "fa": "رومیفیدین",
+    "aliases": [],
+    "groups": [
+      "بیهوشی"
+    ]
+  },
+  {
+    "en": "Detomidine",
+    "fa": "دتومیدین",
+    "aliases": [],
+    "groups": [
+      "بیهوشی"
+    ]
+  },
+  {
+    "en": "Guaifenesin",
+    "fa": "گوایفنزین",
+    "aliases": [],
+    "groups": [
+      "بیهوشی"
+    ]
+  },
+  {
+    "en": "Butorphanol",
+    "fa": "بوتورفانول",
+    "aliases": [],
+    "groups": [
+      "ضد درد"
+    ]
+  },
+  {
+    "en": "Tramadol",
+    "fa": "ترامادول",
+    "aliases": [],
+    "groups": [
+      "ضد درد"
+    ]
+  },
+  {
+    "en": "Gabapentin",
+    "fa": "گاباپنتین",
+    "aliases": [],
+    "groups": [
+      "ضد درد"
+    ]
+  },
+  {
+    "en": "Morphine",
+    "fa": "مورفین",
+    "aliases": [],
+    "groups": [
+      "ضد درد"
+    ]
+  },
+  {
+    "en": "Fentanyl",
+    "fa": "فنتانیل",
+    "aliases": [],
+    "groups": [
+      "ضد درد"
+    ]
+  },
+  {
+    "en": "Buprenorphine",
+    "fa": "بوپرنورفین",
+    "aliases": [],
+    "groups": [
+      "ضد درد"
+    ]
+  },
+  {
+    "en": "Hydromorphone",
+    "fa": "هیدرومورفون",
+    "aliases": [],
+    "groups": [
+      "ضد درد"
+    ]
+  },
+  {
+    "en": "Methadone",
+    "fa": "متادون",
+    "aliases": [],
+    "groups": [
+      "ضد درد"
+    ]
+  },
+  {
+    "en": "Lidocaine",
+    "fa": "لیدوکائین",
+    "aliases": [],
+    "groups": [
+      "ضد درد"
+    ]
+  },
+  {
+    "en": "Bupivacaine",
+    "fa": "بوپیواکائین",
+    "aliases": [],
+    "groups": [
+      "ضد درد"
+    ]
+  },
+  {
+    "en": "Mepivacaine",
+    "fa": "مپیواکائین",
+    "aliases": [],
+    "groups": [
+      "ضد درد"
+    ]
+  },
+  {
+    "en": "Meperidine",
+    "fa": "پتیدین",
+    "aliases": [],
+    "groups": [
+      "ضد درد"
+    ]
+  },
+  {
+    "en": "Amantadine",
+    "fa": "آمانتادین",
+    "aliases": [],
+    "groups": [
+      "ضد درد"
+    ]
+  },
+  {
+    "en": "Pregabalin",
+    "fa": "پرگابالین",
+    "aliases": [],
+    "groups": [
+      "ضد درد"
+    ]
+  },
+  {
+    "en": "Fluconazole",
+    "fa": "فلوکونازول",
+    "aliases": [],
+    "groups": [
+      "ضد قارچ"
+    ]
+  },
+  {
+    "en": "Nystatin",
+    "fa": "نیستاتین",
+    "aliases": [],
+    "groups": [
+      "ضد قارچ"
+    ]
+  },
+  {
+    "en": "Ketoconazole",
+    "fa": "کتوکونازول",
+    "aliases": [],
+    "groups": [
+      "ضد قارچ"
+    ]
+  },
+  {
+    "en": "Amphotericin B",
+    "fa": "آمفوتریسین بی",
+    "aliases": [],
+    "groups": [
+      "ضد قارچ"
+    ]
+  },
+  {
+    "en": "Itraconazole",
+    "fa": "ایتراکونازول",
+    "aliases": [],
+    "groups": [
+      "ضد قارچ"
+    ]
+  },
+  {
+    "en": "Voriconazole",
+    "fa": "وریکونازول",
+    "aliases": [],
+    "groups": [
+      "ضد قارچ"
+    ]
+  },
+  {
+    "en": "Posaconazole",
+    "fa": "پوزاکونازول",
+    "aliases": [],
+    "groups": [
+      "ضد قارچ"
+    ]
+  },
+  {
+    "en": "Terbinafine",
+    "fa": "تربینافین",
+    "aliases": [],
+    "groups": [
+      "ضد قارچ"
+    ]
+  },
+  {
+    "en": "Griseofulvin",
+    "fa": "گریزئوفولوین",
+    "aliases": [],
+    "groups": [
+      "ضد قارچ"
+    ]
+  },
+  {
+    "en": "Clotrimazole",
+    "fa": "کلوتریمازول",
+    "aliases": [],
+    "groups": [
+      "ضد قارچ"
+    ]
+  },
+  {
+    "en": "Miconazole",
+    "fa": "میکونازول",
+    "aliases": [],
+    "groups": [
+      "ضد قارچ"
+    ]
+  },
+  {
+    "en": "Caspofungin",
+    "fa": "کاسپوفانژین",
+    "aliases": [],
+    "groups": [
+      "ضد قارچ"
+    ]
+  },
+  {
+    "en": "Flucytosine",
+    "fa": "فلوسیتوزین",
+    "aliases": [],
+    "groups": [
+      "ضد قارچ"
+    ]
+  },
+  {
+    "en": "Multivitamin",
+    "fa": "مولتی‌ویتامین",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Vitamin A",
+    "fa": "ویتامین A",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Thiamine",
+    "fa": "ویتامین B1",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Riboflavin",
+    "fa": "ویتامین B2",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Niacin",
+    "fa": "ویتامین B3",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Pantothenic Acid",
+    "fa": "ویتامین B5",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Pyridoxine",
+    "fa": "ویتامین B6",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Folic Acid",
+    "fa": "ویتامین B9",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Cyanocobalamin",
+    "fa": "ویتامین B12",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Vitamin B Complex",
+    "fa": "ویتامین B کمپلکس",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Vitamin C",
+    "fa": "ویتامین C",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Vitamin D3",
+    "fa": "ویتامین D3",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Vitamin E",
+    "fa": "ویتامین E",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Vitamin E + Selenium",
+    "fa": "ویتامین E سلنیوم",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Phytonadione",
+    "fa": "ویتامین K1",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Menadione",
+    "fa": "ویتامین K3",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Calcium",
+    "fa": "کلسیم",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Calcium Gluconate",
+    "fa": "کلسیم گلوکونات",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Calcium Borogluconate",
+    "fa": "کلسیم بوروگلوکونات",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Phosphorus",
+    "fa": "فسفر",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Iron Dextran",
+    "fa": "آهن دکستران",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Zinc",
+    "fa": "روی",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Manganese",
+    "fa": "منگنز",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Copper",
+    "fa": "مس",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Selenium",
+    "fa": "سلنیوم",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Iodine",
+    "fa": "ید",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Electrolyte",
+    "fa": "الکترولیت",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Probiotic",
+    "fa": "پروبیوتیک",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Prebiotic",
+    "fa": "پری‌بیوتیک",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Amino Acid",
+    "fa": "اسید آمینه",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Methionine",
+    "fa": "متیونین",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Lysine",
+    "fa": "لیزین",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Choline",
+    "fa": "کولین",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Biotin",
+    "fa": "بیوتین",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Linoleic Acid",
+    "fa": "اسید لینولئیک",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Omega-3",
+    "fa": "امگا ۳",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Fish Oil",
+    "fa": "روغن ماهی",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Glucosamine",
+    "fa": "گلوکزامین",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Chondroitin",
+    "fa": "کندرویتین",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "L-Carnitine",
+    "fa": "ال-کارنیتین",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Taurine",
+    "fa": "تائورین",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Coenzyme Q10",
+    "fa": "کو-آنزیم Q10",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "SAMe",
+    "fa": "سام-ایی",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Silymarin",
+    "fa": "سیلی‌مارین",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Normal Saline",
+    "fa": "سرم نمکی",
+    "aliases": [],
+    "groups": [
+      "سرم و مایعات"
+    ]
+  },
+  {
+    "en": "Ringer Lactate",
+    "fa": "رینگر لاکتات",
+    "aliases": [],
+    "groups": [
+      "سرم و مایعات"
+    ]
+  },
+  {
+    "en": "Dextrose 5%",
+    "fa": "دکستروز ۵٪",
+    "aliases": [],
+    "groups": [
+      "سرم و مایعات"
+    ]
+  },
+  {
+    "en": "Dextrose 50%",
+    "fa": "دکستروز ۵۰٪",
+    "aliases": [],
+    "groups": [
+      "سرم و مایعات"
+    ]
+  },
+  {
+    "en": "Hetastarch",
+    "fa": "هتااستارچ",
+    "aliases": [],
+    "groups": [
+      "سرم و مایعات"
+    ]
+  },
+  {
+    "en": "Mannitol",
+    "fa": "مانیتول",
+    "aliases": [],
+    "groups": [
+      "سرم و مایعات"
+    ]
+  },
+  {
+    "en": "Sodium Bicarbonate",
+    "fa": "سدیم بیکربنات",
+    "aliases": [],
+    "groups": [
+      "سرم و مایعات"
+    ]
+  },
+  {
+    "en": "Potassium Chloride",
+    "fa": "پتاسیم کلراید",
+    "aliases": [],
+    "groups": [
+      "سرم و مایعات"
+    ]
+  },
+  {
+    "en": "Furosemide",
+    "fa": "فوروزماید",
+    "aliases": [],
+    "groups": [
+      "قلبی‌عروقی"
+    ]
+  },
+  {
+    "en": "Digoxin",
+    "fa": "دیگوکسین",
+    "aliases": [],
+    "groups": [
+      "قلبی‌عروقی"
+    ]
+  },
+  {
+    "en": "Benazepril",
+    "fa": "بنازپریل",
+    "aliases": [],
+    "groups": [
+      "قلبی‌عروقی"
+    ]
+  },
+  {
+    "en": "Pimobendan",
+    "fa": "پیموبندان",
+    "aliases": [],
+    "groups": [
+      "قلبی‌عروقی"
+    ]
+  },
+  {
+    "en": "Amlodipine",
+    "fa": "آملودیپین",
+    "aliases": [],
+    "groups": [
+      "قلبی‌عروقی"
+    ]
+  },
+  {
+    "en": "Atenolol",
+    "fa": "آتنولول",
+    "aliases": [],
+    "groups": [
+      "قلبی‌عروقی"
+    ]
+  },
+  {
+    "en": "Propranolol",
+    "fa": "پروپرانولول",
+    "aliases": [],
+    "groups": [
+      "قلبی‌عروقی"
+    ]
+  },
+  {
+    "en": "Diltiazem",
+    "fa": "دیلتیازم",
+    "aliases": [],
+    "groups": [
+      "قلبی‌عروقی"
+    ]
+  },
+  {
+    "en": "Hydralazine",
+    "fa": "هیدرالازین",
+    "aliases": [],
+    "groups": [
+      "قلبی‌عروقی"
+    ]
+  },
+  {
+    "en": "Nitroglycerin",
+    "fa": "نیتروگلیسیرین",
+    "aliases": [],
+    "groups": [
+      "قلبی‌عروقی"
+    ]
+  },
+  {
+    "en": "Nitroprusside",
+    "fa": "نیتروپروساید",
+    "aliases": [],
+    "groups": [
+      "قلبی‌عروقی"
+    ]
+  },
+  {
+    "en": "Dobutamine",
+    "fa": "دوبوتامین",
+    "aliases": [],
+    "groups": [
+      "قلبی‌عروقی"
+    ]
+  },
+  {
+    "en": "Dopamine",
+    "fa": "دوپامین",
+    "aliases": [],
+    "groups": [
+      "قلبی‌عروقی"
+    ]
+  },
+  {
+    "en": "Spironolactone",
+    "fa": "اسپیرونولاکتون",
+    "aliases": [],
+    "groups": [
+      "قلبی‌عروقی"
+    ]
+  },
+  {
+    "en": "Hydrochlorothiazide",
+    "fa": "هیدروکلروتیازید",
+    "aliases": [],
+    "groups": [
+      "قلبی‌عروقی"
+    ]
+  },
+  {
+    "en": "Torsemide",
+    "fa": "تورسماید",
+    "aliases": [],
+    "groups": [
+      "قلبی‌عروقی"
+    ]
+  },
+  {
+    "en": "Verapamil",
+    "fa": "وراپامیل",
+    "aliases": [],
+    "groups": [
+      "قلبی‌عروقی"
+    ]
+  },
+  {
+    "en": "Sotalol",
+    "fa": "سوتالول",
+    "aliases": [],
+    "groups": [
+      "قلبی‌عروقی"
+    ]
+  },
+  {
+    "en": "Procainamide",
+    "fa": "پروکائین‌آمید",
+    "aliases": [],
+    "groups": [
+      "قلبی‌عروقی"
+    ]
+  },
+  {
+    "en": "Lisinopril",
+    "fa": "لیزینوپریل",
+    "aliases": [],
+    "groups": [
+      "قلبی‌عروقی"
+    ]
+  },
+  {
+    "en": "Telmisartan",
+    "fa": "تلمیسارتان",
+    "aliases": [],
+    "groups": [
+      "قلبی‌عروقی"
+    ]
+  },
+  {
+    "en": "Sildenafil",
+    "fa": "سیلدنافیل",
+    "aliases": [],
+    "groups": [
+      "قلبی‌عروقی"
+    ]
+  },
+  {
+    "en": "Metoclopramide",
+    "fa": "متوکلوپرامید",
+    "aliases": [],
+    "groups": [
+      "گوارشی"
+    ]
+  },
+  {
+    "en": "Ranitidine",
+    "fa": "رانیتیدین",
+    "aliases": [],
+    "groups": [
+      "گوارشی"
+    ]
+  },
+  {
+    "en": "Omeprazole",
+    "fa": "امپرازول",
+    "aliases": [],
+    "groups": [
+      "گوارشی"
+    ]
+  },
+  {
+    "en": "Famotidine",
+    "fa": "فاموتیدین",
+    "aliases": [],
+    "groups": [
+      "گوارشی"
+    ]
+  },
+  {
+    "en": "Sucralfate",
+    "fa": "سوکرالفات",
+    "aliases": [],
+    "groups": [
+      "گوارشی"
+    ]
+  },
+  {
+    "en": "Misoprostol",
+    "fa": "میزوپروستول",
+    "aliases": [],
+    "groups": [
+      "گوارشی"
+    ]
+  },
+  {
+    "en": "Cisapride",
+    "fa": "سیزاپراید",
+    "aliases": [],
+    "groups": [
+      "گوارشی"
+    ]
+  },
+  {
+    "en": "Ondansetron",
+    "fa": "اوندانسترون",
+    "aliases": [],
+    "groups": [
+      "گوارشی"
+    ]
+  },
+  {
+    "en": "Maropitant Citrate",
+    "fa": "ماروپیتانت سیترات",
+    "aliases": [],
+    "groups": [
+      "گوارشی"
+    ]
+  },
+  {
+    "en": "Dolasetron",
+    "fa": "دولاسترون",
+    "aliases": [],
+    "groups": [
+      "گوارشی"
+    ]
+  },
+  {
+    "en": "Loperamide",
+    "fa": "لوپرامید",
+    "aliases": [],
+    "groups": [
+      "گوارشی"
+    ]
+  },
+  {
+    "en": "Bismuth Subsalicylate",
+    "fa": "بیسموت ساب‌سالیسیلات",
+    "aliases": [],
+    "groups": [
+      "گوارشی"
+    ]
+  },
+  {
+    "en": "Lactulose",
+    "fa": "لاکتولوز",
+    "aliases": [],
+    "groups": [
+      "گوارشی"
+    ]
+  },
+  {
+    "en": "Psyllium",
+    "fa": "پسیلیوم",
+    "aliases": [],
+    "groups": [
+      "گوارشی"
+    ]
+  },
+  {
+    "en": "Docusate Sodium",
+    "fa": "داکوزات سدیم",
+    "aliases": [],
+    "groups": [
+      "گوارشی"
+    ]
+  },
+  {
+    "en": "Pancreatin",
+    "fa": "پانکراتین",
+    "aliases": [],
+    "groups": [
+      "گوارشی"
+    ]
+  },
+  {
+    "en": "Pancrelipase",
+    "fa": "پانکرلیپاز",
+    "aliases": [],
+    "groups": [
+      "گوارشی"
+    ]
+  },
+  {
+    "en": "Lansoprazole",
+    "fa": "لانزوپرازول",
+    "aliases": [],
+    "groups": [
+      "گوارشی"
+    ]
+  },
+  {
+    "en": "Simethicone",
+    "fa": "سایمتیکون",
+    "aliases": [],
+    "groups": [
+      "گوارشی"
+    ]
+  },
+  {
+    "en": "Activated Charcoal",
+    "fa": "شارکل فعال",
+    "aliases": [],
+    "groups": [
+      "ضد سم"
+    ]
+  },
+  {
+    "en": "Atropine",
+    "fa": "آتروپین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌دوت"
+    ]
+  },
+  {
+    "en": "Pralidoxime",
+    "fa": "پرالیدوکسیم",
+    "aliases": [],
+    "groups": [
+      "آنتی‌دوت"
+    ]
+  },
+  {
+    "en": "Dimercaprol",
+    "fa": "دیمرکاپرول",
+    "aliases": [],
+    "groups": [
+      "آنتی‌دوت"
+    ]
+  },
+  {
+    "en": "EDTA",
+    "fa": "اتیلن دیامین تترا استیک اسید",
+    "aliases": [],
+    "groups": [
+      "آنتی‌دوت"
+    ]
+  },
+  {
+    "en": "Deferoxamine",
+    "fa": "دفروکسامین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌دوت"
+    ]
+  },
+  {
+    "en": "N-Acetylcysteine",
+    "fa": "ان-استیل سیستئین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌دوت"
+    ]
+  },
+  {
+    "en": "Ethanol",
+    "fa": "اتانول",
+    "aliases": [],
+    "groups": [
+      "آنتی‌دوت"
+    ]
+  },
+  {
+    "en": "Fomepizole",
+    "fa": "فومپیزول",
+    "aliases": [],
+    "groups": [
+      "آنتی‌دوت"
+    ]
+  },
+  {
+    "en": "Epinephrine",
+    "fa": "اپی‌نفرین",
+    "aliases": [],
+    "groups": [
+      "اورژانسی"
+    ]
+  },
+  {
+    "en": "Vasopressin",
+    "fa": "وازوپرسین",
+    "aliases": [],
+    "groups": [
+      "اورژانسی"
+    ]
+  },
+  {
+    "en": "Aminophylline",
+    "fa": "آمینوفیلین",
+    "aliases": [],
+    "groups": [
+      "اورژانسی"
+    ]
+  },
+  {
+    "en": "Theophylline",
+    "fa": "تئوفیلین",
+    "aliases": [],
+    "groups": [
+      "اورژانسی"
+    ]
+  },
+  {
+    "en": "Albuterol",
+    "fa": "آلبوترول",
+    "aliases": [],
+    "groups": [
+      "اورژانسی"
+    ]
+  },
+  {
+    "en": "Oxytocin",
+    "fa": "اکسی‌توسین",
+    "aliases": [],
+    "groups": [
+      "هورمونی"
+    ]
+  },
+  {
+    "en": "Desmopressin",
+    "fa": "دسموپرسین",
+    "aliases": [],
+    "groups": [
+      "هورمونی"
+    ]
+  },
+  {
+    "en": "Insulin",
+    "fa": "انسولین",
+    "aliases": [],
+    "groups": [
+      "هورمونی"
+    ]
+  },
+  {
+    "en": "Levothyroxine",
+    "fa": "لووتیروکسین",
+    "aliases": [],
+    "groups": [
+      "هورمونی"
+    ]
+  },
+  {
+    "en": "Methimazole",
+    "fa": "متی‌مازول",
+    "aliases": [],
+    "groups": [
+      "هورمونی"
+    ]
+  },
+  {
+    "en": "Testosterone",
+    "fa": "تستوسترون",
+    "aliases": [],
+    "groups": [
+      "هورمونی"
+    ]
+  },
+  {
+    "en": "Estradiol",
+    "fa": "استرادیول",
+    "aliases": [],
+    "groups": [
+      "هورمونی"
+    ]
+  },
+  {
+    "en": "Progesterone",
+    "fa": "پروژسترون",
+    "aliases": [],
+    "groups": [
+      "هورمونی"
+    ]
+  },
+  {
+    "en": "Megestrol",
+    "fa": "مژسترول",
+    "aliases": [],
+    "groups": [
+      "هورمونی"
+    ]
+  },
+  {
+    "en": "Altrenogest",
+    "fa": "آلترنوژست",
+    "aliases": [],
+    "groups": [
+      "هورمونی"
+    ]
+  },
+  {
+    "en": "GnRH Analog",
+    "fa": "GnRH آنالوگ",
+    "aliases": [],
+    "groups": [
+      "هورمونی"
+    ]
+  },
+  {
+    "en": "HCG",
+    "fa": "HCG",
+    "aliases": [],
+    "groups": [
+      "هورمونی"
+    ]
+  },
+  {
+    "en": "Prostaglandin F2a",
+    "fa": "پروستاگلاندین F2α",
+    "aliases": [],
+    "groups": [
+      "هورمونی"
+    ]
+  },
+  {
+    "en": "Cloprostenol",
+    "fa": "کلوپروستنول",
+    "aliases": [],
+    "groups": [
+      "هورمونی"
+    ]
+  },
+  {
+    "en": "Dinoprost",
+    "fa": "دینوپروست",
+    "aliases": [],
+    "groups": [
+      "هورمونی"
+    ]
+  },
+  {
+    "en": "Trilostane",
+    "fa": "تریلوستان",
+    "aliases": [],
+    "groups": [
+      "هورمونی"
+    ]
+  },
+  {
+    "en": "Mitotane",
+    "fa": "میتوتان",
+    "aliases": [],
+    "groups": [
+      "هورمونی"
+    ]
+  },
+  {
+    "en": "Deslorelin",
+    "fa": "دسلورلین",
+    "aliases": [],
+    "groups": [
+      "هورمونی"
+    ]
+  },
+  {
+    "en": "Cabergoline",
+    "fa": "کابرگولین",
+    "aliases": [],
+    "groups": [
+      "هورمونی"
+    ]
+  },
+  {
+    "en": "Bromocriptine",
+    "fa": "بروموکریپتین",
+    "aliases": [],
+    "groups": [
+      "هورمونی"
+    ]
+  },
+  {
+    "en": "Somatotropin",
+    "fa": "سوماتوتروپین",
+    "aliases": [],
+    "groups": [
+      "هورمونی"
+    ]
+  },
+  {
+    "en": "Calcitonin",
+    "fa": "کالسیتونین",
+    "aliases": [],
+    "groups": [
+      "هورمونی"
+    ]
+  },
+  {
+    "en": "Potassium Bromide",
+    "fa": "پتاسیم بروماید",
+    "aliases": [],
+    "groups": [
+      "ضد تشنج"
+    ]
+  },
+  {
+    "en": "Levetiracetam",
+    "fa": "لوتیراستام",
+    "aliases": [],
+    "groups": [
+      "ضد تشنج"
+    ]
+  },
+  {
+    "en": "Zonisamide",
+    "fa": "زونیساماید",
+    "aliases": [],
+    "groups": [
+      "ضد تشنج"
+    ]
+  },
+  {
+    "en": "Clonazepam",
+    "fa": "کلونازپام",
+    "aliases": [],
+    "groups": [
+      "ضد تشنج"
+    ]
+  },
+  {
+    "en": "Felbamate",
+    "fa": "فلبامات",
+    "aliases": [],
+    "groups": [
+      "ضد تشنج"
+    ]
+  },
+  {
+    "en": "Topiramate",
+    "fa": "توپیرامات",
+    "aliases": [],
+    "groups": [
+      "ضد تشنج"
+    ]
+  },
+  {
+    "en": "Imepitoin",
+    "fa": "ایمپیتوئین",
+    "aliases": [],
+    "groups": [
+      "ضد تشنج"
+    ]
+  },
+  {
+    "en": "Fluoxetine",
+    "fa": "فلوکستین",
+    "aliases": [],
+    "groups": [
+      "رفتاری"
+    ]
+  },
+  {
+    "en": "Clomipramine",
+    "fa": "کلومیپرامین",
+    "aliases": [],
+    "groups": [
+      "رفتاری"
+    ]
+  },
+  {
+    "en": "Amitriptyline",
+    "fa": "آمیتریپتیلین",
+    "aliases": [],
+    "groups": [
+      "رفتاری"
+    ]
+  },
+  {
+    "en": "Trazodone",
+    "fa": "ترازودون",
+    "aliases": [],
+    "groups": [
+      "رفتاری"
+    ]
+  },
+  {
+    "en": "Sertraline",
+    "fa": "سرترالین",
+    "aliases": [],
+    "groups": [
+      "رفتاری"
+    ]
+  },
+  {
+    "en": "Paroxetine",
+    "fa": "پاروکستین",
+    "aliases": [],
+    "groups": [
+      "رفتاری"
+    ]
+  },
+  {
+    "en": "Buspirone",
+    "fa": "بوسپیرون",
+    "aliases": [],
+    "groups": [
+      "رفتاری"
+    ]
+  },
+  {
+    "en": "Alprazolam",
+    "fa": "آلپرازولام",
+    "aliases": [],
+    "groups": [
+      "رفتاری"
+    ]
+  },
+  {
+    "en": "Selegiline",
+    "fa": "سلژیلین",
+    "aliases": [],
+    "groups": [
+      "رفتاری"
+    ]
+  },
+  {
+    "en": "Doxepin",
+    "fa": "دوکسپین",
+    "aliases": [],
+    "groups": [
+      "رفتاری"
+    ]
+  },
+  {
+    "en": "Cyclosporine",
+    "fa": "سیکلوسپورین",
+    "aliases": [],
+    "groups": [
+      "ایمنی"
+    ]
+  },
+  {
+    "en": "Azathioprine",
+    "fa": "آزاتیوپرین",
+    "aliases": [],
+    "groups": [
+      "ایمنی"
+    ]
+  },
+  {
+    "en": "Mycophenolate",
+    "fa": "مایکوفنولات",
+    "aliases": [],
+    "groups": [
+      "ایمنی"
+    ]
+  },
+  {
+    "en": "Cyclophosphamide",
+    "fa": "سیکلوفسفامید",
+    "aliases": [],
+    "groups": [
+      "ضد سرطان"
+    ]
+  },
+  {
+    "en": "Vincristine",
+    "fa": "وین‌کریستین",
+    "aliases": [],
+    "groups": [
+      "ضد سرطان"
+    ]
+  },
+  {
+    "en": "Doxorubicin",
+    "fa": "داکسوروبیسین",
+    "aliases": [],
+    "groups": [
+      "ضد سرطان"
+    ]
+  },
+  {
+    "en": "Carboplatin",
+    "fa": "کاربوپلاتین",
+    "aliases": [],
+    "groups": [
+      "ضد سرطان"
+    ]
+  },
+  {
+    "en": "Cisplatin",
+    "fa": "سیس‌پلاتین",
+    "aliases": [],
+    "groups": [
+      "ضد سرطان"
+    ]
+  },
+  {
+    "en": "Chlorambucil",
+    "fa": "کلرامبوسیل",
+    "aliases": [],
+    "groups": [
+      "ضد سرطان"
+    ]
+  },
+  {
+    "en": "Lomustine",
+    "fa": "لوموستین",
+    "aliases": [],
+    "groups": [
+      "ضد سرطان"
+    ]
+  },
+  {
+    "en": "Melphalan",
+    "fa": "ملفالان",
+    "aliases": [],
+    "groups": [
+      "ضد سرطان"
+    ]
+  },
+  {
+    "en": "Methotrexate",
+    "fa": "متوترکسات",
+    "aliases": [],
+    "groups": [
+      "ضد سرطان"
+    ]
+  },
+  {
+    "en": "Toceranib",
+    "fa": "توسرانیب",
+    "aliases": [],
+    "groups": [
+      "ضد سرطان"
+    ]
+  },
+  {
+    "en": "Masitinib",
+    "fa": "ماسیتینیب",
+    "aliases": [],
+    "groups": [
+      "ضد سرطان"
+    ]
+  },
+  {
+    "en": "Timolol",
+    "fa": "تیمولول",
+    "aliases": [],
+    "groups": [
+      "چشمی"
+    ]
+  },
+  {
+    "en": "Dorzolamide",
+    "fa": "دورزولامید",
+    "aliases": [],
+    "groups": [
+      "چشمی"
+    ]
+  },
+  {
+    "en": "Latanoprost",
+    "fa": "لاتانوپروست",
+    "aliases": [],
+    "groups": [
+      "چشمی"
+    ]
+  },
+  {
+    "en": "Tropicamide",
+    "fa": "تروپیکامید",
+    "aliases": [],
+    "groups": [
+      "چشمی"
+    ]
+  },
+  {
+    "en": "Phenylephrine Ophthalmic",
+    "fa": "فنیل‌افرین چشمی",
+    "aliases": [],
+    "groups": [
+      "چشمی"
+    ]
+  },
+  {
+    "en": "Cyclopentolate",
+    "fa": "سیکلوپنتولات",
+    "aliases": [],
+    "groups": [
+      "چشمی"
+    ]
+  },
+  {
+    "en": "Flurbiprofen Ophthalmic",
+    "fa": "فلوربیپروفن چشمی",
+    "aliases": [],
+    "groups": [
+      "چشمی"
+    ]
+  },
+  {
+    "en": "Diclofenac Ophthalmic",
+    "fa": "دیکلوفناک چشمی",
+    "aliases": [],
+    "groups": [
+      "چشمی"
+    ]
+  },
+  {
+    "en": "Ciprofloxacin Ophthalmic",
+    "fa": "سیپروفلوکساسین چشمی",
+    "aliases": [],
+    "groups": [
+      "چشمی"
+    ]
+  },
+  {
+    "en": "Gentamicin Ophthalmic",
+    "fa": "جنتامایسین چشمی",
+    "aliases": [],
+    "groups": [
+      "چشمی"
+    ]
+  },
+  {
+    "en": "Triple Antibiotic Ophthalmic",
+    "fa": "تری‌پل آنتی‌بیوتیک چشمی",
+    "aliases": [],
+    "groups": [
+      "چشمی"
+    ]
+  },
+  {
+    "en": "Chlorhexidine",
+    "fa": "کلرهگزیدین",
+    "aliases": [],
+    "groups": [
+      "پوستی"
+    ]
+  },
+  {
+    "en": "Povidone Iodine",
+    "fa": "پوویدون ید",
+    "aliases": [],
+    "groups": [
+      "پوستی"
+    ]
+  },
+  {
+    "en": "Sulfur",
+    "fa": "سولفور",
+    "aliases": [
+      "گوگرد"
+    ],
+    "groups": [
+      "پوستی"
+    ]
+  },
+  {
+    "en": "Benzoyl Peroxide",
+    "fa": "بنزوئیل پراکسید",
+    "aliases": [],
+    "groups": [
+      "پوستی"
+    ]
+  },
+  {
+    "en": "Mupirocin",
+    "fa": "موپیروسین",
+    "aliases": [],
+    "groups": [
+      "پوستی"
+    ]
+  },
+  {
+    "en": "Silver Sulfadiazine",
+    "fa": "سیلور سولفادیازین",
+    "aliases": [],
+    "groups": [
+      "پوستی"
+    ]
+  },
+  {
+    "en": "Tacrolimus",
+    "fa": "تاکرولیموس",
+    "aliases": [],
+    "groups": [
+      "پوستی"
+    ]
+  },
+  {
+    "en": "Hydrogen Peroxide",
+    "fa": "هیدروژن پراکسید",
+    "aliases": [],
+    "groups": [
+      "پوستی"
+    ]
+  },
+  {
+    "en": "Bromhexine",
+    "fa": "برمهگزین",
+    "aliases": [],
+    "groups": [
+      "تنفسی"
+    ]
+  },
+  {
+    "en": "Ambroxol",
+    "fa": "آمبروکسول",
+    "aliases": [],
+    "groups": [
+      "تنفسی"
+    ]
+  },
+  {
+    "en": "Dextromethorphan",
+    "fa": "دکسترومتورفان",
+    "aliases": [],
+    "groups": [
+      "تنفسی"
+    ]
+  },
+  {
+    "en": "Hydrocodone",
+    "fa": "هیدروکدون",
+    "aliases": [],
+    "groups": [
+      "تنفسی"
+    ]
+  },
+  {
+    "en": "Codeine",
+    "fa": "کدئین",
+    "aliases": [],
+    "groups": [
+      "تنفسی"
+    ]
+  },
+  {
+    "en": "Acetylcysteine",
+    "fa": "آستیل سیستئین",
+    "aliases": [],
+    "groups": [
+      "تنفسی"
+    ]
+  },
+  {
+    "en": "Phenazopyridine",
+    "fa": "فنازوپیریدین",
+    "aliases": [],
+    "groups": [
+      "ادراری"
+    ]
+  },
+  {
+    "en": "Phenoxybenzamine",
+    "fa": "فنوکسی‌بنزامین",
+    "aliases": [],
+    "groups": [
+      "ادراری"
+    ]
+  },
+  {
+    "en": "Prazosin",
+    "fa": "پرازوسین",
+    "aliases": [],
+    "groups": [
+      "ادراری"
+    ]
+  },
+  {
+    "en": "Tamsulosin",
+    "fa": "تامسولوسین",
+    "aliases": [],
+    "groups": [
+      "ادراری"
+    ]
+  },
+  {
+    "en": "Bethanechol",
+    "fa": "بتانکول",
+    "aliases": [],
+    "groups": [
+      "ادراری"
+    ]
+  },
+  {
+    "en": "Phenylpropanolamine",
+    "fa": "فنیل‌پروپانولامین",
+    "aliases": [],
+    "groups": [
+      "ادراری"
+    ]
+  },
+  {
+    "en": "Allopurinol",
+    "fa": "آلوپورینول",
+    "aliases": [],
+    "groups": [
+      "متفرقه"
+    ]
+  },
+  {
+    "en": "Colchicine",
+    "fa": "کلشی‌سین",
+    "aliases": [],
+    "groups": [
+      "متفرقه"
+    ]
+  },
+  {
+    "en": "Pentoxifylline",
+    "fa": "پنتوکسی‌فیلین",
+    "aliases": [],
+    "groups": [
+      "متفرقه"
+    ]
+  },
+  {
+    "en": "Dantrolene",
+    "fa": "دانترولن",
+    "aliases": [],
+    "groups": [
+      "متفرقه"
+    ]
+  },
+  {
+    "en": "Methocarbamol",
+    "fa": "متوکاربامول",
+    "aliases": [],
+    "groups": [
+      "متفرقه"
+    ]
+  },
+  {
+    "en": "Baclofen",
+    "fa": "باکلوفن",
+    "aliases": [],
+    "groups": [
+      "متفرقه"
+    ]
+  },
+  {
+    "en": "Ursodiol",
+    "fa": "اورسودیول",
+    "aliases": [],
+    "groups": [
+      "متفرقه"
+    ]
+  },
+  {
+    "en": "Mesalamine",
+    "fa": "مزالازین",
+    "aliases": [],
+    "groups": [
+      "متفرقه"
+    ]
+  },
+  {
+    "en": "Sulfasalazine",
+    "fa": "سولفاسالازین",
+    "aliases": [],
+    "groups": [
+      "متفرقه"
+    ]
+  },
+  {
+    "en": "Cromolyn Sodium",
+    "fa": "کرومولین سدیم",
+    "aliases": [],
+    "groups": [
+      "متفرقه"
+    ]
+  },
+  {
+    "en": "Ipratropium",
+    "fa": "ایپراتروپیوم",
+    "aliases": [],
+    "groups": [
+      "متفرقه"
+    ]
+  },
+  {
+    "en": "Menthol",
+    "fa": "منتول",
+    "aliases": [],
+    "groups": [
+      "متفرقه"
+    ]
+  },
+  {
+    "en": "Caffeine",
+    "fa": "کافئین",
+    "aliases": [],
+    "groups": [
+      "متفرقه"
+    ]
+  },
+  {
+    "en": "Ammonium Chloride",
+    "fa": "آمونیوم کلراید",
+    "aliases": [],
+    "groups": [
+      "متفرقه"
+    ]
+  },
+  {
+    "en": "Cefoperazone",
+    "fa": "سفوپرازون",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Tylan",
+    "fa": "تایلان",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Pen-Strep",
+    "fa": "پنی‌سیلین-استرپتومایسین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Fosfomycin",
+    "fa": "فسفومایسین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Novobiocin",
+    "fa": "نوبیوسین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Triclabendazole",
+    "fa": "تری‌کلابندازول",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Niclosamide",
+    "fa": "نیکلوزامید",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Oxyclozanide",
+    "fa": "اکسی‌کلوزاناید",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Rafoxanide",
+    "fa": "رافوکسانید",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Closantel",
+    "fa": "کلوزانتل",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Naftalofos",
+    "fa": "نافتالوفوس",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Halofuginone",
+    "fa": "هالوفوژنون",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Dexpanthenol",
+    "fa": "دکسپانتنول",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Butafosfan",
+    "fa": "بوتافسفان",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Hematinic",
+    "fa": "هماتینیک",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Ferrous Sulfate",
+    "fa": "فروس سولفات",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Vitamin AD3E",
+    "fa": "ویتامین AD3E",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Vitamin AD3EC",
+    "fa": "ویتامین AD3EC",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Cobalt",
+    "fa": "کبالت",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Metoprolol",
+    "fa": "متوپرولول",
+    "aliases": [],
+    "groups": [
+      "قلبی‌عروقی"
+    ]
+  },
+  {
+    "en": "Carvedilol",
+    "fa": "کارودیلول",
+    "aliases": [],
+    "groups": [
+      "قلبی‌عروقی"
+    ]
+  },
+  {
+    "en": "Ramipril",
+    "fa": "رامیپریل",
+    "aliases": [],
+    "groups": [
+      "قلبی‌عروقی"
+    ]
+  },
+  {
+    "en": "Captopril",
+    "fa": "کاپتوپریل",
+    "aliases": [],
+    "groups": [
+      "قلبی‌عروقی"
+    ]
+  },
+  {
+    "en": "Pantoprazole",
+    "fa": "پنتوپرازول",
+    "aliases": [],
+    "groups": [
+      "گوارشی"
+    ]
+  },
+  {
+    "en": "Domperidone",
+    "fa": "دم‌پریدون",
+    "aliases": [],
+    "groups": [
+      "گوارشی"
+    ]
+  },
+  {
+    "en": "Erythropoietin",
+    "fa": "اریتروپوئیتین",
+    "aliases": [],
+    "groups": [
+      "هورمونی"
+    ]
+  },
+  {
+    "en": "Thyrotropin",
+    "fa": "تیروتروپین",
+    "aliases": [],
+    "groups": [
+      "هورمونی"
+    ]
+  },
+  {
+    "en": "Corticotropin",
+    "fa": "کورتیکوتروپین",
+    "aliases": [],
+    "groups": [
+      "هورمونی"
+    ]
+  },
+  {
+    "en": "Finasteride",
+    "fa": "فینسترید",
+    "aliases": [],
+    "groups": [
+      "هورمونی"
+    ]
+  },
+  {
+    "en": "Etamsylate",
+    "fa": "اتامسیلات",
+    "aliases": [],
+    "groups": [
+      "اورژانسی"
+    ]
+  },
+  {
+    "en": "Tranexamic Acid",
+    "fa": "ترانگزامیک اسید",
+    "aliases": [],
+    "groups": [
+      "اورژانسی"
+    ]
+  },
+  {
+    "en": "Aminocaproic Acid",
+    "fa": "آمینوکاپروئیک اسید",
+    "aliases": [],
+    "groups": [
+      "اورژانسی"
+    ]
+  },
+  {
+    "en": "Heparin",
+    "fa": "هپارین",
+    "aliases": [],
+    "groups": [
+      "قلبی‌عروقی"
+    ]
+  },
+  {
+    "en": "Warfarin",
+    "fa": "وارفارین",
+    "aliases": [],
+    "groups": [
+      "قلبی‌عروقی"
+    ]
+  },
+  {
+    "en": "Clopidogrel",
+    "fa": "کلوپیدوگرل",
+    "aliases": [],
+    "groups": [
+      "قلبی‌عروقی"
+    ]
+  },
+  {
+    "en": "Danaparoid",
+    "fa": "داناپاروئید",
+    "aliases": [],
+    "groups": [
+      "قلبی‌عروقی"
+    ]
+  },
+  {
+    "en": "Acyclovir",
+    "fa": "آسیکلوویر",
+    "aliases": [],
+    "groups": [
+      "ضد ویروس"
+    ]
+  },
+  {
+    "en": "Famciclovir",
+    "fa": "فامسیکلوویر",
+    "aliases": [],
+    "groups": [
+      "ضد ویروس"
+    ]
+  },
+  {
+    "en": "Interferon",
+    "fa": "اینترفرون",
+    "aliases": [],
+    "groups": [
+      "ضد ویروس"
+    ]
+  },
+  {
+    "en": "Oseltamivir",
+    "fa": "اوسلتامیویر",
+    "aliases": [],
+    "groups": [
+      "ضد ویروس"
+    ]
+  },
+  {
+    "en": "Zidovudine",
+    "fa": "زیدوودین",
+    "aliases": [],
+    "groups": [
+      "ضد ویروس"
+    ]
+  },
+  {
+    "en": "Mineral Mix",
+    "fa": "مینرال‌میکس",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Vitamin Premix",
+    "fa": "پرمیکس ویتامینه",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Antioxidant",
+    "fa": "آنتی‌اکسیدان",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Betaine",
+    "fa": "بتائین",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Inositol",
+    "fa": "اینوزیتول",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Spirulina",
+    "fa": "اسپیرولینا",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Thyme Extract",
+    "fa": "عصاره آویشن",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Eucalyptus Oil",
+    "fa": "اسانس اکالیپتوس",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Garlic Extract",
+    "fa": "عصاره سیر",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Apple Cider Vinegar",
+    "fa": "سرکه سیب",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Butyric Acid",
+    "fa": "اسید بوتیریک",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Acetic Acid",
+    "fa": "اسید استیک",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Formalin",
+    "fa": "فرمالین",
+    "aliases": [],
+    "groups": [
+      "ضد عفونی"
+    ]
+  },
+  {
+    "en": "Glutaraldehyde",
+    "fa": "گلوتارآلدهید",
+    "aliases": [],
+    "groups": [
+      "ضد عفونی"
+    ]
+  },
+  {
+    "en": "Sodium Hypochlorite",
+    "fa": "هیپوکلریت سدیم",
+    "aliases": [],
+    "groups": [
+      "ضد عفونی"
+    ]
+  },
+  {
+    "en": "Benzalkonium Chloride",
+    "fa": "بنزالکونیوم کلراید",
+    "aliases": [],
+    "groups": [
+      "ضد عفونی"
+    ]
+  },
+  {
+    "en": "Phenol",
+    "fa": "فنل",
+    "aliases": [],
+    "groups": [
+      "ضد عفونی"
+    ]
+  },
+  {
+    "en": "Cresol",
+    "fa": "کرزول",
+    "aliases": [],
+    "groups": [
+      "ضد عفونی"
+    ]
+  },
+  {
+    "en": "Calcium Oxide",
+    "fa": "سوخته آهک",
+    "aliases": [],
+    "groups": [
+      "ضد عفونی"
+    ]
+  },
+  {
+    "en": "Peracetic Acid",
+    "fa": "پراستیک اسید",
+    "aliases": [],
+    "groups": [
+      "ضد عفونی"
+    ]
+  },
+  {
+    "en": "Chlorine Dioxide",
+    "fa": "کلرین دی‌اکساید",
+    "aliases": [],
+    "groups": [
+      "ضد عفونی"
+    ]
+  },
+  {
+    "en": "Aerosil",
+    "fa": "آئروسیل",
+    "aliases": [],
+    "groups": [
+      "متفرقه"
+    ]
+  },
+  {
+    "en": "Kaolin Pectin",
+    "fa": "کائولین پکتین",
+    "aliases": [],
+    "groups": [
+      "گوارشی"
+    ]
+  },
+  {
+    "en": "Paraffin Oil",
+    "fa": "روغن پارافین",
+    "aliases": [],
+    "groups": [
+      "گوارشی"
+    ]
+  },
+  {
+    "en": "Castor Oil",
+    "fa": "روغن کرچک",
+    "aliases": [],
+    "groups": [
+      "گوارشی"
+    ]
+  },
+  {
+    "en": "Milbemycin Oxime",
+    "fa": "میلبمایسین اکسیم",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Oxyquinoline",
+    "fa": "اکسی‌کوئینولین",
+    "aliases": [],
+    "groups": [
+      "ضد عفونی"
+    ]
+  },
+  {
+    "en": "Copper Sulfate",
+    "fa": "کوپر سولفات",
+    "aliases": [],
+    "groups": [
+      "ضد عفونی"
+    ]
+  },
+  {
+    "en": "Linseed",
+    "fa": "لینسید",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Zinc Oxide",
+    "fa": "زینک اکساید",
+    "aliases": [],
+    "groups": [
+      "پوستی"
+    ]
+  },
+  {
+    "en": "Diethylcarbamazine",
+    "fa": "دی‌اتیل‌کاربامازین",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Oxibendazole",
+    "fa": "اکسیبندازول",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Cambendazole",
+    "fa": "کامبندازول",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Bithionol",
+    "fa": "بیتیونول",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Nitroxinil",
+    "fa": "نیتروکسینیل",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Tiaprost",
+    "fa": "تایاپروست",
+    "aliases": [],
+    "groups": [
+      "هورمونی"
+    ]
+  },
+  {
+    "en": "Fenprostalene",
+    "fa": "فنپروستالن",
+    "aliases": [],
+    "groups": [
+      "هورمونی"
+    ]
+  },
+  {
+    "en": "Sodium Iodide",
+    "fa": "آیوداید سدیم",
+    "aliases": [],
+    "groups": [
+      "تقویتی"
+    ]
+  },
+  {
+    "en": "Flubendazole",
+    "fa": "فلوبندازول",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Tetramisole",
+    "fa": "تترامیزول",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Monepantel",
+    "fa": "مونپانتل",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Derquantel",
+    "fa": "درکوانتل",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Abamectin",
+    "fa": "ابامکتین",
+    "aliases": [],
+    "groups": [
+      "ضد انگل"
+    ]
+  },
+  {
+    "en": "Ammonium Molybdate",
+    "fa": "آمونیوم مولیبدات",
+    "aliases": [],
+    "groups": [
+      "آنتی‌دوت"
+    ]
+  },
+  {
+    "en": "Calcium EDTA",
+    "fa": "کلسیم ای‌دی‌تی‌ای",
+    "aliases": [],
+    "groups": [
+      "آنتی‌دوت"
+    ]
+  },
+  {
+    "en": "Methylene Blue",
+    "fa": "متیلن بلو",
+    "aliases": [],
+    "groups": [
+      "آنتی‌دوت"
+    ]
+  },
+  {
+    "en": "Blood Plasma",
+    "fa": "پلاسمای خون",
+    "aliases": [],
+    "groups": [
+      "سرم و مایعات"
+    ]
+  },
+  {
+    "en": "Whole Blood",
+    "fa": "خون کامل",
+    "aliases": [],
+    "groups": [
+      "سرم و مایعات"
+    ]
+  },
+  {
+    "en": "Gelatin Succinate",
+    "fa": "ژلاتین ساکسینات",
+    "aliases": [],
+    "groups": [
+      "سرم و مایعات"
+    ]
+  },
+  {
+    "en": "Benzathine Penicillin",
+    "fa": "پنی‌سیلین بنزاتین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Procaine Penicillin",
+    "fa": "پنی‌سیلین پروکائین",
+    "aliases": [],
+    "groups": [
+      "آنتی‌بیوتیک"
+    ]
+  },
+  {
+    "en": "Tolfenamic Acid",
+    "fa": "تولفنامیک اسید",
+    "aliases": [],
+    "groups": [
+      "ضد التهاب"
+    ]
+  },
+  {
+    "en": "Venlafaxine",
+    "fa": "ونلافاکسین",
+    "aliases": [],
+    "groups": [
+      "رفتاری"
+    ]
+  },
+  {
+    "en": "Mirtazapine",
+    "fa": "میرتازاپین",
+    "aliases": [],
+    "groups": [
+      "رفتاری"
+    ]
+  },
+  {
+    "en": "Succinylcholine",
+    "fa": "سوکسینیل‌کولین",
+    "aliases": [],
+    "groups": [
+      "بیهوشی"
+    ]
+  },
+  {
+    "en": "Etomidate",
+    "fa": "اتومیدات",
+    "aliases": [],
+    "groups": [
+      "بیهوشی"
+    ]
+  },
+  {
+    "en": "Pancuronium",
+    "fa": "پانکرونیوم",
+    "aliases": [],
+    "groups": [
+      "بیهوشی"
+    ]
+  }
+]
