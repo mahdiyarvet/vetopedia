@@ -2,6 +2,7 @@ import {useEffect, useState} from 'react'
 import {ArrowLeft, BookOpen, Calculator, ChevronLeft, Compass, Globe2, LayoutGrid, LibraryBig, MapPin, PawPrint, Pill, Stethoscope, Sun, ScanLine, FileText} from 'lucide-react'
 import {articles, lookup, number, handouts, references, searchURL, at, type Item} from './catalog'
 import {PhotoCard, SearchBox, SectionTitle, List} from './ui'
+import ProductPreview from './ProductPreview'
 
 const quick=[
   ['drugs','بانک داروها','جست‌وجوی فارسی و انگلیسی','vials'],
@@ -36,13 +37,11 @@ export default function Home(){
           <div className="launch-kicker"><LibraryBig size={20}/>جست‌وجو در منابع دامپزشکی</div>
           <h2 id="product-name" dir="ltr">VetRef <span>Pro</span></h2>
           <strong>فارسی بپرس، صفحهٔ کتاب را پیدا کن</strong>
-          <p>در کتاب‌های PDF خودت به فارسی یا انگلیسی جست‌وجو کن و متن مرتبط را با نام کتاب و شمارهٔ صفحه ببین.</p>
+          <p>بین کتاب‌های PDF خودت جست‌وجو کن. عبارت فارسی یا انگلیسی را بنویس تا متن مرتبط، نام کتاب و شمارهٔ صفحه را یک‌جا ببینی.</p>
           <a className="ref-promo" href="/vetref/">معرفی و دانلود VetRef Pro <ArrowLeft size={20}/></a>
-          <small>ویندوز ۱۰ و ۱۱ · نیازمند اشتراک</small>
+          <small>ویندوز ۱۰ و ۱۱ · نیازمند اشتراک · بدون کتاب همراه</small>
         </div>
-        <a className="launch-screen" href="/vetref/" aria-label="مشاهدهٔ امکانات وت‌رف پرو">
-          <img width="1680" height="1010" fetchPriority="high" src="/vetref/search-light.webp" alt="نتیجهٔ جست‌وجوی فارسی برای خرگوش در کتاب نمونهٔ VetRef Pro"/>
-        </a>
+        <ProductPreview home/>
       </div>
     </section>
     <section className="hero">

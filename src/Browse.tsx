@@ -52,7 +52,11 @@ export function Browse({path,start}:{path:string,start:URLSearchParams}){
         </select>}
         <span aria-live="polite">{number(filtered.length)} مورد</span>
       </div>
-      {path!=='drugs'&&<div className="tabs filters">{['',...allGroups].map(g=><button key={g} aria-pressed={g===active} onClick={()=>update(query,g)}>{g||'همه'}</button>)}</div>}
+      {path!=='drugs'&&<div className="tabs filters">{['',...allGroups].map(g=>{
+        const total=g?matches.filter(x=>tags(x).includes(g)).length:matches.length
+        if(query.trim()&&g&&g!==active&&!total)return null
+        return <button key={g} aria-pressed={g===active} onClick={()=>update(query,g)}>{g||'همه'}{query.trim()&&<small>{number(total)}</small>}</button>
+      })}</div>}
     </>}
     {near&&shown.length>0&&<p className="near" role="status">موردی با همهٔ این کلمات پیدا نشد. این‌ها نزدیک‌ترین نتیجه‌ها هستند.</p>}
     {path==='saved'&&!items.length?<div className="blank"><Bookmark size={40}/><h3>هنوز چیزی نشان نکرده‌اید</h3><p>کنار مقاله، ابزار یا دارو روی نشانک بزنید تا اینجا در دسترس باشد.</p><a className="primary" href="/explore/">مرور بخش‌ها<ArrowLeft size={17}/></a></div>
@@ -60,7 +64,8 @@ export function Browse({path,start}:{path:string,start:URLSearchParams}){
     :shown.length&&['species','guides'].includes(path)?<div className="cards species-grid">{shown.map(x=><article key={x.id} className="animal">
       <a {...linkProps(x)}><img alt="" src={photo(x)} loading="lazy"/><div><h3>{x.species}</h3><small dir="ltr">{x.subtitle}</small></div></a><Save item={x}/>
     </article>)}</div>
-    :<List items={shown}/>}
+    :<List items={shown} empty={active&&matches.length?<><h3>در این گروه نتیجه‌ای پیدا نشد</h3>
+      <button className="outline" onClick={()=>update(query,'')}>دیدن {number(matches.length)} مورد در همهٔ گروه‌ها<ArrowLeft size={16}/></button></>:undefined}/>}
     <More total={filtered.length} shown={limit} increase={()=>{history.replaceState({limit:limit+16},'');more(limit+16)}}/>
     {path==='systems'&&<div className="note">
       <h3>برنامه‌های داخلی</h3><p>مانوک برای پیگیری ویزیت و پروندهٔ حیوان، Vet Hospital برای مدیریت درمانگاه و VetRef Pro برای جست‌وجو در کتابخانهٔ محلی طراحی شده‌اند. وتوپدیا به داده‌های این برنامه‌ها دسترسی ندارد.</p>

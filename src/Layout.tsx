@@ -1,6 +1,7 @@
 import {useContext, useEffect, useRef, useState} from 'react'
-import {Bookmark, ChevronDown, Menu, Moon, Sun, X, Search} from 'lucide-react'
-import {Saved,Brand} from './ui'
+import {flushSync} from 'react-dom'
+import {Bookmark, ChevronDown, Menu, Moon, Sun, X, Search, House, Stethoscope, LibraryBig, ArrowLeft} from 'lucide-react'
+import {Saved,Brand,SearchBox} from './ui'
 import {number,at} from './catalog'
 
 const links=[
@@ -9,10 +10,36 @@ const links=[
   {label:'بانک داروها',to:'drugs'},
   {label:'ابزارهای بالینی',to:'tools',sub:[['همه ابزارها','tools'],['برگهٔ پس از ویزیت','aftercare'],['محاسبه دوز دارو','calc/dose'],['سرعت انفوزیون','calc/infusion'],['تغییر وزن','calc/weight'],['تبدیل واحدها','calc/convert']]},
   {label:'کتابخانه',to:'library'},
-  {label:'سامانه‌ها',to:'systems',sub:[['همه سامانه‌ها','systems'],['VetRef Pro','vetref']]},
+  {label:'سامانه‌ها',to:'systems'},
   {label:'VetRef Pro',to:'vetref'}
 ]
 export function Header({path}:{path:string}){
+  const dialog=useRef<HTMLDialogElement>(null)
+  const [searching,setSearching]=useState(false)
+  function quickSearch(){
+    hide()
+    flushSync(()=>setSearching(true))
+    dialog.current?.showModal()
+    dialog.current?.querySelector('input')?.focus()
+  }
+  useEffect(()=>{
+    const shortcut=(e:KeyboardEvent)=>{
+      if(e.key.toLowerCase()==='k'&&(e.ctrlKey||e.metaKey)){
+        e.preventDefault()
+        if(dialog.current?.open)dialog.current.close()
+        else quickSearch()
+      }
+    }
+    const done=()=>dialog.current?.close()
+    window.addEventListener('keydown',shortcut)
+    window.addEventListener('vetopedia:go',done)
+    window.addEventListener('popstate',done)
+    return ()=>{
+      window.removeEventListener('keydown',shortcut)
+      window.removeEventListener('vetopedia:go',done)
+      window.removeEventListener('popstate',done)
+    }
+  },[])
   const [open,setOpen]=useState('')
   const [menu,toggle]=useState(false)
   const [dark,setDark]=useState(false)
@@ -34,7 +61,7 @@ export function Header({path}:{path:string}){
     try{localStorage.setItem('vetopedia.theme',val)}catch{}
     setDark(!dark)
   }
-  return <header ref={ref} className="masthead" onClick={e=>{if((e.target as Element).closest('a'))hide()}}>
+  return <><header ref={ref} className="masthead" onClick={e=>{if((e.target as Element).closest('a'))hide()}}>
     <div className="wrap head-inner">
       <button className="hamburger" aria-label="فهرست" aria-expanded={menu} onClick={()=>toggle(!menu)}>{menu?<X/>:<Menu/>}</button>
       <Brand/>
@@ -48,12 +75,27 @@ export function Header({path}:{path:string}){
         })}
       </nav>
       <div className="actions">
-        {path!==''&&path!=='search'&&<a href="/search/" aria-label="جست‌وجو" className="action-icon"><Search size={20}/></a>}
+        <button className="action-icon search-action" onClick={quickSearch} title="جست‌وجوی سریع (Ctrl + K)" aria-label="جست‌وجوی سریع"><Search size={20}/></button>
         <button className="action-icon" aria-label={dark?'حالت روشن':'حالت تیره'} onClick={switchDark}>{dark?<Sun size={21}/>:<Moon size={21}/>}</button>
         <a href="/saved/" className="primary" aria-label="نشان‌شده‌ها"><Bookmark size={18}/><span>نشان‌شده‌ها</span>{ids.length>0&&<b>{number(ids.length)}</b>}</a>
       </div>
     </div>
   </header>
+  <nav className="pocket" aria-label="میان‌برهای موبایل">
+    <a href="/" aria-current={!path?'page':undefined}><House/>خانه</a>
+    <a href="/tools/" aria-current={/^(tools|calc|aftercare)/.test(path)?'page':undefined}><Stethoscope/>ابزارها</a>
+    <button onClick={quickSearch}><Search/>جست‌وجو</button>
+    <a href="/vetref/" aria-current={path==='vetref'?'page':undefined}><LibraryBig/>VetRef Pro</a>
+    <a href="/saved/" aria-current={path==='saved'?'page':undefined}><Bookmark/>نشان‌ها</a>
+  </nav>
+  <dialog ref={dialog} className="quick-dialog" aria-label="جست‌وجوی سریع" onClose={()=>setSearching(false)}
+    onClick={e=>{if(e.target===dialog.current||(e.target as Element).closest('a'))dialog.current?.close()}}>
+    <div><div className="quick-title"><strong>جست‌وجو در وتوپدیا</strong><button onClick={()=>dialog.current?.close()} aria-label="بستن"><X size={20}/></button></div>
+    {searching&&<SearchBox popup/>}
+    <div className="jump-links">{[['vetref','VetRef Pro'],['calc/dose','محاسبه دوز'],['species','اطلس گونه‌ها'],['aftercare','برگهٔ ویزیت']].map(([to,title])=>
+      <a key={to} href={at(to)}>{title}<ArrowLeft size={15}/></a>)}</div>
+    <a className="textlink" href="/search/">جست‌وجو با فیلتر دسته‌بندی<ArrowLeft size={16}/></a></div>
+  </dialog></>
 }
 export function Footer(){
   return <footer><div className="wrap footer-inner">

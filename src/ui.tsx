@@ -1,4 +1,4 @@
-import {createContext, useContext, useState, useEffect, useRef, type ReactNode} from 'react'
+import {createContext, useContext, useState, useEffect, useRef, useId, type ReactNode} from 'react'
 import {ArrowLeft, Bookmark, Check, ChevronLeft, Copy, ExternalLink, FileText, LibraryBig, Globe2, PawPrint, Pill, Stethoscope, Calculator, Search, X, BookOpen, CornerDownLeft, type LucideIcon} from 'lucide-react'
 import {type Item, type Kind, number, kinds, linkProps, photo, date, searchURL, at} from './catalog'
 import {find, loadBodies} from './search'
@@ -55,34 +55,37 @@ export function List({items,empty}:{items:Item[],empty?:ReactNode}){
   return <div className="results">{items.map(item=><Result item={item} key={item.id}/>)}</div>
 }
 
-export function SearchBox(){
+export function SearchBox({popup=false}:{popup?:boolean}){
+  const uid=useId()
   const [query,set]=useState('')
   const [focused,show]=useState(false)
   const [index,pick]=useState(-1)
   const field=useRef<HTMLInputElement>(null)
   const [,arrived]=useState(false)
-  const found=query.trim()?find(query).items.slice(0,5):[]
+  const {items,near}=query.trim()?find(query):{items:[],near:false}
+  const found=items.slice(0,5)
   const expanded=focused&&!!query.trim()
   const close=()=>{show(false);pick(-1)}
   useEffect(()=>{
+    if(popup){field.current?.focus();return}
     const handler=(e:KeyboardEvent)=>{
-      if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!(e.target instanceof HTMLInputElement)){
+      if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!(e.target instanceof HTMLInputElement)&&!document.querySelector('dialog[open]')){
         e.preventDefault();field.current?.focus()
       }
     }
     window.addEventListener('keydown',handler)
     return ()=>window.removeEventListener('keydown',handler)
-  },[])
+  },[popup])
   return <form className={'searchbox'+(focused?' focused':'')} role="search"
     onSubmit={e=>{e.preventDefault()
       if(!query.trim()){field.current?.focus();return}
-      if(expanded&&index>=0&&found[index]){document.getElementById('opt'+index)?.click()}
+      if(expanded&&index>=0&&found[index]){document.getElementById(uid+'opt'+index)?.click()}
       else go(searchURL(query))
       close()
     }}
     onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget)) close()}}>
     <input ref={field} placeholder="جست‌وجوی دارو، بیماری، گونه یا ابزار..." value={query} dir="auto" role="combobox"
-      aria-label="جست‌وجوی سراسری" aria-controls="suggestions" aria-expanded={expanded} aria-autocomplete="list" aria-activedescendant={index>=0?'opt'+index:undefined}
+      aria-label="جست‌وجوی سراسری" aria-controls={expanded?uid:undefined} aria-expanded={expanded} aria-autocomplete="list" aria-activedescendant={index>=0?uid+'opt'+index:undefined}
       onFocus={()=>{show(true);loadBodies().then(arrived)}} onChange={e=>{set(e.target.value);show(true);pick(-1)}}
       onKeyDown={e=>{
         if(e.key==='Escape'){close();field.current?.blur()}
@@ -90,12 +93,12 @@ export function SearchBox(){
       }}/>
     {query?<button type="button" className="clear" aria-label="پاک کردن" onClick={()=>{set('');pick(-1);field.current?.focus()}}><X size={19}/></button>:<kbd>/</kbd>}
     <button className="go" aria-label="جست‌وجو"><Search size={24} strokeWidth={2.25}/></button>
-    {expanded&&<div className="suggest" id="suggestions" role="listbox" aria-label="نتایج پیشنهادی">
-      {found.map((item,i)=>{const Icon=symbols[item.kind];return <a key={item.id} id={'opt'+i} role="option" aria-selected={i===index}
+    {expanded&&<div className="suggest" id={uid} role="listbox" aria-label="نتایج پیشنهادی">
+      {found.map((item,i)=>{const Icon=symbols[item.kind];return <a key={item.id} id={uid+'opt'+i} role="option" aria-selected={i===index}
         {...linkProps(item)} onMouseDown={e=>e.preventDefault()} onClick={close}>
         <Icon size={17}/><span dir="auto">{item.title}</span><small>{kinds[item.kind]}</small></a>})}
       <a href={searchURL(query)} className="all" role="option" aria-selected={index===-1} onMouseDown={e=>e.preventDefault()}>
-        <CornerDownLeft size={16}/>{found.length?'مشاهدهٔ همهٔ نتایج':'نتیجه‌ای پیدا نشد · تغییر جست‌وجو'}</a>
+        <CornerDownLeft size={16}/>{found.length?'مشاهدهٔ '+number(items.length)+(near?' نتیجهٔ نزدیک':' نتیجه'):'نتیجه‌ای پیدا نشد · تغییر جست‌وجو'}</a>
     </div>}
   </form>
 }

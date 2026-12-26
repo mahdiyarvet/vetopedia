@@ -1,6 +1,7 @@
 import {useEffect} from 'react'
 import {BookOpen, Check, ChevronLeft, CircleHelp, Download, FilePlus2, Minus, MessageSquareText, Send, ShieldAlert, Tag} from 'lucide-react'
 import {SectionTitle,CopyText} from './ui'
+import ProductPreview from './ProductPreview'
 import './vetref.css'
 
 // An empty value shows "به‌زودی" on the page.
@@ -48,11 +49,7 @@ export default function VetRef(){
         <small>۱۵۳ مگابایت · ویندوز ۱۰ و ۱۱ نسخهٔ ۶۴ بیتی · ورود نیازمند اشتراک است. کتاب همراه برنامه نیست.</small>
         <div className="vr-share"><CopyText value="https://vetopedia.ir/vetref/">کپی لینک برای کامپیوتر</CopyText></div>
       </div>
-      <figure>
-        {['light','dark'].map(look=><a key={look} className={'vr-'+look} href={`/vetref/search-${look}.webp`} target="_blank" rel="noreferrer">
-          <img src={`/vetref/search-${look}.webp`} width="1680" height="1010" loading="lazy" alt="جست‌وجوی «خرگوشم غذا نمی‌خوره» در VetRef Pro و صفحه‌ای از کتاب که پیدا شده است"/></a>)}
-        <figcaption>نمای واقعی برنامه با یک کتاب نمونه</figcaption>
-      </figure>
+      <ProductPreview/>
     </section>
 
     <section className="subsection">
