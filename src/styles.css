@@ -116,7 +116,7 @@ input::placeholder{color:#859594;opacity:1}
 [data-theme=dark] .animals{--tile:#322a18;--edge:#574a2b;--tone:#f5d58c}
 [data-theme=dark] .books{--tile:#1b2c40;--edge:#31496a;--tone:#b3d3f8}
 [data-theme=dark] .quick-card p{color:color-mix(in srgb,var(--tone) 60%,#cfdcda)}
-.art{display:block;width:36%;aspect-ratio:1;background:url('/images/atlas.webp') var(--pos) / 200% 200% no-repeat}
+.art{display:block;width:36%;aspect-ratio:1;background:url('/fast/atlas.webp') var(--pos) / 200% 200% no-repeat}
 .quick-card .art{position:absolute;left:2%;bottom:10%;z-index:-1;transition:transform .25s}
 .quick-card.books .art{width:37%;left:3%;bottom:12%}
 .quick-card:hover .art{transform:scale(1.04)}

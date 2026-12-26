@@ -4,6 +4,11 @@ import {clinical,problems} from '../src/clinical.ts'
 import {html,head,paths,readFrom} from '../.vite/server/server.js'
 const dist=new URL('../dist/',import.meta.url)
 const shell=await readFile(new URL('index.html',dist),'utf8')
+// First-time visitors can paint the start page without waiting for another round trip.
+const styleTag=shell.match(/<link rel="stylesheet"[^>]*href="\/(assets\/[^"]+\.css)"[^>]*>/)
+if(!styleTag)throw Error('Missing built stylesheet')
+const styles=await readFile(new URL(styleTag[1],dist),'utf8')
+const homeShell=shell.replace(styleTag[0],()=>'<style>'+styles+'</style>')
 readFrom(async name=>JSON.parse(await readFile(new URL('reading/'+name+'.json',dist),'utf8')).markdown)
 const safe=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
 function put(page,pattern,value){
@@ -17,7 +22,7 @@ for(const [id,record] of Object.entries(clinical)){
 const listed=[]
 for(const path of paths){
   const h=head(path)
-  let page=shell
+  let page=path?shell:homeShell
   page=put(page,/(<title>)[^<]*(<\/title>)/,h.title)
   for(const name of ['description'])page=put(page,new RegExp(`(<meta name="${name}" content=")[^"]*(")`),h.description)
   page=put(page,/(<link rel="canonical" href=")[^"]*(")/,h.canonical)

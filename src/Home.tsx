@@ -39,7 +39,10 @@ export default function Home(){
           <SearchBox/>
           <div className="frequent"><span>برای نمونه</span>{suggestions.map(q=><a key={q} href={searchURL(q)}>{q}</a>)}</div>
         </div>
-        <div className="hero-art"><img alt="تصویرسازی اسب، طوطی، سگ، گربه و ایگوانا" fetchPriority="high" src="/images/animals-clear.webp" width="1320" height="880"/></div>
+        <div className="hero-art"><img alt="تصویرسازی اسب، طوطی، سگ، گربه و ایگوانا" fetchPriority="high" decoding="async"
+          srcSet="/fast/animals-420.webp 420w, /fast/animals-660.webp 660w, /fast/animals-960.webp 960w"
+          sizes="(max-width: 820px) min(90vw, 460px), min(43vw, 608px)"
+          src="/fast/animals-660.webp" width="1320" height="880"/></div>
       </div>
     </section>
     <a className="ref-promo" href="/vetref/">

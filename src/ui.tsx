@@ -36,7 +36,7 @@ export function SectionTitle({title,link,text,icon:Icon,children}:{title:string,
 }
 export function PhotoCard({item}:{item:Item}){
   return <article className="photo-card"><a {...linkProps(item)}>
-    <div className="photo"><img alt="" src={photo(item)} loading="lazy"/></div>
+    <div className="photo"><img alt="" src={photo(item).replace(/^\/photos\/(bearded-dragon-2|rabbit-1)\.webp$/,'/fast/$1.webp')} loading="lazy" decoding="async" fetchPriority="low"/></div>
     <div className="caption"><div><span>{item.category}</span>{item.time?<time>{date(item.time)}</time>:<small dir="auto">{item.source}</small>}</div>
     <h3 dir="auto">{item.title}</h3></div>
   </a><Save item={item}/></article>
