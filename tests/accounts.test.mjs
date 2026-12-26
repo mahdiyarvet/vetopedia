@@ -26,7 +26,7 @@ test('accounts: registration, isolation, password change, recovery, deletion',as
  const a=await call('register',form)
  assert.ok(a.code)
  assert.equal(a.user.username,'sample_1')
- assert.deepEqual(Object.keys(a.user).sort(),['created','id','name','role','saved','username'])
+ assert.deepEqual(Object.keys(a.user).sort(),['created','entries','id','name','role','saved','username'])
  const member=a.user.id
  await call('register',form,'',409)
  await call('login',{...form,password:'incorrect'},'',403)
@@ -46,6 +46,23 @@ test('accounts: registration, isolation, password change, recovery, deletion',as
  assert.equal((await call('session',{},recovered.cookie)).user,null)
  await call('login',form,'',403)
  assert.equal((await call('session',{},b.cookie)).user.id,b.user.id)
+})
+test('planner: independent accounts, dates, competing edits and removal',async t=>{
+ const call=await fixture(t)
+ const a=await call('register',form)
+ const b=await call('register',{...form,username:'second'})
+ const data={member:a.user.id,kind:'task',title:'ویزیت',detail:'2028-02-29',action:'add'}
+ await call('planner',{...data,detail:'2027-02-29'},a.cookie,400)
+ await call('planner',{...data,kind:'pet',detail:'../../etc'},a.cookie,400)
+ const {user}=await call('planner',data,a.cookie)
+ const edit={...data,entry:user.entries[0].id,revision:1,action:'edit',title:'پیگیری'}
+ await call('planner',edit,b.cookie,401)
+ await call('planner',{...edit,member:b.user.id},b.cookie,409)
+ assert.deepEqual((await call('session',{},b.cookie)).user.entries,[])
+ assert.equal((await call('planner',edit,a.cookie)).user.entries[0].title,edit.title)
+ await call('planner',edit,a.cookie,409)
+ assert.equal((await call('planner',{...edit,revision:2,action:'toggle'},a.cookie)).user.entries[0].done,1)
+ assert.deepEqual((await call('planner',{...edit,revision:3,action:'remove'},a.cookie)).user.entries,[])
 })
 test('accounts: rejects unauthorized writes, invalid profiles and untrusted origins',async t=>{
  const call=await fixture(t)

@@ -70,6 +70,11 @@ export function membersServer({file,origin,proxy=false}){
  hash TEXT PRIMARY KEY, member INTEGER NOT NULL REFERENCES member ON DELETE CASCADE,
  expires INTEGER NOT NULL);
  CREATE INDEX IF NOT EXISTS sessions_member ON session(member);
+ CREATE TABLE IF NOT EXISTS planner(
+ id INTEGER PRIMARY KEY AUTOINCREMENT, member INTEGER NOT NULL REFERENCES member ON DELETE CASCADE,
+ kind TEXT NOT NULL, title TEXT NOT NULL, detail TEXT NOT NULL, done INTEGER NOT NULL DEFAULT 0,
+ revision INTEGER NOT NULL DEFAULT 1);
+ CREATE INDEX IF NOT EXISTS planner_member ON planner(member);
  CREATE TABLE IF NOT EXISTS saved(
  member INTEGER NOT NULL REFERENCES member ON DELETE CASCADE, item TEXT NOT NULL,
  created INTEGER NOT NULL, PRIMARY KEY(member,item));
@@ -95,7 +100,8 @@ export function membersServer({file,origin,proxy=false}){
    const user=query('SELECT id,username,name,role,created FROM member WHERE id=?').get(id)
    if(!user)unauthorized()
    const saved=query('SELECT item FROM saved WHERE member=? ORDER BY created DESC').all(id).map(row=>row.item)
-   return {user:{...user,saved}}
+   const entries=query('SELECT id,kind,title,detail,done,revision FROM planner WHERE member=? ORDER BY id DESC').all(id)
+   return {user:{...user,saved,entries}}
  }
  function sessionToken(req){
    return digest((req.headers.cookie||'').split(/;\s*/).find(x=>x.startsWith(cookie+'='))?.slice(cookie.length+1)||'')
@@ -139,6 +145,29 @@ export function membersServer({file,origin,proxy=false}){
      query('DELETE FROM session WHERE hash=?').run(sessionToken(req))
      setCookie(res,'')
      return {user:null}
+   }
+   if(route==='/planner'){
+     if(!id||body.member!==id)unauthorized()
+     const {kind,entry,revision,action}=body
+     if(!['pet','task'].includes(kind))invalid()
+     const params=[entry,revision,kind,id]
+     if(action!=='add'&&(!Number.isSafeInteger(entry)||!Number.isSafeInteger(revision)))invalid()
+     let result
+     if(action==='remove')result=query('DELETE FROM planner WHERE id=? AND revision=? AND kind=? AND member=?').run(...params)
+     else if(action==='toggle'&&kind==='task')result=query('UPDATE planner SET done=1-done,revision=revision+1 WHERE id=? AND revision=? AND kind=? AND member=?').run(...params)
+     else if(action==='add'||action==='edit'){
+       const title=text(body.title,1,kind==='task'?90:32)
+       const detail=text(body.detail,1,80)
+       if(kind==='task'){
+         if(!/^20\d\d-\d\d-\d\d$/.test(detail)||!Number.isFinite(Date.parse(detail))||new Date(detail).toISOString().slice(0,10)!==detail)invalid()
+       }else if(!/^(species|guide)\/[a-z0-9-]+$/.test(detail))invalid()
+       if(action==='add'){
+         if(query('SELECT count(*) n FROM planner WHERE member=? AND kind=?').get(id,kind).n>=(kind==='pet'?30:300))fail(400,'ظرفیت این فهرست تکمیل شده است.')
+         result=query('INSERT INTO planner(member,kind,title,detail) VALUES(?,?,?,?)').run(id,kind,title,detail)
+       }else result=query('UPDATE planner SET title=?,detail=?,revision=revision+1 WHERE id=? AND revision=? AND kind=? AND member=?').run(title,detail,...params)
+     }else invalid()
+     if(!result.changes)fail(409,'این مورد تغییر کرده است. صفحه را تازه کنید.')
+     return snapshot(id)
    }
    if(route==='/bookmark'||route==='/profile'){
      if(!id||body.member!==id)unauthorized()

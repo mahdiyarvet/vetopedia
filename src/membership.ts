@@ -1,6 +1,7 @@
 import {createContext,useEffect,useRef,useState} from 'react'
 
-export type User={id:number,username:string,name:string,role:'vet'|'owner',created:number,saved:string[]}
+export type Entry={id:number,kind:'pet'|'task',title:string,detail:string,done:number,revision:number}
+export type User={id:number,username:string,name:string,role:'vet'|'owner',created:number,saved:string[],entries:Entry[]}
 type Reply={user:User|null,code?:string}
 type Fields=Record<string,string|boolean|number>
 const service=String(import.meta.env.VITE_MEMBERS_API||'').replace(/\/$/,'')

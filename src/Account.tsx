@@ -4,6 +4,7 @@ import {Member,type User} from './membership'
 import {CopyText,List,Page,SectionTitle} from './ui'
 import {date,lookup,number,type Item} from './catalog'
 import './account.css'
+import {Planner} from './Planner'
 
 type Screen='login'|'register'|'reset'|'home'|'profile'|'security'
 const labels={login:'ورود به حساب',register:'ساخت حساب',reset:'بازیابی رمز عبور',home:'پنل من',profile:'ویرایش پروفایل',security:'امنیت حساب'}
@@ -11,7 +12,7 @@ const vetLinks=[
   {icon:Calculator,name:'محاسبات بالینی',link:'/tools/'},
   {icon:BookOpen,name:'بانک داروها',link:'/drugs/'},
   {icon:FileText,name:'برگهٔ پس از ویزیت',link:'/aftercare/'},
-  {icon:MonitorDown,name:'VetRef Pro',link:'/vetref/'}
+  {icon:LibraryBig,name:'منابع بالینی',link:'/library/'}
 ]
 const ownerLinks=[
   {icon:PawPrint,name:'حیوانات و گونه‌ها',link:'/species/'},
@@ -45,10 +46,15 @@ function Dashboard({user}:{user:User}){
    <div className="dash-banner"><div>
      <p>{vet?'میز کار دامپزشک':'پنل صاحب حیوان'}</p><h1>سلام، {user.name}</h1>
      <div><CalendarDays size={16}/>عضو از {date(user.created)}<span>·</span><Bookmark size={16}/>{number(saved.length)} نشانک</div>
-   </div><img src="/fast/animals-420.webp" alt=""/></div>
+   </div>{vet?<a className="vp-product" href="/vetref/">
+     <img src="/vetref/search-dark.webp" alt=""/>
+     <span><b dir="ltr">VetRef Pro</b>جست‌وجو در کتاب‌های خودتان
+       <strong><MonitorDown size={16}/>معرفی و دانلود<ArrowLeft size={15}/></strong></span>
+   </a>:<img src="/fast/animals-420.webp" alt=""/>}</div>
    <div className="dash-links">{(vet?vetLinks:ownerLinks).map(({icon:Icon,name,link})=>
      <a key={link} href={link} {...(link.startsWith('http')?{target:'_blank',rel:'noreferrer'}:{})}><Icon size={24}/>{name}<ArrowLeft size={16}/></a>)}</div>
-   <SectionTitle title="گونه‌های من" icon={PawPrint} link="/species/" text="انتخاب گونه"/>
+   {user.entries&&<Planner key={user.id} user={user}/>}
+   <SectionTitle title="گونه‌های نشان‌شده" icon={PawPrint} link="/species/" text="انتخاب گونه"/>
    {species.length?<div className="my-species">{species.map(x=><a href={'/'+x.id+'/'} key={x.id}><img alt="" src={'/photos/'+x.picture}/>{x.species}</a>)}</div>:
      <p className="account-tip">در <a href="/species/">اطلس گونه‌ها</a> کنار حیوان مورد نظرتان روی نشانک بزنید تا راهنماهایش اینجا در دسترس باشند.</p>}
    <SectionTitle title="آخرین نشانک‌ها" icon={Bookmark} link="/saved/" text="همه نشانک‌ها"/>
@@ -81,7 +87,7 @@ export default function Account(){
    warn('');notify('')
    if('repeat' in fields&&fields.repeat!==(fields.next||fields.password)){warn('دو رمز واردشده یکسان نیستند.');return}
    delete fields.repeat
-   if(route==='delete'&&!window.confirm('حساب و تمام نشانک‌های آن برای همیشه حذف شوند؟'))return
+   if(route==='delete'&&!window.confirm('حساب، کارها، حیوانات و نشانک‌های آن برای همیشه حذف شوند؟'))return
    try{
      const result=await request(route,fields)
      if(result.code&&result.user)setCode({code:result.code,member:result.user.id})
@@ -117,7 +123,7 @@ export default function Account(){
        <Password name={mode==='reset'?'next':'password'} label={mode==='reset'?'رمز عبور جدید':'رمز عبور'} fresh={mode!=='login'}/>
        {mode!=='login'&&<Password name="repeat" label="تکرار رمز عبور" fresh/>}
        {mode==='login'&&<button type="button" className="textlink" onClick={()=>change('reset')}>رمز را فراموش کرده‌اید؟</button>}
-       {mode==='register'&&<p className="privacy-hint">نام، نوع پنل و نشانک‌ها در حساب ذخیره می‌شوند. کد بازیابی بعد از ثبت‌نام فقط یک بار نمایش داده می‌شود.</p>}
+       {mode==='register'&&<p className="privacy-hint">نام، نوع پنل، نشانک‌ها، حیوانات و کارها در حساب ذخیره می‌شوند. کد بازیابی بعد از ثبت‌نام فقط یک بار نمایش داده می‌شود.</p>}
        {feedback}
        <button className="primary" disabled={busy}>{busy?'در حال بررسی…':labels[mode]}<ArrowLeft size={19}/></button>
      </form>
@@ -138,7 +144,7 @@ export default function Account(){
      {mode==='security'&&<div className="account-switch">{(['password','recovery','delete'] as const).map(s=><button key={s} aria-pressed={credential===s} onClick={()=>{choose(s);warn('')}}>{s==='password'?'رمز عبور':s==='recovery'?'بازیابی':'حذف حساب'}</button>)}</div>}
      <form key={mode+credential} onSubmit={submit}>
        {mode==='profile'?<Identity user={user}/>:<>
-         <p>{credential==='delete'?'حذف حساب دائمی است و همهٔ نشانک‌های این حساب را پاک می‌کند.':'پس از تأیید، کد بازیابی جدید می‌گیرید و از دستگاه‌های دیگر خارج می‌شوید.'}</p>
+         <p>{credential==='delete'?'حذف حساب دائمی است و تمام کارها، حیوانات و نشانک‌های این حساب را پاک می‌کند.':'پس از تأیید، کد بازیابی جدید می‌گیرید و از دستگاه‌های دیگر خارج می‌شوید.'}</p>
          <Password name="password" label="رمز عبور فعلی"/>
          {credential==='password'&&<><Password name="next" label="رمز عبور جدید" fresh/><Password name="repeat" label="تکرار رمز جدید" fresh/></>}
        </>}
