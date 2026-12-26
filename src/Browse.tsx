@@ -4,6 +4,7 @@ import {articles, books, calculators, catalogue, domestic, glossary, handouts, k
 import {find, loadBodies} from './search'
 import {Filter, List, More, Page, PhotoCard, Save, Saved, SectionTitle} from './ui'
 import {sections} from './Home'
+import {Member} from './membership'
 
 export const collections:Record<string,[string,string,Item[],string]>={
   articles:['مقالات دانشنامه','مجموعهٔ فارسی اگزوتیک با مهدیار برای مطالعه و آموزش صاحبان حیوانات.',articles,'جست‌وجو در عنوان، موضوع و گونه'],
@@ -17,11 +18,12 @@ export const collections:Record<string,[string,string,Item[],string]>={
 export const isCollection=(path:string)=>Object.hasOwn(collections,path)
 export function Browse({path,start}:{path:string,start:URLSearchParams}){
   const {ids,ready}=useContext(Saved)
+  const {user}=useContext(Member)
   const deep=['search','articles'].includes(path)
   const [,arrived]=useState(false)
   useEffect(()=>{if(deep)loadBodies().then(arrived)},[deep])
   const [title,desc,items,hint]=path==='saved'
-    ? ['نشان‌شده‌ها','این فهرست فقط در همین مرورگر نگهداری می‌شود.',ids.map(id=>lookup.get(id)).filter((i):i is Item=>!!i),'جست‌وجو در نشان‌شده‌ها'] as const
+    ? ['نشان‌شده‌ها',user?'نشانک‌های حساب شما در دستگاه‌های مختلف در دسترس‌اند.':'این فهرست فقط در همین مرورگر نگهداری می‌شود.',ids.map(id=>lookup.get(id)).filter((i):i is Item=>!!i),'جست‌وجو در نشان‌شده‌ها'] as const
     : collections[path]
   const [query,setQuery]=useState(start.get('q')||'')
   const [group,setGroup]=useState(start.get('group')||'')
@@ -96,7 +98,8 @@ export function About(){
       <p>مقاله‌ها و برگه‌های مراقبت از «اگزوتیک با مهدیار» برای آموزش صاحبان حیوانات گردآوری شده‌اند. برای مطالعهٔ حرفه‌ای، در <a href="/library/">کتابخانه</a> به راهنماهای انجمن‌های دامپزشکی و منابع اصلی مراجعه کنید. هماهنگی هر راهنما با گونه، شرایط بیمار و ضوابط محل کار به بررسی دامپزشک نیاز دارد.</p>
       <p>فهرست دارویی Vet Hospital در مرحلهٔ بازبینی است. محاسبه‌گرها فقط مقادیر ورودی را به کمک فرمول نمایش‌داده‌شده تبدیل می‌کنند. انتخاب دارو و دوز با دامپزشک است.</p>
       <h2>حریم خصوصی</h2>
-      <p>نشانک‌ها و انتخاب حالت نمایش در مرورگرتان می‌مانند. جست‌وجو روی همین دستگاه انجام می‌شود و عبارت جست‌وجو ممکن است در تاریخچهٔ مرورگر دیده شود. اطلاعات هویتی و مشخصات بیماران را در جست‌وجو وارد نکنید. سامانه‌های بیرونی، از جمله ابزارهای هوش مصنوعی، سیاست‌های مستقل دارند.</p>
+      <p>نشانک‌های مهمان و انتخاب حالت نمایش در مرورگرتان می‌مانند. بعد از ورود، نشانک‌های حساب روی سرور ذخیره می‌شوند. جست‌وجو روی همین دستگاه انجام می‌شود و عبارت جست‌وجو ممکن است در تاریخچهٔ مرورگر دیده شود. اطلاعات هویتی و مشخصات بیماران را در جست‌وجو وارد نکنید. سامانه‌های بیرونی، از جمله ابزارهای هوش مصنوعی، سیاست‌های مستقل دارند.</p>
+      <p>برای عضویت، نام کاربری، نام نمایشی، نوع پنل و تاریخ عضویت ثبت می‌شوند. برای نگه داشتن ورود از کوکی حساب استفاده می‌شود. در بخش امنیت حساب می‌توانید رمز را تغییر دهید، کد بازیابی تازه بگیرید یا حساب و نشانک‌هایش را حذف کنید. متن برگهٔ ویزیت و ورودی محاسبه‌گرها در حساب ذخیره نمی‌شوند.</p>
     </div>
   </Page>
 }

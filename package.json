@@ -4,6 +4,9 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "members": "node accounts/server.mjs",
+    "dev:members": "node scripts/search-words.mjs && node scripts/member-local.mjs",
+    "test:members": "node scripts/check-members.mjs",
     "dev": "node scripts/search-words.mjs && vite",
     "build": "tsc --noEmit && node scripts/search-words.mjs && vite build && vite build --ssr src/server.tsx --outDir .vite/server && node scripts/prerender.mjs",
     "preview": "vite preview",

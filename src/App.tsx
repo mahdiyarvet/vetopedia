@@ -6,13 +6,15 @@ import Home from './Home'
 import {About, Browse, isCollection, Tools, Explore} from './Browse'
 import {follow, here, type Place} from './navigate'
 import {retryFailed} from './reading'
-import {Credits, Detail, VetRef, Aftercare} from './parts'
+import {Credits, Detail, VetRef, Aftercare, Account} from './parts'
+import {Member,useMembership} from './membership'
 import './styles.css'
 import './pages.css'
 import './mobile.css'
 
 function Route({path,start}:Place){
   if(path==='')return <Home/>
+  if(path==='account')return <Account/>
   if(path==='explore')return <Explore/>
   if(path==='about')return <About/>
   if(path==='credits')return <Credits/>
@@ -33,6 +35,7 @@ function readSaved(){
 }
 /** The first render must equal the prepared HTML, so what only this browser knows (query, bookmarks) follows after it. */
 export default function App({path}:{path:string}){
+  const member=useMembership()
   const [route,navigate]=useState<Place>({path,start:new URLSearchParams(),key:0})
   const [ids,setSaved]=useState<string[]>([])
   const [ready,setReady]=useState(false)
@@ -47,8 +50,18 @@ export default function App({path}:{path:string}){
     return ()=>{leave();removeEventListener('storage',refresh)}
   },[])
   useEffect(()=>{if(message){const t=setTimeout(()=>tell(''),2300);return ()=>clearTimeout(t)}},[message])
-  function toggle(id:string){
-    const remove=ids.includes(id)
+  const saved=member.user?member.user.saved.filter(id=>lookup.has(id)):ids
+  async function toggle(id:string){
+    if(!member.checked||member.busy){tell('لطفاً کمی صبر کنید.');return}
+    if(member.offline){tell('ارتباط با حساب برقرار نیست.');member.refresh();return}
+    const remove=saved.includes(id)
+    if(member.user){
+      try{
+        await member.request('bookmark',{item:id,on:!remove})
+        tell(remove?'نشانک حذف شد':'در حساب ذخیره شد')
+      }catch(e){tell((e as Error).message)}
+      return
+    }
     const next=remove?ids.filter(x=>x!==id):[id,...ids]
     setSaved(next)
     try{
@@ -56,10 +69,10 @@ export default function App({path}:{path:string}){
       tell(remove?'نشانک حذف شد':'به نشان‌شده‌ها اضافه شد')
     }catch{tell('نشانک فقط تا زمان بستن صفحه می‌ماند')}
   }
-  return <Saved.Provider value={{ids,toggle,ready}}>
+  return <Member.Provider value={member}><Saved.Provider value={{ids:saved,toggle,ready:ready&&member.checked}}>
     <Header path={route.path}/>
     <main><Suspense fallback={<div className="wrap page">در حال بارگذاری…</div>}><Route {...route} key={route.key}/></Suspense></main>
     <Footer/>
     {message&&<div role="status" className="toast">{message}</div>}
-  </Saved.Provider>
+  </Saved.Provider></Member.Provider>
 }

@@ -3,6 +3,8 @@ import {flushSync} from 'react-dom'
 import {Bookmark, ChevronDown, Menu, Moon, Sun, X, Search, House, Stethoscope, LibraryBig, ArrowLeft} from 'lucide-react'
 import {Saved,Brand,SearchBox} from './ui'
 import {number,at} from './catalog'
+import {Member} from './membership'
+import {UserRound} from 'lucide-react'
 
 const links=[
   {label:'خانه',to:''},
@@ -14,6 +16,7 @@ const links=[
   {label:'VetRef Pro',to:'vetref'}
 ]
 export function Header({path}:{path:string}){
+  const {user,enabled}=useContext(Member)
   const dialog=useRef<HTMLDialogElement>(null)
   const [searching,setSearching]=useState(false)
   function quickSearch(){
@@ -77,7 +80,8 @@ export function Header({path}:{path:string}){
       <div className="actions">
         <button className="action-icon search-action" onClick={quickSearch} title="جست‌وجوی سریع (Ctrl + K)" aria-label="جست‌وجوی سریع"><Search size={20}/></button>
         <button className="action-icon" aria-label={dark?'حالت روشن':'حالت تیره'} onClick={switchDark}>{dark?<Sun size={21}/>:<Moon size={21}/>}</button>
-        <a href="/saved/" className="primary" aria-label="نشان‌شده‌ها"><Bookmark size={18}/><span>نشان‌شده‌ها</span>{ids.length>0&&<b>{number(ids.length)}</b>}</a>
+        <a href="/saved/" className={enabled?'action-icon head-saved':'primary'} aria-label="نشان‌شده‌ها" title="نشان‌شده‌ها"><Bookmark size={18}/>{!enabled&&<span>نشان‌شده‌ها</span>}{ids.length>0&&<b>{number(ids.length)}</b>}</a>
+        {enabled&&<a href="/account/" className="primary member-access" aria-label={user?'پنل من':'ورود و ثبت‌نام'}><UserRound size={18}/><span>{user?'پنل من':'ورود و ثبت‌نام'}</span></a>}
       </div>
     </div>
   </header>

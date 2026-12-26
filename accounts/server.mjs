@@ -1,0 +1,227 @@
+import {createServer} from 'node:http'
+import {DatabaseSync} from 'node:sqlite'
+import {scrypt,randomBytes,createHash,timingSafeEqual} from 'node:crypto'
+import {promisify} from 'node:util'
+import {mkdirSync} from 'node:fs'
+import {resolve,dirname} from 'node:path'
+import {pathToFileURL} from 'node:url'
+import {homedir} from 'node:os'
+
+const derive=promisify(scrypt)
+const random=()=>randomBytes(32).toString('base64url')
+const digest=s=>createHash('sha256').update(s).digest('hex')
+const recovery=()=>randomBytes(20).toString('hex').match(/.{5}/g).join('-')
+const keyHash=code=>digest(String(code||'').replace(/[\s-]/g,'').toLowerCase())
+const day=86400000
+function fail(status,message){throw Object.assign(new Error(message),{status})}
+const invalid=()=>fail(400,'اطلاعات واردشده معتبر نیست.')
+const unauthorized=()=>fail(401,'دوباره وارد حساب شوید.')
+const slow=()=>fail(429,'تعداد تلاش‌ها زیاد است. چند دقیقهٔ دیگر دوباره امتحان کنید.')
+const wrong=()=>fail(403,'نام کاربری یا اطلاعات ورود درست نیست.')
+function text(value,min,max){
+ if(typeof value!=='string')invalid()
+ const v=value.trim().normalize('NFC')
+ if(v.length<min||v.length>max||/[\p{Cc}\u202a-\u202e\u2066-\u2069<>]/u.test(v))invalid()
+ return v
+}
+function username(raw){
+ const value=text(raw,3,32).toLowerCase().replace(/ك/g,'ک').replace(/ي/g,'ی').replace(/[۰-۹٠-٩]/g,d=>String(d.charCodeAt(0)&15))
+ if(!/^[a-zآ-غف-قیگچپژک][a-zآ-غف-قیگچپژک0-9_]{2,31}$/.test(value))fail(400,'نام کاربری باید با حرف شروع شود و فقط حروف فارسی یا انگلیسی، عدد و زیرخط داشته باشد.')
+ return value
+}
+function profile(body){
+ const name=text(body.name,2,60)
+ if(!['owner','vet'].includes(body.role))invalid()
+ return {name,role:body.role}
+}
+function password(value){
+ if(typeof value!=='string'||value.trim().length<12||value.length>128)fail(400,'رمز عبور باید بین ۱۲ تا ۱۲۸ نویسه باشد.')
+ return value
+}
+async function hash(value,salt){
+ return derive(value,salt,64,{N:65536,r:8,p:2,maxmem:96*1024*1024})
+}
+function validateItem(value){
+ if(typeof value!=='string'||!/^[a-z0-9][a-z0-9_/-]{0,160}$/i.test(value))invalid()
+ return value
+}
+async function input(req){
+ let raw='',size=0
+ req.setEncoding('utf8')
+ for await(const part of req){size+=Buffer.byteLength(part);if(size>16384)fail(413,'درخواست بیش از حد بزرگ است.');raw+=part}
+ try{const data=JSON.parse(raw);if(data&&typeof data==='object'&&!Array.isArray(data))return data}catch{}
+ invalid()
+}
+
+export function membersServer({file,origin,proxy=false}){
+ const local=/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(origin)
+ if(!local&&(!origin.startsWith('https://')||new URL(origin).origin!==origin))throw Error('Set SITE_ORIGIN to the exact HTTPS website origin')
+ if(file!==':memory:')mkdirSync(dirname(file),{recursive:true,mode:0o700})
+ const db=new DatabaseSync(file)
+ db.exec(`
+ PRAGMA foreign_keys=ON;
+ PRAGMA journal_mode=WAL;
+ PRAGMA busy_timeout=4000;
+ CREATE TABLE IF NOT EXISTS member(
+ id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT UNIQUE NOT NULL, name TEXT NOT NULL,
+ role TEXT NOT NULL CHECK(role IN ('owner','vet')), salt TEXT NOT NULL, secret BLOB NOT NULL,
+ recovery TEXT NOT NULL, created INTEGER NOT NULL);
+ CREATE TABLE IF NOT EXISTS session(
+ hash TEXT PRIMARY KEY, member INTEGER NOT NULL REFERENCES member ON DELETE CASCADE,
+ expires INTEGER NOT NULL);
+ CREATE INDEX IF NOT EXISTS sessions_member ON session(member);
+ CREATE TABLE IF NOT EXISTS saved(
+ member INTEGER NOT NULL REFERENCES member ON DELETE CASCADE, item TEXT NOT NULL,
+ created INTEGER NOT NULL, PRIMARY KEY(member,item));
+ `)
+ const query=sql=>db.prepare(sql)
+ const cookie=local?'vet_session':'__Host-vet_session'
+ const attempts=new Map()
+ let jobs=0
+ function limit(key,max){
+   const now=Date.now()
+   const count=attempts.get(key)
+   if(count&&count.until>now){if(count.n>=max)slow();count.n++;return}
+   if(attempts.size>=10000)slow()
+   attempts.set(key,{until:now+10*60000,n:1})
+ }
+ const clean=()=>{
+   for(const [k,v] of attempts)if(v.until<Date.now())attempts.delete(k)
+   query('DELETE FROM session WHERE expires<=?').run(Date.now())
+ }
+ clean()
+ const timer=setInterval(clean,60000).unref()
+ function snapshot(id){
+   const user=query('SELECT id,username,name,role,created FROM member WHERE id=?').get(id)
+   if(!user)unauthorized()
+   const saved=query('SELECT item FROM saved WHERE member=? ORDER BY created DESC').all(id).map(row=>row.item)
+   return {user:{...user,saved}}
+ }
+ function sessionToken(req){
+   return digest((req.headers.cookie||'').split(/;\s*/).find(x=>x.startsWith(cookie+'='))?.slice(cookie.length+1)||'')
+ }
+ function active(req){
+   return query('SELECT member FROM session WHERE hash=? AND expires>?').get(sessionToken(req),Date.now())?.member
+ }
+ function transaction(fn){
+   db.exec('BEGIN IMMEDIATE')
+   try{const result=fn();db.exec('COMMIT');return result}catch(e){db.exec('ROLLBACK');throw e}
+ }
+ function setCookie(res,token){
+   res.setHeader('Set-Cookie',cookie+'='+token+'; Path=/; HttpOnly; SameSite=Strict; Max-Age='+(token?14*86400:0)+(local?'':'; Secure'))
+ }
+ function login(req,res,id){
+   const token=random()
+   query('DELETE FROM session WHERE hash=?').run(sessionToken(req))
+   query('INSERT INTO session VALUES(?,?,?)').run(digest(token),id,Date.now()+14*day)
+   query('DELETE FROM session WHERE member=? AND hash NOT IN (SELECT hash FROM session WHERE member=? ORDER BY expires DESC,rowid DESC LIMIT 10)').run(id,id)
+   setCookie(res,token)
+   return snapshot(id)
+ }
+ async function processRequest(req,res){
+   const route=req.url
+   if(route==='/health'&&req.method==='GET')return {ok:true}
+   if(req.headers.origin!==origin)fail(403,'مبدأ نامعتبر است.')
+   res.setHeader('Access-Control-Allow-Origin',origin)
+   res.setHeader('Access-Control-Allow-Credentials','true')
+   res.setHeader('Vary','Origin')
+   if(req.method==='OPTIONS'){
+     res.setHeader('Access-Control-Allow-Headers','Content-Type, X-Vetopedia')
+     res.setHeader('Access-Control-Allow-Methods','POST, OPTIONS')
+     res.setHeader('Access-Control-Max-Age','600')
+     return {}
+   }
+   if(req.method!=='POST'||req.headers['x-vetopedia']!=='1'||req.headers['content-type']!=='application/json')invalid()
+   const body=await input(req)
+   const id=active(req)
+   if(route==='/session')return id?snapshot(id):{user:null}
+   if(route==='/logout'){
+     query('DELETE FROM session WHERE hash=?').run(sessionToken(req))
+     setCookie(res,'')
+     return {user:null}
+   }
+   if(route==='/bookmark'||route==='/profile'){
+     if(!id||body.member!==id)unauthorized()
+     if(route==='/profile'){
+       const {name,role}=profile(body)
+       query('UPDATE member SET name=?,role=? WHERE id=?').run(name,role,id)
+     }else{
+       const item=validateItem(body.item)
+       if(typeof body.on!=='boolean')invalid()
+       if(body.on){
+         if(query('SELECT count(*) n FROM saved WHERE member=?').get(id).n>=1500)fail(400,'ظرفیت نشانک‌ها تکمیل شده است.')
+         query('INSERT OR IGNORE INTO saved VALUES(?,?,?)').run(id,item,Date.now())
+       }else query('DELETE FROM saved WHERE member=? AND item=?').run(id,item)
+     }
+     return snapshot(id)
+   }
+   const owner=['/password','/recovery','/delete'].includes(route)
+   if(!owner&&!['/register','/login','/reset'].includes(route))fail(404,'مسیر پیدا نشد.')
+   if(owner&&(!id||body.member!==id))unauthorized()
+   const ip=proxy&&req.headers['x-forwarded-for']?.split(',').at(-1).trim()||req.socket.remoteAddress
+   limit('ip:'+ip,60)
+   const handle=owner?query('SELECT username FROM member WHERE id=?').get(id).username:username(body.username)
+   limit('user:'+handle,15)
+   if(jobs>=2)slow()
+   jobs++
+   try{
+     if(route==='/register'){
+       limit('new:'+ip,10)
+       const {name,role}=profile(body)
+       const salt=random(),code=recovery()
+       const secret=await hash(password(body.password),salt)
+       return transaction(()=>{
+         const result=query('INSERT OR IGNORE INTO member(username,name,role,salt,secret,recovery,created) VALUES(?,?,?,?,?,?,?)').run(handle,name,role,salt,secret,keyHash(code),Date.now())
+         if(!result.changes)fail(409,'این نام کاربری در دسترس نیست. نام دیگری انتخاب کنید.')
+         return {...login(req,res,result.lastInsertRowid),code}
+       })
+     }
+     const user=query('SELECT * FROM member WHERE username=?').get(handle)
+     if(route==='/reset'){
+       if(!user||keyHash(body.code)!==user.recovery)fail(403,'نام کاربری یا کد بازیابی درست نیست.')
+     }else{
+       if(typeof body.password!=='string'||body.password.length>128)wrong()
+       const test=await hash(body.password,user?.salt||random())
+       if(!user||!timingSafeEqual(test,user.secret))wrong()
+     }
+     const salt=random()
+     const secret=['/reset','/password'].includes(route)?await hash(password(body.next),salt):null
+     return transaction(()=>{
+       const fresh=query('SELECT salt,recovery FROM member WHERE id=?').get(user.id)
+       if(!fresh||fresh.salt!==user.salt||fresh.recovery!==user.recovery||(owner&&active(req)!==id))unauthorized()
+       if(route==='/login')return login(req,res,user.id)
+       if(route==='/delete'){
+         query('DELETE FROM member WHERE id=?').run(id)
+         setCookie(res,'')
+         return {user:null}
+       }
+       const code=recovery()
+       if(secret)query('UPDATE member SET salt=?,secret=? WHERE id=?').run(salt,secret,user.id)
+       query('UPDATE member SET recovery=? WHERE id=?').run(keyHash(code),user.id)
+       query('DELETE FROM session WHERE member=?').run(user.id)
+       return {...login(req,res,user.id),code}
+     })
+   }finally{jobs--}
+ }
+ const server=createServer({requestTimeout:15000,headersTimeout:10000},async(req,res)=>{
+   res.setHeader('Content-Type','application/json; charset=utf-8')
+   res.setHeader('Cache-Control','no-store')
+   res.setHeader('X-Content-Type-Options','nosniff')
+   try{res.end(JSON.stringify(await processRequest(req,res)))}
+   catch(err){
+     res.statusCode=err.status||500
+     if(!err.status)console.error('Account service failure',err.code)
+     res.end(JSON.stringify({error:err.status?err.message:'عملیات انجام نشد. دوباره تلاش کنید.'}))
+   }
+ })
+ server.on('close',()=>{clearInterval(timer);db.close()})
+ return server
+}
+
+if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
+ process.umask(0o077)
+ const origin=process.env.SITE_ORIGIN||'http://127.0.0.1:4186'
+ const file=process.env.MEMBERS_DB||resolve(homedir(),'.vetopedia','accounts.sqlite')
+ const host=origin.startsWith('https:')?'0.0.0.0':'127.0.0.1'
+ membersServer({origin,file,proxy:process.env.TRUST_ONE_PROXY==='1'}).listen(Number(process.env.PORT||8790),host,()=>console.log('Member service ready for '+origin))
+}

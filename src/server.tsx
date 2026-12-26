@@ -10,19 +10,20 @@ export const site='https://vetopedia.ir'
 export type Head={title:string,description:string,canonical:string,image:string,hidden:boolean}
 const main='وتوپدیا | مرجع جامع دامپزشکی ایران'
 const own:Record<string,[string,string]>={
+  account:['حساب کاربری | وتوپدیا','ورود و ثبت‌نام در وتوپدیا، پنل شخصی و نشانک‌های من.'],
   '':[main,'وتوپدیا، مرجع فارسی دامپزشکی ایران. جست‌وجوی فارسی و انگلیسی، محاسبه‌گرهای بالینی، واژه‌نامه داروها، مقاله و راهنمای مراقبت از حیوانات.'],
   explore:['همه بخش‌ها | وتوپدیا','همهٔ بخش‌های وتوپدیا: مقاله‌ها، بانک داروها، محاسبه‌گرها، اطلس گونه‌ها، کتابخانه و سامانه‌های دامپزشکی.'],
   about:['درباره وتوپدیا | وتوپدیا','وتوپدیا حاصل کار دکتر مهدیار رمزگویان در طب پرندگان، خزندگان و حیوانات اگزوتیک است. منابع، حدود استفاده و حریم خصوصی.'],
   credits:['منابع تصاویر | وتوپدیا','نام عکاس و مجوز عکس‌های وتوپدیا.'],
   tools:['ابزارهای بالینی | وتوپدیا','محاسبهٔ دوز دارو، سرعت انفوزیون، تغییر وزن و تبدیل واحد برای دامپزشکان، روی همین دستگاه و بدون ارسال اطلاعات.'],
   vetref:['VetRef Pro، جست‌وجو در کتاب‌های خودتان | وتوپدیا','برنامهٔ ویندوز برای پیدا کردن مطلب در کتاب‌های PDF دامپزشکی خودتان، با نام کتاب و شمارهٔ صفحه.'],
-  saved:['نشان‌شده‌ها | وتوپدیا','این فهرست فقط در همین مرورگر نگهداری می‌شود.']
+  saved:['نشان‌شده‌ها | وتوپدیا','دسترسی به مقاله‌ها، ابزارها، گونه‌ها و منابع نشان‌شده.']
 }
 const isPage=(x:Item)=>x.kind!=='reference'&&x.kind!=='system'
 export const paths=[...Object.keys(own),...Object.keys(collections),...catalogue.filter(isPage).map(x=>x.id)]
 
 export function head(path:string):Head{
-  const canonical=site+at(path),image=site+'/images/animals.webp',hidden=path==='saved'||path==='search'
+  const canonical=site+at(path),image=site+'/images/animals.webp',hidden=path==='saved'||path==='search'||path==='account'
   if(own[path])return {title:own[path][0],description:own[path][1],canonical,image:path==='vetref'?site+'/vetref/search-light.webp':image,hidden}
   if(collections[path])return {title:collections[path][0]+' | وتوپدیا',description:collections[path][1],canonical,image,hidden}
   const item=lookup.get(path)!

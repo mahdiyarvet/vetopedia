@@ -12,10 +12,12 @@ export const Detail=later(()=>import('./Details'))
 export const Credits=later(()=>import('./Credits'))
 export const VetRef=later(()=>import('./VetRef'))
 export const Aftercare=later(()=>import('./Aftercare'))
+export const Account=later(()=>import('./Account'))
 export const Reader=later(()=>import('./Reader'))
 
 /** Fetches what the page at this path is made of. */
 export async function prepare(path:string){
+  if(path==='account')await Account.ready()
   if(path==='credits')await Credits.ready()
   if(path==='vetref')await VetRef.ready()
   if(path==='aftercare')await Aftercare.ready()
