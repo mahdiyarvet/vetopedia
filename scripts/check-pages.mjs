@@ -4,6 +4,7 @@ import {chromium} from 'playwright'
 import {mkdir} from 'node:fs/promises'
 const out=process.argv[2]||'test-results'
 const base=process.env.QA_BASE||'http://127.0.0.1:5173/'
+const at=p=>{const [a,q]=p.split('?');return (a?a+'/':'')+(q?'?'+q:'')}
 const pages={home:'',explore:'explore',about:'about',credits:'credits',vetref:'vetref',tools:'tools',saved:'saved',articles:'articles',species:'species',guides:'guides',
  drugs:'drugs',systems:'systems',library:'library',search:'search?q='+encodeURIComponent('ایگوانا'),nothing:'search?q=zzzzqq',lost:'no-such-page',
  dose:'calc/dose',infusion:'calc/infusion',weight:'calc/weight',convert:'calc/convert'}
@@ -14,13 +15,13 @@ const browser=await chromium.launch({channel:process.env.CHROME_CHANNEL||'chrome
 const bad=[]
 try{
  const first=await browser.newPage()
- await first.goto(base+'#/articles',{waitUntil:'load'})
+ await first.goto(base+'articles/',{waitUntil:'load'})
  await first.waitForSelector('.photo-card a')
- pages.article=(await first.getAttribute('.photo-card a','href')).slice(2)
+ pages.article=(await first.getAttribute('.photo-card a','href')).replace(/^\/|\/$/g,'')
  for(const [name,list,pick] of [['guide','guides','.animal a'],['species1','species','.animal a'],['drug','drugs','.result a'],['book','library?group='+encodeURIComponent('کتاب'),'.result a']]){
-  await first.goto(base+'#/'+list);await first.waitForSelector(pick);await first.waitForTimeout(120)
+  await first.goto(base+at(list));await first.waitForSelector(pick);await first.waitForTimeout(120)
   const href=await first.getAttribute(pick,'href')
-  if(href?.startsWith('#/'))pages[name]=href.slice(2);else bad.push(name+': link is '+href)
+  if(href?.startsWith('/'))pages[name]=href.replace(/^\/|\/$/g,'');else bad.push(name+': link is '+href)
  }
  await first.close()
  const jobs=sizes.flatMap(w=>Object.entries(pages).map(([name,path])=>({w,name,path})))
@@ -34,7 +35,7 @@ try{
   for(let j;(j=jobs.shift());){
    now=j.name+'@'+j.w
    await page.setViewportSize({width:j.w,height:j.w<600?812:900})
-   await page.goto('about:blank');await page.goto(base+'#/'+j.path,{waitUntil:'networkidle'})
+   await page.goto(base+at(j.path),{waitUntil:'load'});await page.waitForLoadState('networkidle')
    await page.evaluate(()=>document.fonts.ready)
    const found=await page.evaluate(()=>{
     const wide=document.documentElement.clientWidth,said=[]
@@ -56,6 +57,7 @@ try{
  const total=jobs.length
  await Promise.all([worker(),worker(),worker()])
  console.log(total+' pages seen, '+new Set(bad).size+' remarks')
-}finally{await browser.close()}
+}finally{await Promise.race([browser.close(),new Promise(r=>setTimeout(r,4000))])} // closing can hang on Windows
 const tally={};for(const b of new Set(bad)){const m=b.match(/^(\S+)@(\d+) (.*)$/s);const k=m?m[3]:b;(tally[k]??=[]).push(m?m[1]+'@'+m[2]:'')}
 for(const [k,v] of Object.entries(tally))console.log('- '+k+'  <'+v.slice(0,8).join(' ')+(v.length>8?' +'+(v.length-8):'')+'>')
+process.exit(bad.length?1:0)

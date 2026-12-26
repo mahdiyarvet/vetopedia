@@ -1,34 +1,65 @@
-import {lazy, Suspense} from 'react'
-import {ArrowLeft, ArrowUpLeft, BookOpen, Download, FileText, Info, LibraryBig, ShieldAlert, Stethoscope, Printer} from 'lucide-react'
+import {Suspense, type ReactNode} from 'react'
+import {ArrowLeft, ArrowUpLeft, BookOpen, Download, FileText, Globe2, Info, LibraryBig, ShieldAlert, Stethoscope, Printer} from 'lucide-react'
 import {QRCodeSVG} from 'qrcode.react'
-import {articles, books, calculators, date, glossary, handouts, lookup, origin, photo, references, search, searchURL, type Item} from './catalog'
+import {articles, books, calculators, date, glossary, handouts, lookup, number, origin, photo, references, searchURL, at, tabTitle, type Item} from './catalog'
+import {find} from './search'
 import {Save, CopyText, Page, List, SectionTitle} from './ui'
 import Calculator from './Calculator'
-const Reader=lazy(()=>import('./Reader'))
+import {clinical, type Clinical} from './clinical'
+import mentions from './data/mentions.json'
+import {Reader} from './parts'
+
+const facts=(q:string)=>[
+  {name:'MSD Veterinary Manual',about:'مرجع عمومی دامپزشکی',url:'https://www.msdvetmanual.com/searchresults?query='+q},
+  {name:'DailyMed',about:'برگهٔ رسمی فرآورده‌های دامی آمریکا',url:'https://dailymed.nlm.nih.gov/dailymed/search.cfm?labeltype=animal&query='+q},
+  {name:'PubMed',about:'مقاله‌های پژوهشی دامپزشکی',url:'https://pubmed.ncbi.nlm.nih.gov/?term='+q+'+veterinary'}
+]
+function Drug({item,save}:{item:Item,save:ReactNode}){
+  const id=item.id.slice(5),record=clinical[id]
+  const related=glossary.filter(x=>x.id!==item.id&&item.groups!.some(g=>x.groups!.includes(g)))
+  const named=((mentions as Record<string,string[]>)[id]??[]).map(key=>lookup.get('article/'+key)).filter((x):x is Item=>!!x)
+  const other=item.keys.slice(item.groups!.length)
+  return <Page title={item.title} tab={tabTitle(item)} back={['drugs','بانک داروها']} action={save} narrow>
+    <section className="drug-detail">
+      <div className="art vials"/><div><h2 dir="ltr">{item.subtitle}</h2>
+        <div className="tabs">{item.groups?.map(g=><a key={g} href={at('drugs?group='+g)}>{g}</a>)}</div>
+        {other.length>0&&<p>نام دیگر در منبع · {other.join('، ')}</p>}
+        <p>منبع نام و گروه · Vet Hospital 2.4</p></div>
+      <CopyText value={item.subtitle!}>کپی نام انگلیسی</CopyText>
+    </section>
+    {record?<Record record={record}/>
+    :<div className="warning"><ShieldAlert size={20}/>این صفحه فقط نام و گروه دارو را دارد و هر دو در حال بازبینی‌اند. دوز، منع مصرف و تداخل را در منابع زیر ببینید.</div>}
+    <section className="subsection"><SectionTitle title="این دارو در منابع معتبر" icon={Globe2}/>
+      <div className="directory facts">{facts(encodeURIComponent(item.subtitle!)).map(f=><a key={f.name} href={f.url} target="_blank" rel="noreferrer"><div><h3 dir="ltr">{f.name}</h3><p>{f.about}</p></div><ArrowUpLeft size={18}/></a>)}</div>
+      <div className="buttons after"><a className="primary" href="/calc/dose/">محاسبه با دوز تجویزشده<ArrowLeft size={17}/></a>
+        <a className="outline" href="https://vetdosepro.ir/" rel="noreferrer" target="_blank">ورود به VetDose Pro<ArrowUpLeft size={17}/></a></div>
+    </section>
+    {named.length>0&&<section className="subsection"><SectionTitle title="در مقاله‌های دانشنامه" icon={BookOpen}/><List items={named.slice(0,4)}/></section>}
+    {related.length>0&&<section className="subsection"><SectionTitle title="در همین گروه" icon={LibraryBig} link={at('drugs?group='+item.category)} text="مرور گروه"/><List items={related.slice(0,4)}/></section>}
+  </Page>
+}
+function Record({record}:{record:Clinical}){
+  return <section className="clinical">
+    {record.uses.length>0&&<><h2>کاربرد</h2><ul>{record.uses.map(x=><li key={x}>{x}</li>)}</ul></>}
+    {record.doses.length>0&&<><h2>دوز</h2><div className="table-scroll"><table>
+      <thead><tr><th>گونه</th><th>دوز</th><th>راه تجویز</th><th>فاصله</th><th>منبع</th></tr></thead>
+      <tbody>{record.doses.map((d,i)=><tr key={i}><td>{d.species}{d.use&&<small>{d.use}</small>}</td><td><bdi dir="ltr">{d.dose}</bdi></td><td>{d.route}</td><td>{d.interval}</td><td>{number(d.source)}</td></tr>)}</tbody>
+    </table></div></>}
+    {record.cautions.length>0&&<><h2>احتیاط و منع مصرف</h2><ul>{record.cautions.map(x=><li key={x}>{x}</li>)}</ul></>}
+    <h2>منابع</h2><ol>{record.sources.map(s=><li key={s.title} dir="auto">{s.url?<a href={s.url} target="_blank" rel="noreferrer">{s.title}</a>:s.title}</li>)}</ol>
+    <p className="source">بازبینی · {record.reviewer} · {date(Date.parse(record.reviewed))}</p>
+  </section>
+}
+const strict=(item:Item)=>{const {items,near}=find(item.species!,articles,false);return near?[]:items}
 
 export default function Detail({item}:{item:Item}){
   const save=<Save item={item} label/>
   const action=<a className="outline" href={item.url} rel="noreferrer" target="_blank">مشاهده در منبع<ArrowUpLeft size={17}/></a>
   if(item.kind==='tool')return <Page title={item.title} narrow desc={item.info} action={save} back={['tools','ابزارهای بالینی']}>
-    <div className="tabs filters">{calculators.map(x=><a key={x.id} aria-current={x.id===item.id?'page':undefined} href={'#/'+x.id}>{x.title}</a>)}</div>
+    <div className="tabs filters">{calculators.map(x=><a key={x.id} aria-current={x.id===item.id?'page':undefined} href={at(x.id)}>{x.title}</a>)}</div>
     <Calculator type={item.id.split('/')[1] as 'dose'|'convert'|'weight'|'infusion'}/>
   </Page>
-  if(item.kind==='drug'){
-    const related=glossary.filter(x=>x.id!==item.id&&item.groups!.some(g=>x.groups!.includes(g)))
-    return <Page title={item.title} back={['drugs','بانک داروها']} action={save} narrow>
-      <section className="drug-detail">
-        <div className="art vials"/><div><h2 dir="ltr">{item.subtitle}</h2>
-          <div className="tabs">{item.groups?.map(g=><a key={g} href={'#/drugs?group='+g}>{g}</a>)}</div>
-          {item.keys.length>item.groups!.length&&<p>نام دیگر در منبع · {item.keys.slice(item.groups!.length).join('، ')}</p>}
-          <p>منبع نام و گروه · Vet Hospital 2.4</p></div>
-        <CopyText value={item.subtitle!}>کپی نام انگلیسی</CopyText>
-      </section>
-      <div className="warning"><ShieldAlert size={20}/>نام و گروه دارویی در حال بازبینی است. برای تجویز، نام مادهٔ مؤثره، گونه و دوز را در مرجع معتبر کنترل کنید.</div>
-      <div className="buttons"><a className="primary" href="https://vetdosepro.ir/" rel="noreferrer" target="_blank">ورود به VetDose Pro<ArrowUpLeft size={17}/></a>
-        <a className="outline" href="#/calc/dose">محاسبه با دوز تجویزشده<ArrowLeft size={17}/></a></div>
-      {related.length>0&&<div className="subsection"><SectionTitle title="در همین گروه" icon={LibraryBig} link={'#/drugs?group='+item.category} text="مرور گروه"/><List items={related.slice(0,4)}/></div>}
-    </Page>
-  }
+  if(item.kind==='drug')return <Drug item={item} save={save}/>
   if(item.kind==='article'){
     const related=articles.filter(x=>x.id!==item.id&&item.category===x.category)
     const guides=handouts.filter(x=>item.title.includes(x.species!)||x.picture===item.picture)
@@ -48,17 +79,17 @@ export default function Detail({item}:{item:Item}){
     return <Page title={item.title} back={['library','کتابخانه']} action={save} narrow>
       <div className="drug-detail"><div className="art books"/><div><h3>معرفی منبع</h3><p>{item.info}</p></div></div>
       <div className="buttons">{action}<CopyText value={item.url!}>کپی لینک کتاب</CopyText></div>
-      <div className="subsection"><SectionTitle title="سایر منابع" icon={LibraryBig} link="#/library" text="کتابخانه"/><List items={books.filter(x=>x.id!==item.id).slice(0,4)}/></div>
+      <div className="subsection"><SectionTitle title="سایر منابع" icon={LibraryBig} link="/library/" text="کتابخانه"/><List items={books.filter(x=>x.id!==item.id).slice(0,4)}/></div>
     </Page>
   }
 
   const owner=item.kind==='guide'
   const id=item.id.split('/')[1]
   const shareUrl=origin+'/downloads/'+item.pdf
-  const related=owner?search(item.species!,articles).filter(x=>x.category===item.category):references.filter(x=>x.groups?.includes(id))
+  const related=owner?strict(item).filter(x=>x.category===item.category):references.filter(x=>x.groups?.includes(id))
   const extra=owner?[...books.filter(b=>b.title.includes(item.category)),...handouts.filter(x=>x.category===item.category&&x.id!==item.id)]:[]
   const tools= [lookup.get('calc/weight')!,item.category==='خزندگان'?lookup.get('system/uvb')!:lookup.get('calc/convert')!]
-  return <Page title={item.species!} back={['species','اطلس گونه‌ها']} desc={item.category+' · '+item.subtitle} action={save}>
+  return <Page title={item.species!} tab={tabTitle(item)} back={['species','اطلس گونه‌ها']} desc={item.category+' · '+item.subtitle} action={save}>
     <div className="animal-panel">
       <img src={photo(item)} alt={item.species}/>
       <div><h2>{owner?'راهنمای مراقبت در خانه':'منابع حرفه‌ای'}</h2>
@@ -66,13 +97,14 @@ export default function Detail({item}:{item:Item}){
         <div className="buttons">
         {owner?<><a target="_blank" rel="noreferrer" className="primary" href={'/guides/'+item.pdf}><FileText size={18}/>مشاهده PDF</a>
         <a className="outline" href={'/guides/'+item.pdf} download><Download size={18}/>دریافت</a>
-        <CopyText value={shareUrl}>کپی لینک عمومی</CopyText></>:<a className="outline" href="#/library">کتابخانه<ArrowLeft size={17}/></a>}</div>
+        <CopyText value={shareUrl}>کپی لینک عمومی</CopyText></>:<a className="outline" href="/library/">کتابخانه<ArrowLeft size={17}/></a>}</div>
       </div>
       {owner&&<div className="qrcode"><QRCodeSVG value={shareUrl} level="M" size={128} marginSize={3} title="لینک عمومی فایل مراقبت"/><small>اسکن برای صاحب حیوان</small></div>}
     </div>
     {owner&&<p className="source">فایل آموزشی دکتر مهدیار رمزگویان · <a className="textlink" href={item.url} target="_blank" rel="noreferrer">صفحهٔ اصلی راهنما<ArrowUpLeft size={15}/></a></p>}
-    {related.length>0&&<section className="subsection"><SectionTitle title={owner?'مقالات مرتبط':'راهنماهای بالینی'} icon={BookOpen} link={owner?searchURL(item.species!):'#/library'} text="مشاهده همه"/><List items={related.slice(0,6)}/></section>}
-    <section className="subsection"><SectionTitle title="ابزارهای مرتبط" icon={Stethoscope} link="#/tools" text="همه ابزارها"/><List items={tools}/></section>
-    {extra.length>0&&<section className="subsection"><SectionTitle title={'بیشتر دربارهٔ '+item.category} icon={LibraryBig} link={'#/guides?group='+item.category} text="همه راهنماها"/><List items={extra.slice(0,4)}/></section>}
+    {owner&&related.length>0&&<section className="subsection"><SectionTitle title="مقالات مرتبط" icon={BookOpen} link={searchURL(item.species!)} text="مشاهده همه"/><List items={related.slice(0,6)}/></section>}
+    {!owner&&[...new Set(related.map(x=>x.topic!))].map(topic=><section className="subsection" key={topic}><SectionTitle title={topic} icon={BookOpen}/><List items={related.filter(x=>x.topic===topic)}/></section>)}
+    <section className="subsection"><SectionTitle title="ابزارهای مرتبط" icon={Stethoscope} link="/tools/" text="همه ابزارها"/><List items={tools}/></section>
+    {extra.length>0&&<section className="subsection"><SectionTitle title={'بیشتر دربارهٔ '+item.category} icon={LibraryBig} link={at('guides?group='+item.category)} text="همه راهنماها"/><List items={extra.slice(0,4)}/></section>}
   </Page>
 }

@@ -1,6 +1,6 @@
 import {useEffect, useState} from 'react'
 import {ArrowLeft, BookOpen, Calculator, ChevronLeft, Compass, Globe2, LayoutGrid, LibraryBig, MapPin, PawPrint, Pill, Stethoscope, Sun, ScanLine, FileText} from 'lucide-react'
-import {articles, lookup, number, handouts, references, searchURL, type Item} from './catalog'
+import {articles, lookup, number, handouts, references, searchURL, at, type Item} from './catalog'
 import {PhotoCard, SearchBox, SectionTitle, List} from './ui'
 
 const quick=[
@@ -35,23 +35,23 @@ export default function Home(){
           <h1>مرجع جامع <span>دامپزشکی<svg viewBox="0 0 210 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 11Q78 -4 204 6Q215 8 204 10Q101 4 2 13Z"/></svg></span> ایران</h1>
           <p>دسترسی سریع به منابع علمی، اطلاعات دارویی و ابزارهای بالینی</p>
           <SearchBox/>
-          <div className="frequent"><span>پرجست‌وجوها</span>{suggestions.map(q=><a key={q} href={searchURL(q)}>{q}</a>)}</div>
+          <div className="frequent"><span>برای نمونه</span>{suggestions.map(q=><a key={q} href={searchURL(q)}>{q}</a>)}</div>
         </div>
-        <div className="hero-art"><img alt="تصویرسازی اسب، طوطی، سگ، گربه و ایگوانا" fetchPriority="high" src="/images/animals.webp" width="1320" height="880"/></div>
+        <div className="hero-art"><img alt="تصویرسازی اسب، طوطی، سگ، گربه و ایگوانا" fetchPriority="high" src="/images/animals-clear.webp" width="1320" height="880"/></div>
       </div>
     </section>
     <div className="wrap home">
       <section>
-        <SectionTitle title="دسترسی سریع" icon={LayoutGrid} link="#/explore" text="همه بخش‌ها"/>
+        <SectionTitle title="دسترسی سریع" icon={LayoutGrid} link="/explore/" text="همه بخش‌ها"/>
         <div className="quick">
-          {quick.map(([path,title,info,which])=><a href={'#/'+path} key={path} className={'quick-card '+which}>
+          {quick.map(([path,title,info,which])=><a href={at(path)} key={path} className={'quick-card '+which}>
             <div><h3>{title}</h3><p>{info}</p><ArrowLeft size={22} strokeWidth={1.9}/></div>
             <span className="art" aria-hidden="true"/>
           </a>)}
         </div>
       </section>
       <section className="collection">
-        <SectionTitle title="منتخب دانشنامه" icon={BookOpen} link={['دام کوچک','دام بزرگ'].includes(category)?'#/library':'#/articles'+(category==='همه'?'':'?group='+category)} text="مشاهده همه">
+        <SectionTitle title="منتخب دانشنامه" icon={BookOpen} link={['دام کوچک','دام بزرگ'].includes(category)?'/library/':'/articles/'+(category==='همه'?'':'?group='+category)} text="مشاهده همه">
           <div className="tabs">{choices.map(c=><button key={c} aria-pressed={c===category} onClick={()=>choose(c)}>{c}</button>)}</div>
         </SectionTitle>
         <div className="cards">{picks.map((item:Item)=><PhotoCard key={item.id} item={item}/>)}</div>
@@ -59,10 +59,10 @@ export default function Home(){
       <section className="handout-band">
         <span className="big-qr"><ScanLine size={43}/></span><div><h2>راهنمای مراقبت بعد از ویزیت</h2>
           <p>راهنمای فارسی هر حیوان را روی گوشی صاحبش باز کنید. کافی است کد QR را اسکن کند.</p></div>
-        <a className="primary" href="#/guides">انتخاب از {number(handouts.length)} راهنما<ChevronLeft size={17}/></a>
+        <a className="primary" href="/guides/">انتخاب از {number(handouts.length)} راهنما<ChevronLeft size={17}/></a>
       </section>
       <section>
-        <SectionTitle title="خدمات دامپزشکی" icon={Stethoscope} link="#/systems" text="همه سامانه‌ها"/>
+        <SectionTitle title="خدمات دامپزشکی" icon={Stethoscope} link="/systems/" text="همه سامانه‌ها"/>
         <List items={['vetdose','map','uvb','hospitals'].map(k=>lookup.get('system/'+k)!)}/>
       </section>
     </div>

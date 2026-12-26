@@ -5,3 +5,4 @@ dist/
 .env*
 test-results/
 .claude/
+public/search-words.json

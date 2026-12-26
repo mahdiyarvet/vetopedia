@@ -1,5 +1,5 @@
 /* Narrower screens. The menu folds before its words would touch. */
-@media (max-width:1140px){
+@media (max-width:1230px){
  .head-inner{height:70px;gap:14px}
  .hamburger{display:inline-flex;width:43px;height:43px;border-radius:12px;border:1px solid var(--line)}
  .navigation{display:none;position:absolute;top:100%;right:0;left:0;height:auto;flex-direction:column;align-items:stretch;gap:0;padding:8px 6% 18px;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 22px 34px #0b352c1f;max-height:calc(100dvh - 70px);overflow-y:auto;overscroll-behavior:contain}
@@ -21,7 +21,7 @@
  .quick-card{padding-inline:24px}
  .quick-card h3{font-size:19px}
  .quick-card p{font-size:13px}
- .quick-card .art,.quick-card.books .art{width:auto;height:82%;left:3%;bottom:9%}
+ .quick-card .art,.quick-card.books .art{width:auto;height:78%;left:3%;bottom:10%}
  .section-title{flex-wrap:wrap;gap:12px 20px}
  .section-title .tabs{order:3;flex-basis:100%}
  .footer-inner{flex-wrap:wrap;gap:20px 30px;padding:32px 0}
@@ -30,7 +30,7 @@
  .wrap,.page.narrow{width:min(90%,1240px)}
  .hero-inner{flex-direction:column;min-height:0;padding:30px 0 12px}
  .hero-text{width:100%;padding:0}
- .hero-art{width:min(100%,460px);transform:none;margin-top:14px}
+ .hero-art{width:min(100%,460px);margin-top:14px}
  .hero h1{font-size:clamp(25px,7.5vw,44px);letter-spacing:-1.2px}
  .hero h1 svg{height:9px}
  .searchbox{height:62px;margin:20px 0 16px;gap:10px}
@@ -67,6 +67,7 @@
  .action-icon,.hamburger{width:40px;height:40px}
  .quick{gap:12px}
  .quick-card{align-items:flex-start;min-height:178px;padding:15px 16px}
+ .quick-card>div{width:100%}
  .quick-card h3{font-size:17px}
  .quick-card p{font-size:12px;line-height:1.75;margin-bottom:0}
  .quick-card svg{display:none}

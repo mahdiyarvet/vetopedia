@@ -1,8 +1,10 @@
 import {createContext, useContext, useState, useEffect, useRef, type ReactNode} from 'react'
 import {ArrowLeft, Bookmark, Check, ChevronLeft, Copy, ExternalLink, FileText, LibraryBig, Globe2, PawPrint, Pill, Stethoscope, Calculator, Search, X, BookOpen, CornerDownLeft, type LucideIcon} from 'lucide-react'
-import {type Item, type Kind, number, kinds, linkProps, photo, date, search, searchURL} from './catalog'
+import {type Item, type Kind, number, kinds, linkProps, photo, date, searchURL, at} from './catalog'
+import {find, loadBodies} from './search'
+import {go} from './navigate'
 
-export const Saved = createContext<{ids:string[],toggle:(id:string)=>void}>({ids:[],toggle:()=>{}})
+export const Saved = createContext<{ids:string[],toggle:(id:string)=>void,ready:boolean}>({ids:[],toggle:()=>{},ready:false})
 export const symbols:Record<Kind,LucideIcon> = {drug:Pill,guide:FileText,book:LibraryBig,article:BookOpen,reference:Globe2,tool:Calculator,system:Stethoscope,species:PawPrint}
 export function Save({item,label=false}:{item:Item,label?:boolean}){
   const {ids,toggle}=useContext(Saved)
@@ -12,7 +14,7 @@ export function Save({item,label=false}:{item:Item,label?:boolean}){
     aria-pressed={on} title={caption} aria-label={caption+' '+item.title}><Bookmark size={19} fill={on?'currentColor':'none'}/>{label&&(on?'نشان شده':'نشان کردن')}</button>
 }
 export function Brand(){
-  return <a className="brand" href="#/" aria-label="وتوپدیا، خانه"><img width="50" height="50" src="/mark.svg" alt=""/><span>وتوپدیا<small>VETOPEDIA</small></span></a>
+  return <a className="brand" href="/" aria-label="وتوپدیا، خانه"><img width="50" height="50" src="/mark.svg" alt=""/><span>وتوپدیا<small>VETOPEDIA</small></span></a>
 }
 export function CopyText({value,children}:{value:string,children:ReactNode}){
   const [copied,status]=useState(false)
@@ -22,10 +24,10 @@ export function CopyText({value,children}:{value:string,children:ReactNode}){
     catch {window.prompt('برای کپی، متن را انتخاب کنید',value)}
   }}>{copied?<><Check size={18}/>کپی شد</>:<><Copy size={17}/>{children}</>}</button>
 }
-export function Page({title,desc,children,back,action,narrow=false}:{title:string,desc?:string,children:ReactNode,back?:[string,string],action?:ReactNode,narrow?:boolean}){
-  useEffect(()=>{document.title=title+' | وتوپدیا'},[title])
+export function Page({title,desc,children,back,action,tab=title,narrow=false}:{title:string,tab?:string,desc?:string,children:ReactNode,back?:[string,string],action?:ReactNode,narrow?:boolean}){
+  useEffect(()=>{document.title=tab+' | وتوپدیا'},[tab])
   return <div className={'wrap page'+(narrow?' narrow':'')}>
-    <nav className="crumb" aria-label="مسیر صفحه"><a href="#/">خانه</a><ChevronLeft size={15}/>{back&&<><a href={'#/'+back[0]}>{back[1]}</a><ChevronLeft size={15}/></>}<span>{title}</span></nav>
+    <nav className="crumb" aria-label="مسیر صفحه"><a href="/">خانه</a><ChevronLeft size={15}/>{back&&<><a href={at(back[0])}>{back[1]}</a><ChevronLeft size={15}/></>}<span>{title}</span></nav>
     <div className="pagetitle"><div><h1 dir="auto">{title}</h1>{desc&&<p>{desc}</p>}</div>{action}</div>{children}
   </div>
 }
@@ -41,10 +43,10 @@ export function PhotoCard({item}:{item:Item}){
 }
 export function Result({item}:{item:Item}){
   const Icon=symbols[item.kind]
-  const external=!linkProps(item).href.startsWith('#')
+  const external=!linkProps(item).href.startsWith('/')
   return <article className="result"><a {...linkProps(item)}>
-    {item.picture?<img alt="" loading="lazy" src={photo(item)}/>:<span className="type-icon"><Icon size={24}/></span>}
-    <div><small>{kinds[item.kind]} · {item.category}{item.pdf?' · PDF':''}</small>
+    {item.picture&&item.kind!=='reference'?<img alt="" loading="lazy" src={photo(item)}/>:<span className="type-icon"><Icon size={24}/></span>}
+    <div><small>{kinds[item.kind]} · {item.kind==='reference'?item.topic:item.category}{item.pdf?' · PDF':''}</small>
     <h3 dir="auto">{item.title}{external&&<ExternalLink size={15}/>}</h3><p dir="auto">{item.subtitle||item.info}</p></div>
   </a><Save item={item}/></article>
 }
@@ -58,7 +60,8 @@ export function SearchBox(){
   const [focused,show]=useState(false)
   const [index,pick]=useState(-1)
   const field=useRef<HTMLInputElement>(null)
-  const found=query.trim()?search(query).slice(0,5):[]
+  const [,arrived]=useState(false)
+  const found=query.trim()?find(query).items.slice(0,5):[]
   const expanded=focused&&!!query.trim()
   const close=()=>{show(false);pick(-1)}
   useEffect(()=>{
@@ -74,13 +77,13 @@ export function SearchBox(){
     onSubmit={e=>{e.preventDefault()
       if(!query.trim()){field.current?.focus();return}
       if(expanded&&index>=0&&found[index]){document.getElementById('opt'+index)?.click()}
-      else location.hash=searchURL(query)
+      else go(searchURL(query))
       close()
     }}
     onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget)) close()}}>
     <input ref={field} placeholder="جست‌وجوی دارو، بیماری، گونه یا ابزار..." value={query} dir="auto" role="combobox"
       aria-label="جست‌وجوی سراسری" aria-controls="suggestions" aria-expanded={expanded} aria-autocomplete="list" aria-activedescendant={index>=0?'opt'+index:undefined}
-      onFocus={()=>show(true)} onChange={e=>{set(e.target.value);show(true);pick(-1)}}
+      onFocus={()=>{show(true);loadBodies().then(arrived)}} onChange={e=>{set(e.target.value);show(true);pick(-1)}}
       onKeyDown={e=>{
         if(e.key==='Escape'){close();field.current?.blur()}
         if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();show(true);pick(i=>e.key==='ArrowDown'?Math.min(found.length-1,i+1):Math.max(-1,i-1))}

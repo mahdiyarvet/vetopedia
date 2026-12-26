@@ -9,7 +9,7 @@ try{
   const page=await browser.newPage({viewport:{width:+w,height:+h}})
   page.on('pageerror',err=>console.log(id,err.message))
   page.on('console',m=>{if(m.type()==='error')console.log(id,m.text().slice(0,200))})
-  await page.goto(base+'#/'+path,{waitUntil:'networkidle'})
+  await page.goto(base+path,{waitUntil:'networkidle'})
   await page.evaluate(()=>document.fonts.ready)
   console.log(id,await page.evaluate(()=>[document.title,document.documentElement.scrollWidth,document.documentElement.scrollHeight,document.querySelector('h1')?.clientWidth]))
   await page.screenshot({path:'test-results/'+id+'.png',fullPage:!!full,animations:'disabled'})

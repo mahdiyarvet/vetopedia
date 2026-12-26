@@ -1,0 +1,221 @@
+{
+ "amoxicillin": [
+  "cervical-lymphadenitis-guinea-pigs",
+  "dental-jaw-abscess-rabbits"
+ ],
+ "tetracycline": [
+  "psittacosis-chlamydiosis-birds"
+ ],
+ "ampicillin": [
+  "dental-jaw-abscess-rabbits"
+ ],
+ "lincomycin": [
+  "cervical-lymphadenitis-guinea-pigs",
+  "dental-jaw-abscess-rabbits"
+ ],
+ "clindamycin": [
+  "cervical-lymphadenitis-guinea-pigs",
+  "dental-jaw-abscess-rabbits"
+ ],
+ "sulfadiazine": [
+  "thermal-burns-reptiles"
+ ],
+ "metronidazole": [
+  "trichomoniasis-canker-pet-birds",
+  "internal-parasites-pet-birds"
+ ],
+ "ivermectin": [
+  "neurological-signs-reptiles",
+  "medication-dosing-exotic-pets",
+  "mange-mites-rabbits-guinea-pigs",
+  "snake-mites",
+  "knemidokoptes-mites-budgerigars",
+  "air-sac-mites-canaries-finches"
+ ],
+ "selamectin": [
+  "mange-mites-rabbits-guinea-pigs"
+ ],
+ "fipronil": [
+  "flystrike-myiasis-rabbits-guinea-pigs"
+ ],
+ "amitraz": [
+  "hamster-hair-loss-causes"
+ ],
+ "aspirin": [
+  "blood-in-bird-droppings-causes",
+  "lameness-arthritis-pet-birds"
+ ],
+ "ibuprofen": [
+  "sugar-glider-self-mutilation",
+  "lameness-arthritis-pet-birds"
+ ],
+ "prednisolone": [
+  "ferret-lymphoma",
+  "insulinoma-in-ferrets"
+ ],
+ "fluconazole": [
+  "candidiasis-crop-yeast-infection-birds"
+ ],
+ "nystatin": [
+  "candidiasis-crop-yeast-infection-birds"
+ ],
+ "itraconazole": [
+  "candidiasis-crop-yeast-infection-birds"
+ ],
+ "multivitamin": [
+  "eclectus-parrot-diet-toe-tapping-wing-flipping",
+  "gular-edema-chameleons",
+  "vitamin-d-supplement-overdose-birds",
+  "vitamin-d3-calcium-oversupplementation-reptiles",
+  "bird-not-eating-anorexia-causes",
+  "tree-frog-dart-frog-care"
+ ],
+ "vitamin-a": [
+  "hypovitaminosis-a-turtles",
+  "aural-abscess-turtles",
+  "hypovitaminosis-a-pet-birds",
+  "pionus-parrot-care",
+  "gular-edema-chameleons",
+  "sneezing-nasal-discharge-sinusitis-birds"
+ ],
+ "thiamine": [
+  "thiamine-deficiency-reptiles",
+  "neurological-signs-reptiles",
+  "hypovitaminosis-a-turtles",
+  "turtle-care-basics",
+  "enigma-syndrome-leopard-geckos"
+ ],
+ "vitamin-c": [
+  "vitamin-c-deficiency-scurvy-guinea-pigs",
+  "cervical-lymphadenitis-guinea-pigs",
+  "small-mammals-care",
+  "pregnancy-toxemia-dystocia-guinea-pigs",
+  "bacterial-respiratory-disease-guinea-pigs",
+  "ringworm-dermatophytosis-rabbits-guinea-pigs-chinchillas"
+ ],
+ "vitamin-d3": [
+  "vitamin-d-supplement-overdose-birds",
+  "metabolic-bone-disease-reptiles",
+  "vitamin-d3-calcium-oversupplementation-reptiles",
+  "calcium-hypocalcemia-birds",
+  "lighting-uvb-sleep-pet-birds",
+  "splay-leg-developmental-leg-deformities-chicks"
+ ],
+ "vitamin-e": [
+  "nutritional-myopathy-vitamin-e-selenium-birds",
+  "giardiasis-cockatiels-budgerigars",
+  "thiamine-deficiency-reptiles",
+  "neurological-signs-seizures-pet-birds",
+  "parrot-nutrition-basics",
+  "lameness-arthritis-pet-birds"
+ ],
+ "vitamin-e-selenium": [
+  "giardiasis-cockatiels-budgerigars",
+  "nutritional-myopathy-vitamin-e-selenium-birds",
+  "neurological-signs-seizures-pet-birds",
+  "parrot-nutrition-basics"
+ ],
+ "calcium": [
+  "vitamin-d3-calcium-oversupplementation-reptiles",
+  "metabolic-bone-disease-reptiles",
+  "sugar-glider-hind-leg-paralysis-calcium",
+  "calcium-hypocalcemia-birds",
+  "vitamin-d-supplement-overdose-birds",
+  "neurological-signs-reptiles"
+ ],
+ "phosphorus": [
+  "metabolic-bone-disease-reptiles",
+  "vitamin-d3-calcium-oversupplementation-reptiles",
+  "sugar-glider-hind-leg-paralysis-calcium",
+  "vitamin-d-supplement-overdose-birds",
+  "bladder-stones-kidney-disease-reptiles",
+  "reptile-uvb-lighting"
+ ],
+ "selenium": [
+  "nutritional-myopathy-vitamin-e-selenium-birds",
+  "giardiasis-cockatiels-budgerigars",
+  "neurological-signs-seizures-pet-birds",
+  "parrot-nutrition-basics",
+  "lameness-arthritis-pet-birds",
+  "wobbly-hedgehog-syndrome"
+ ],
+ "electrolyte": [
+  "chytrid-fungal-skin-disease-amphibians",
+  "gi-foreign-bodies-hairballs-ferrets",
+  "chicken-pigeon-excess-drinking-watery-droppings",
+  "dehydration-fluid-therapy-exotic-pets",
+  "rabbit-gastric-dilation-intestinal-obstruction",
+  "pregnancy-toxemia-dystocia-guinea-pigs"
+ ],
+ "probiotic": [
+  "bacterial-enteritis-pet-birds"
+ ],
+ "normal-saline": [
+  "backyard-chicken-broken-beak",
+  "dacryocystitis-tear-duct-infection-rabbits",
+  "shell-fractures-turtles-tortoises",
+  "hamster-cheek-pouch-problems",
+  "eye-problems-in-reptiles"
+ ],
+ "pimobendan": [
+  "cardiomyopathy-heart-disease-ferrets"
+ ],
+ "dopamine": [
+  "pituitary-tumors-pet-rats"
+ ],
+ "insulin": [
+  "avian-diabetes-mellitus",
+  "insulinoma-in-ferrets",
+  "diabetes-mellitus-degus",
+  "ferret-lethargy-causes",
+  "pancreatic-disease-pancreatitis-birds"
+ ],
+ "testosterone": [
+  "canary-not-singing-causes",
+  "hormonal-aggression-parrots"
+ ],
+ "estradiol": [
+  "adrenal-disease-ferrets-sugar-gliders"
+ ],
+ "progesterone": [
+  "adrenal-disease-ferrets-sugar-gliders"
+ ],
+ "hcg": [
+  "hyperestrogenism-estrogen-toxicity-ferrets",
+  "ovarian-cysts-guinea-pigs"
+ ],
+ "deslorelin": [
+  "hyperestrogenism-estrogen-toxicity-ferrets",
+  "adrenal-disease-ferrets-sugar-gliders"
+ ],
+ "cabergoline": [
+  "pituitary-tumors-pet-rats"
+ ],
+ "allopurinol": [
+  "avian-gout"
+ ],
+ "caffeine": [
+  "household-toxins-poisoning-in-birds",
+  "canary-care",
+  "macaw-care",
+  "african-grey-parrot-care",
+  "lovebird-care",
+  "parrot-nutrition-basics"
+ ],
+ "acyclovir": [
+  "pachecos-disease-parrots"
+ ],
+ "eucalyptus-oil": [
+  "voice-change-loss-of-voice-pet-birds"
+ ],
+ "acetic-acid": [
+  "cloacal-papillomatosis-birds"
+ ],
+ "whole-blood": [
+  "ferret-lethargy-causes",
+  "ranavirus-turtles-amphibians",
+  "rabbit-gastric-dilation-intestinal-obstruction",
+  "neurological-signs-seizures-pet-birds",
+  "ferret-lymphoma"
+ ]
+}

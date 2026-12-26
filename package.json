@@ -4,8 +4,8 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "dev": "node scripts/search-words.mjs && vite",
+    "build": "tsc --noEmit && node scripts/search-words.mjs && vite build && vite build --ssr src/server.tsx --outDir .vite/server && node scripts/prerender.mjs",
     "preview": "vite preview",
     "test": "node --test tests/*.test.mjs"
   },

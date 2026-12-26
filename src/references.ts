@@ -1,0 +1,47 @@
+// Clinical guidelines and reference chapters. Titles say what the linked page covers. Open an address before adding it: publishers move pages often.
+const msd='https://www.msdvetmanual.com/'
+const care=msd+'management-and-nutrition/'
+const both='dog cat'
+// key, title, publisher, address, animals, topic, extra search words
+export const international:[string,string,string,string,string,string,string][]=[
+ ['vaccine','راهنمای واکسیناسیون سگ و گربه','WSAVA','https://wsava.org/global-guidelines/vaccination-guidelines/',both,'پیشگیری و تغذیه','واکسن vaccination'],
+ ['nutrition','ارزیابی تغذیهٔ سگ و گربه','WSAVA','https://wsava.org/global-guidelines/global-nutrition-guidelines/',both,'پیشگیری و تغذیه','وضعیت بدنی nutrition BCS'],
+ ['parasites','کنترل انگل‌های سگ و گربه','ESCCAP','https://www.esccap.org/guidelines/',both,'پیشگیری و تغذیه','انگل کرم کک کنه ضد انگل parasite deworming'],
+ ['dental','راهنمای دندان‌پزشکی سگ و گربه','WSAVA','https://wsava.org/global-guidelines/dental-guidelines/',both,'پیشگیری و تغذیه','دندان جرم گیری لثه dental periodontal'],
+ ['cpr','احیای قلبی‌ریوی سگ و گربه','RECOVER','https://recoverinitiative.org/2024-guidelines/',both,'اورژانس، بیهوشی و درد','ایست قلبی احیا اورژانس CPR resuscitation'],
+ ['fluids','مایع‌درمانی در بیهوشی سگ و گربه','AAHA','https://www.aaha.org/resources/2024-aaha-fluid-therapy-guidelines-for-dogs-and-cats/section-4-fluid-therapy-and%20anesthesia/',both,'اورژانس، بیهوشی و درد','سرم fluid therapy anesthesia'],
+ ['anesthesia','آماده‌سازی سگ و گربه برای بیهوشی','AAHA','https://www.aaha.org/resources/2020-aaha-anesthesia-and-monitoring-guidelines-for-dogs-and-cats/phase-2-day-of-anesthesia/step-3-patient-preparation/',both,'اورژانس، بیهوشی و درد','anesthesia monitoring پایش'],
+ ['pain','تشخیص درد حاد و مزمن در سگ و گربه','AAHA','https://www.aaha.org/resources/2022-aaha-pain-management-guidelines-for-dogs-and-cats/acute-vs-chronic-pain/',both,'اورژانس، بیهوشی و درد','pain management کنترل درد'],
+ ['pain-wsava','راهنمای جهانی کنترل درد','WSAVA','https://wsava.org/global-guidelines/pain-guidelines/',both,'اورژانس، بیهوشی و درد','ضد درد pain analgesia'],
+ ['wounds','مدیریت زخم در سگ و گربه','MSD Veterinary Manual',msd+'emergency-medicine-and-critical-care/wound-management-in-small-animals',both,'اورژانس، بیهوشی و درد','زخم پانسمان بخیه wound bandage'],
+ ['transfusion','گروه خونی و انتقال خون در سگ و گربه','MSD Veterinary Manual',msd+'circulatory-system/blood-groups-and-blood-transfusions-in-dogs-and-cats',both,'اورژانس، بیهوشی و درد','کم خونی خون transfusion blood'],
+ ['parvo','پاروویروس سگ','MSD Veterinary Manual',msd+'digestive-system/infectious-diseases-of-the-gastrointestinal-tract-in-small-animals/canine-parvovirus-infection-parvoviral-enteritis-in-dogs','dog','بیماری‌های عفونی','پاروو اسهال خونی استفراغ توله parvo parvovirus'],
+ ['distemper','دیستمپر سگ','MSD Veterinary Manual',msd+'infectious-diseases/canine-distemper/canine-distemper','dog','بیماری‌های عفونی','دیستمپر distemper'],
+ ['leptospirosis','لپتوسپیروز در سگ','MSD Veterinary Manual',msd+'infectious-diseases/leptospirosis/leptospirosis-in-dogs','dog','بیماری‌های عفونی','لپتوسپیروز زئونوز leptospirosis'],
+ ['leishmania','لیشمانیوز در سگ','MSD Veterinary Manual',msd+'infectious-diseases/leishmaniosis/leishmaniosis-in-dogs','dog','بیماری‌های عفونی','سالک لیشمانیا زئونوز leishmaniosis'],
+ ['ehrlichia','ارلیشیوز در سگ','MSD Veterinary Manual',msd+'infectious-diseases/rickettsial-diseases-in-dogs/ehrlichiosis-in-dogs','dog','بیماری‌های عفونی','ارلیشیا کنه ehrlichiosis tick'],
+ ['panleukopenia','پن‌لکوپنی گربه','MSD Veterinary Manual',msd+'digestive-system/infectious-diseases-of-the-gastrointestinal-tract-in-small-animals/feline-panleukopenia','cat','بیماری‌های عفونی','پاروو گربه تایفوس گربه panleukopenia parvovirus'],
+ ['fip','پریتونیت عفونی گربه (FIP)','MSD Veterinary Manual',msd+'infectious-diseases/feline-infectious-peritonitis/feline-infectious-peritonitis','cat','بیماری‌های عفونی','اف آی پی کرونا FIP coronavirus'],
+ ['felv','ویروس لوسمی گربه (FeLV)','MSD Veterinary Manual',msd+'infectious-diseases/feline-leukemia-virus/feline-leukemia-virus-disease','cat','بیماری‌های عفونی','لوسمی FeLV leukemia'],
+ ['heartworm','کرم قلب در سگ و گربه','MSD Veterinary Manual',msd+'circulatory-system/heartworm-disease/heartworm-disease-in-dogs-cats-and-ferrets',both,'بیماری‌های عفونی','دیروفیلاریا heartworm dirofilaria'],
+ ['ckd','مرحله‌بندی بیماری کلیوی سگ و گربه','IRIS','https://www.iris-kidney.com/iris-staging-system',both,'بیماری‌های داخلی','نارسایی کلیه بیماری مزمن کلیه کراتینین CKD AKI kidney staging'],
+ ['renal','اختلال عملکرد کلیه در سگ و گربه','MSD Veterinary Manual',msd+'urinary-system/noninfectious-diseases-of-the-urinary-system-in-small-animals/renal-dysfunction-in-dogs-and-cats',both,'بیماری‌های داخلی','نارسایی کلیه حاد مزمن renal failure kidney'],
+ ['diabetes','دیابت در سگ و گربه','MSD Veterinary Manual',msd+'endocrine-system/the-pancreas/diabetes-mellitus-in-dogs-and-cats',both,'بیماری‌های داخلی','دیابت قند خون انسولین پرنوشی diabetes insulin'],
+ ['cardiomyopathy','کاردیومیوپاتی در سگ و گربه','MSD Veterinary Manual',msd+'circulatory-system/cardiomyopathy-in-dogs-and-cats',both,'بیماری‌های داخلی','قلب بزرگ شدن قلب HCM DCM cardiomyopathy'],
+ ['heart-failure','نارسایی قلبی در سگ و گربه','MSD Veterinary Manual',msd+'circulatory-system/heart-failure-in-dogs-and-cats/heart-failure-in-dogs-and-cats',both,'بیماری‌های داخلی','قلب ادم ریه سرفه نفس تنگی CHF heart failure'],
+ ['epilepsy','صرع در سگ و گربه','MSD Veterinary Manual',msd+'nervous-system/epilepsy-in-small-animals/epilepsy-in-small-animals',both,'بیماری‌های داخلی','تشنج صرع seizure epilepsy'],
+ ['enteropathy','بیماری‌های مزمن رودهٔ باریک','MSD Veterinary Manual',msd+'digestive-system/diseases-of-the-small-intestine-in-small-animals/chronic-enteropathies-in-small-animals',both,'بیماری‌های داخلی','اسهال مزمن IBD استفراغ enteropathy diarrhea'],
+ ['atopy','درماتیت آتوپیک سگ','MSD Veterinary Manual',msd+'integumentary-system/atopic-skin-conditions-in-dogs-and-cats/atopic-dermatitis-in-dogs','dog','پوست و گوش','خارش آلرژی حساسیت atopy itching'],
+ ['pyoderma','پیودرما در سگ و گربه','MSD Veterinary Manual',msd+'integumentary-system/pyoderma/pyoderma-in-dogs-and-cats',both,'پوست و گوش','عفونت پوست جوش pyoderma'],
+ ['ringworm','درماتوفیتوز (قارچ پوستی) در سگ و گربه','MSD Veterinary Manual',msd+'integumentary-system/dermatophytosis/dermatophytosis-in-dogs-and-cats',both,'پوست و گوش','قارچ ریزش مو زئونوز ringworm'],
+ ['mange','جرب در سگ و گربه','MSD Veterinary Manual',msd+'integumentary-system/mange/mange-in-dogs-and-cats',both,'پوست و گوش','گال دمودکس سارکوپتیک خارش mange demodex'],
+ ['fleas','کک در سگ و گربه','MSD Veterinary Manual',msd+'integumentary-system/fleas-and-flea-allergy-dermatitis/fleas-in-dogs-and-cats',both,'پوست و گوش','کک خارش flea'],
+ ['otitis','عفونت گوش خارجی','MSD Veterinary Manual',msd+'ear-disorders/otitis-externa/otitis-externa-in-animals',both,'پوست و گوش','گوش درد اوتیت otitis ear'],
+ ['horse-vaccine','اصول واکسیناسیون اسب','AAEP','https://aaep.org/guidelines-resources/vaccination-guidelines/principles-of-vaccination/','horse','پیشگیری و تغذیه','واکسن vaccination'],
+ ['horse-control','کنترل بیماری‌های عفونی اسب','AAEP','https://aaep.org/guidelines-resources/vaccination-guidelines/infectious-disease-control/','horse','بیماری‌های عفونی','پیشگیری infectious disease'],
+ ['herd','مدیریت سلامت و تولید گاو شیری','MSD Veterinary Manual',care+'preventive-health-care-and-husbandry-of-dairy-cattle/health-and-production-management-programs-for-dairy-cattle','cow','مدیریت گله','گله herd dairy cattle'],
+ ['cattle','نیازهای تغذیه‌ای گاو شیری','MSD Veterinary Manual',care+'nutrition-dairy-cattle/nutritional-requirements-of-dairy-cattle','cow','پیشگیری و تغذیه','گله nutrition dairy cattle'],
+ ['sheep','اصول مدیریت گلهٔ گوسفند','MSD Veterinary Manual',care+'preventative-health-care-and-husbandry-of-sheep/general-management-of-sheep','sheep','مدیریت گله','میش بره management'],
+ ['goats','اصول مدیریت گلهٔ بز','MSD Veterinary Manual',care+'preventative-health-care-and-husbandry-of-goats/general-management-of-goats','goat','مدیریت گله','بزغاله management'],
+ ['goats-nutrition','نیازهای تغذیه‌ای بز','MSD Veterinary Manual',care+'nutrition-goats/nutritional-requirements-of-goats','goat','پیشگیری و تغذیه','بزغاله nutrition']
+]
