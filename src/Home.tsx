@@ -30,28 +30,30 @@ export default function Home(){
   useEffect(()=>{document.title='وتوپدیا | مرجع جامع دامپزشکی ایران'},[])
   const picks=category==='همه'?featured:[...articles,...references].filter(a=>a.category===category||(category==='دام بزرگ'&&['اسب','دام سبک'].includes(a.category))).slice(0,4)
   return <>
-    <section className="hero">
-      <div className="wrap hero-inner">
-        <div className="hero-text">
-          <div className="eyebrow"><Stethoscope size={21} strokeWidth={2}/>ویژه دامپزشکان و دانشجویان دامپزشکی</div>
-          <h1>مرجع جامع <span>دامپزشکی<svg viewBox="0 0 210 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 11Q78 -4 204 6Q215 8 204 10Q101 4 2 13Z"/></svg></span> ایران</h1>
-          <p>دسترسی سریع به منابع علمی، اطلاعات دارویی و ابزارهای بالینی</p>
-          <SearchBox/>
-          <div className="frequent"><span>برای نمونه</span>{suggestions.map(q=><a key={q} href={searchURL(q)}>{q}</a>)}</div>
+    <section className="ref-launch" aria-labelledby="product-name">
+      <div className="wrap launch-grid">
+        <div className="launch-copy">
+          <div className="launch-kicker"><LibraryBig size={20}/>جست‌وجو در منابع دامپزشکی</div>
+          <h2 id="product-name" dir="ltr">VetRef <span>Pro</span></h2>
+          <strong>فارسی بپرس، صفحهٔ کتاب را پیدا کن</strong>
+          <p>در کتاب‌های PDF خودت به فارسی یا انگلیسی جست‌وجو کن و متن مرتبط را با نام کتاب و شمارهٔ صفحه ببین.</p>
+          <a className="ref-promo" href="/vetref/">معرفی و دانلود VetRef Pro <ArrowLeft size={20}/></a>
+          <small>ویندوز ۱۰ و ۱۱ · نیازمند اشتراک</small>
         </div>
-        <div className="hero-art"><img alt="تصویرسازی اسب، طوطی، سگ، گربه و ایگوانا" fetchPriority="high" decoding="async"
-          srcSet="/fast/animals-420.webp 420w, /fast/animals-660.webp 660w, /fast/animals-960.webp 960w"
-          sizes="(max-width: 820px) min(90vw, 460px), min(43vw, 608px)"
-          src="/fast/animals-660.webp" width="1320" height="880"/></div>
+        <a className="launch-screen" href="/vetref/" aria-label="مشاهدهٔ امکانات وت‌رف پرو">
+          <img width="1680" height="1010" fetchPriority="high" src="/vetref/search-light.webp" alt="نتیجهٔ جست‌وجوی فارسی برای خرگوش در کتاب نمونهٔ VetRef Pro"/>
+        </a>
       </div>
     </section>
-    <a className="ref-promo" href="/vetref/">
-      <div className="wrap">
-        <strong dir="ltr"><LibraryBig size={25}/>VetRef Pro</strong>
-        <span>سؤالت را فارسی بپرس، صفحهٔ دقیق کتاب انگلیسی‌ات را پیدا کن.</span>
-        <b>معرفی و دانلود برای ویندوز<ArrowLeft size={17}/></b>
+    <section className="hero">
+      <div className="wrap launch-search">
+        <div><h1>مرجع جامع دامپزشکی ایران</h1>
+          <div className="frequent"><span>برای نمونه</span>{suggestions.map(q=><a key={q} href={searchURL(q)}>{q}</a>)}</div>
+        </div>
+        <SearchBox/>
+        <img src="/fast/animals-420.webp" alt="" width="420" height="280" decoding="async"/>
       </div>
-    </a>
+    </section>
     <div className="wrap home">
       <section>
         <SectionTitle title="دسترسی سریع" icon={LayoutGrid} link="/explore/" text="همه بخش‌ها"/>
