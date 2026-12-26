@@ -141,3 +141,14 @@ p.source{margin-top:16px}
  .prose h2,.prose h3{break-after:avoid}
  .prose tr,.prose blockquote{break-inside:avoid}
 }
+.contents{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:12px 19px;font-size:14px;scroll-margin-top:24px}
+.contents summary{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--accent);cursor:pointer}
+.contents summary small{color:var(--muted);font-weight:500}
+.contents summary svg:last-child{margin-inline-start:auto}
+.contents[open] summary svg:last-child{transform:rotate(180deg)}
+.contents ol{border-top:1px solid var(--line);padding-top:12px}
+.contents li a{text-decoration:none;font-weight:500}
+.contents li a:hover{text-decoration:underline}
+.reader h2{scroll-margin-top:20px}
+.reader .to-contents{display:inline-flex;padding:7px;vertical-align:middle;border-radius:10px;margin-inline-start:10px;background:var(--tint)}
+@media print{.contents,.reader .to-contents{display:none}}

@@ -7,10 +7,10 @@ const links=[
   {label:'خانه',to:''},
   {label:'دانشنامه',to:'articles',sub:[['مقالات فارسی','articles'],['اطلس گونه‌ها','species'],['راهنمای صاحب حیوان','guides'],['راهنماهای بالینی','library?group=راهنمای بالینی']]},
   {label:'بانک داروها',to:'drugs'},
-  {label:'ابزارهای بالینی',to:'tools',sub:[['همه ابزارها','tools'],['محاسبه دوز دارو','calc/dose'],['سرعت انفوزیون','calc/infusion'],['تغییر وزن','calc/weight'],['تبدیل واحدها','calc/convert']]},
+  {label:'ابزارهای بالینی',to:'tools',sub:[['همه ابزارها','tools'],['برگهٔ پس از ویزیت','aftercare'],['محاسبه دوز دارو','calc/dose'],['سرعت انفوزیون','calc/infusion'],['تغییر وزن','calc/weight'],['تبدیل واحدها','calc/convert']]},
   {label:'کتابخانه',to:'library'},
   {label:'سامانه‌ها',to:'systems',sub:[['همه سامانه‌ها','systems'],['VetRef Pro','vetref']]},
-  {label:'درباره وتوپدیا',to:'about'}
+  {label:'VetRef Pro',to:'vetref'}
 ]
 export function Header({path}:{path:string}){
   const [open,setOpen]=useState('')

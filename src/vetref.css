@@ -1,4 +1,7 @@
 /* The page of VetRef Pro */
+.vr-top h1 bdi{color:var(--accent);font:800 1.15em/1.3 Arial,sans-serif;letter-spacing:-.04em}
+.vr-share{margin-top:12px}
+.vr-share .outline{padding:4px 0;min-height:36px;font-size:13px;color:var(--accent);border:0}
 .vr-top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:22px}
 .vr-top h1{font-size:clamp(27px,2.9vw,41px);font-weight:900;letter-spacing:-1.2px;line-height:1.6;margin:8px 0 10px}
 .vr-top p{color:var(--muted);font-size:16px;line-height:2.1;margin-bottom:22px}
@@ -28,7 +31,11 @@
 .vr-plans li svg{margin-top:4px;color:var(--accent)}
 .vr-plans .not,.vr-plans .not svg{color:var(--muted)}
 .vr-buy{display:flex;align-items:center;justify-content:space-between;gap:14px 28px;flex-wrap:wrap;margin-top:18px;padding:20px 28px;border-radius:18px;background:var(--soft);border:1px solid var(--line)}
+.vr-buy ol{list-style:persian;margin:8px 0 10px;padding-inline-start:22px;font-size:14.5px;line-height:2}
+.vr-buy li::marker{color:var(--accent);font-weight:700}
 .vr-buy p{color:var(--muted);font-size:14px}
+.vr-contact{display:grid;gap:8px;justify-items:center}
+.vr-contact bdi{color:var(--muted);font-size:14px;user-select:all}
 
 .vr-questions{border:1px solid var(--line);border-radius:18px;background:var(--paper);overflow:hidden}
 .vr-questions details+details{border-top:1px solid var(--line)}

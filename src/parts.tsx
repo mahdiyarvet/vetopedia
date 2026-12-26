@@ -11,12 +11,14 @@ function later<P extends object>(load:()=>Promise<{default:ComponentType<P>}>){
 export const Detail=later(()=>import('./Details'))
 export const Credits=later(()=>import('./Credits'))
 export const VetRef=later(()=>import('./VetRef'))
+export const Aftercare=later(()=>import('./Aftercare'))
 export const Reader=later(()=>import('./Reader'))
 
 /** Fetches what the page at this path is made of. */
 export async function prepare(path:string){
   if(path==='credits')await Credits.ready()
   if(path==='vetref')await VetRef.ready()
+  if(path==='aftercare')await Aftercare.ready()
   if(/^(drug|article|guide|book|species|calc)\//.test(path))await Detail.ready()
   if(path.startsWith('article/')){
     const [,text]=await Promise.all([Reader.ready(),articleText(path.slice(8))])

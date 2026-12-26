@@ -101,6 +101,7 @@ export default function Detail({item}:{item:Item}){
       </div>
       {owner&&<div className="qrcode"><QRCodeSVG value={shareUrl} level="M" size={128} marginSize={3} title="لینک عمومی فایل مراقبت"/><small>اسکن برای صاحب حیوان</small></div>}
     </div>
+    <div className="buttons"><a className="outline" href={'/aftercare/?animal='+id}><Printer size={17}/>ساخت برگهٔ ویزیت برای {item.species}</a></div>
     {owner&&<p className="source">فایل آموزشی دکتر مهدیار رمزگویان · <a className="textlink" href={item.url} target="_blank" rel="noreferrer">صفحهٔ اصلی راهنما<ArrowUpLeft size={15}/></a></p>}
     {owner&&related.length>0&&<section className="subsection"><SectionTitle title="مقالات مرتبط" icon={BookOpen} link={searchURL(item.species!)} text="مشاهده همه"/><List items={related.slice(0,6)}/></section>}
     {!owner&&[...new Set(related.map(x=>x.topic!))].map(topic=><section className="subsection" key={topic}><SectionTitle title={topic} icon={BookOpen}/><List items={related.filter(x=>x.topic===topic)}/></section>)}

@@ -75,7 +75,6 @@ const portals = [
   ['exotics','اگزوتیک با مهدیار','مقالات فارسی، کتابخانه، راهنمای حیوانات اگزوتیک و نوبت ویزیت.',origin+'/','Exoticsbymahdiyar','آموزش','پرندگان خزندگان'],
   ['birds','باغ پرندگان تهران','ورود کارکنان مجاز به بخش‌های کلینیک و قرنطینهٔ باغ پرندگان تهران.','https://tehranbirdgarden.ir/','باغ پرندگان تهران','سازمانی','درمانگاه قرنطینه'],
   ['vetyab','وت‌یاب','خدمات ویزیت در محل و ورود همکاران دامپزشک.','https://vetyab.ir/','Vetyab','ارجاع','دامپزشک ویزیت'],
-  ['vetai','مجموعهٔ وت‌اِی‌آی','دسترسی به محاسبات دارو، ابزار رادیولوژی و نسخهٔ نمایشی جست‌وجوی منابع.','https://mahdiyarvet.pythonanywhere.com/','VetAI Pro','ابزار بالینی','هوش مصنوعی هوش‌یار']
 ]
 export const systems:Item[]=portals.map(([key,title,info,url,source,category,terms])=>({
   id:'system/'+key,kind:'system',title,info,url,source,category,keys:[terms,key,source]
@@ -98,7 +97,10 @@ export const references:Item[]=international.map(([key,title,source,url,species,
   return {id:'reference/'+key,kind:'reference',title,source,url,category:animal.category,topic,
     picture:animal.picture,info:source+' · متن انگلیسی', keys:[topic,terms,source,...species.split(' ').map(s=>domestic.find(a=>a.id==='species/'+s)!.title)],groups:species.split(' ')}
 })
-export const catalogue=[...domestic,...handouts,...calculators,...references,...systems,...books,...articles,...glossary]
+export const aftercare:Item={id:'aftercare',kind:'tool',title:'برگهٔ پس از ویزیت',category:'پیگیری',
+  info:'تهیهٔ برگهٔ مراقبت، زمان پیگیری و کد راهنمای صاحب حیوان برای چاپ در درمانگاه.',
+  keys:['ترخیص','برگه ویزیت','دستور مراقبت','پیگیری','چاپ','aftercare','discharge','QR']}
+export const catalogue=[...domestic,...handouts,...calculators,aftercare,...references,...systems,...books,...articles,...glossary]
 export const lookup = new Map(catalogue.map(x=>[x.id,x]))
 export const href=(item:Item)=> item.kind==='system'||item.kind==='reference'?item.url!:at(item.id)
 export const linkProps=(item:Item)=>({href:href(item),...(!href(item).startsWith('/')?{target:'_blank',rel:'noreferrer'}:{})})

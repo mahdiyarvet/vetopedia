@@ -23,7 +23,7 @@ export const paths=[...Object.keys(own),...Object.keys(collections),...catalogue
 
 export function head(path:string):Head{
   const canonical=site+at(path),image=site+'/images/animals.webp',hidden=path==='saved'||path==='search'
-  if(own[path])return {title:own[path][0],description:own[path][1],canonical,image,hidden}
+  if(own[path])return {title:own[path][0],description:own[path][1],canonical,image:path==='vetref'?site+'/vetref/search-light.webp':image,hidden}
   if(collections[path])return {title:collections[path][0]+' | وتوپدیا',description:collections[path][1],canonical,image,hidden}
   const item=lookup.get(path)!
   const description=item.kind==='drug'?`${item.title} (${item.subtitle}) از گروه ${item.groups!.join('، ')}. نام فارسی و انگلیسی، داروهای هم‌گروه و جست‌وجوی مستقیم در منابع دامپزشکی.`:item.info

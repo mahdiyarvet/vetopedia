@@ -1,11 +1,11 @@
 import {useEffect} from 'react'
-import {BookOpen, Check, ChevronLeft, CircleHelp, Download, FilePlus2, Minus, MessageSquareText, ShieldAlert, Tag} from 'lucide-react'
-import {SectionTitle} from './ui'
+import {BookOpen, Check, ChevronLeft, CircleHelp, Download, FilePlus2, Minus, MessageSquareText, Send, ShieldAlert, Tag} from 'lucide-react'
+import {SectionTitle,CopyText} from './ui'
 import './vetref.css'
 
 // An empty value shows "به‌زودی" on the page.
 const prices={base:'',pro:''}
-const buy={text:'',url:''}
+const telegram='' // the seller's ID, without @
 
 const download='https://app.vetopedia.ir/download'
 const steps=[
@@ -16,6 +16,11 @@ const steps=[
 const plans:{key:keyof typeof prices,name:string,line:string,has:string[],not?:string}[]=[
   {key:'base',name:'پایه',line:'جست‌وجو در متن کتاب‌ها',has:['تا ۵ گیگابایت کتاب','جست‌وجوی فارسی و انگلیسی، بدون اینترنت','پروندهٔ حیوان: مطالب هر گونه، دسته‌بندی‌شده','روی ۲ کامپیوتر'],not:'بدون پاسخ هوش مصنوعی'},
   {key:'pro',name:'حرفه‌ای',line:'جست‌وجو و پاسخ هوش مصنوعی',has:['همهٔ امکانات اشتراک پایه','تا ۱۰ گیگابایت کتاب','تا ۵۰ پاسخ هوش مصنوعی در هر ۳۰ روز','خلاصه از متن کتاب‌های خودتان، با شمارهٔ صفحه','روی ۲ کامپیوتر']}
+]
+const buying=[
+  'در تلگرام پیام بدهید و بگویید کدام اشتراک را برای چه مدتی می‌خواهید.',
+  'بعد از پرداخت، نام کاربری و رمز برایتان فرستاده می‌شود.',
+  'برنامه را نصب کنید و با همان نام کاربری و رمز وارد شوید.'
 ]
 const questions=[
   ['برنامه خودش کتاب دارد؟','نه. کتاب‌ها را خودتان اضافه می‌کنید و باید حق استفاده از آن‌ها را داشته باشید.'],
@@ -33,14 +38,15 @@ export default function VetRef(){
     <nav className="crumb" aria-label="مسیر صفحه"><a href="#/">خانه</a><ChevronLeft size={15}/><a href="#/systems">سامانه‌ها</a><ChevronLeft size={15}/><span>VetRef Pro</span></nav>
     <section className="vr-top">
       <div>
-        <div className="eyebrow">VetRef Pro، برنامهٔ ویندوز برای دامپزشکان</div>
-        <h1>جواب را در کتاب‌های خودتان پیدا کنید</h1>
-        <p>کتاب‌های PDF خود را اضافه کنید و سؤالتان را فارسی یا انگلیسی بنویسید. برنامه متن خود کتاب را با نام کتاب و شمارهٔ صفحه نشان می‌دهد.</p>
+        <div className="eyebrow">جست‌وجوی فارسی و انگلیسی برای دامپزشکان</div>
+        <h1><bdi dir="ltr">VetRef Pro</bdi><br/>از سؤال فارسی تا صفحهٔ کتاب</h1>
+        <p>«خرگوشم غذا نمی‌خوره» را جست‌وجو کنید. برنامه در فایل‌های PDF خودتان می‌گردد و متن مرتبط را با نام کتاب و شمارهٔ صفحه نشان می‌دهد.</p>
         <div className="buttons">
-          <a className="primary" href={download}><Download size={18}/>دانلود برای ویندوز</a>
+          <a className="primary" href={download} rel="noreferrer"><Download size={18}/>دانلود برای ویندوز</a>
           <button className="outline" onClick={toPlans}>مقایسهٔ اشتراک‌ها</button>
         </div>
-        <small>۱۵۳ مگابایت، ویندوز ۱۰ و ۱۱. برای ورود به برنامه اشتراک لازم است.</small>
+        <small>۱۵۳ مگابایت · ویندوز ۱۰ و ۱۱ نسخهٔ ۶۴ بیتی · ورود نیازمند اشتراک است. کتاب همراه برنامه نیست.</small>
+        <div className="vr-share"><CopyText value="https://vetopedia.ir/vetref/">کپی لینک برای کامپیوتر</CopyText></div>
       </div>
       <figure>
         {['light','dark'].map(look=><a key={look} className={'vr-'+look} href={`/vetref/search-${look}.webp`} target="_blank" rel="noreferrer">
@@ -62,8 +68,9 @@ export default function VetRef(){
         <ul>{p.has.map(x=><li key={x}><Check size={18}/>{x}</li>)}{p.not&&<li className="not"><Minus size={18}/>{p.not}</li>}</ul>
       </article>)}</div>
       <div className="vr-buy">
-        <div><h3>خرید اشتراک</h3><p>بعد از خرید، نام کاربری و رمز می‌گیرید و با آن وارد برنامه می‌شوید.</p></div>
-        {buy.url?<a className="primary" href={buy.url} target="_blank" rel="noreferrer">{buy.text}</a>:<span className="soon">راه خرید به‌زودی اعلام می‌شود</span>}
+        <div><h3>خرید اشتراک</h3><ol>{buying.map(x=><li key={x}>{x}</li>)}</ol>
+          <p>تا ۷ روز کاری پس از خرید می‌توانید منصرف شوید و کل پول را پس بگیرید.</p></div>
+        {telegram?<div className="vr-contact"><a className="primary" href={`https://t.me/${telegram}`} target="_blank" rel="noreferrer"><Send size={18}/>پیام در تلگرام</a><bdi>@{telegram}</bdi></div>:<span className="soon">آیدی تلگرام به‌زودی اعلام می‌شود</span>}
       </div>
     </section>
 

@@ -6,7 +6,7 @@ import Home from './Home'
 import {About, Browse, isCollection, Tools, Explore} from './Browse'
 import {follow, here, type Place} from './navigate'
 import {retryFailed} from './reading'
-import {Credits, Detail, VetRef} from './parts'
+import {Credits, Detail, VetRef, Aftercare} from './parts'
 import './styles.css'
 import './pages.css'
 import './mobile.css'
@@ -18,6 +18,7 @@ function Route({path,start}:Place){
   if(path==='credits')return <Credits/>
   if(path==='tools')return <Tools/>
   if(path==='vetref')return <VetRef/>
+  if(path==='aftercare')return <Aftercare initial={start.get('animal')||''}/>
   if(path==='saved'||isCollection(path))return <Browse path={path} start={start}/>
   const item=lookup.get(path)
   if(item&&item.kind!=='reference'&&item.kind!=='system')return <Detail item={item}/>

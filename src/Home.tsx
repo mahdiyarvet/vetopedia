@@ -13,6 +13,8 @@ const suggestions=['ملوکسیکام','عروس هلندی','مایع‌درم
 const choices=['همه','دام کوچک','پرندگان','خزندگان','پستانداران کوچک','دام بزرگ']
 const featured=['article/chronic-egg-laying-birds','article/reptile-uvb-lighting','article/dental-jaw-abscess-rabbits','reference/fluids'].map(key=>lookup.get(key)!)
 export const sections=[
+ {to:'vetref',icon:LibraryBig,title:'VetRef Pro',info:'جست‌وجو در کتاب‌های PDF دامپزشکی'},
+ {to:'aftercare',icon:FileText,title:'برگهٔ پس از ویزیت',info:'دستور مراقبت و زمان پیگیری'},
  {to:'articles',icon:BookOpen,title:'مقالات دانشنامه',info:number(articles.length)+' مقالهٔ فارسی'},
  {to:'drugs',icon:Pill,title:'بانک داروها',info:'فرهنگ نام‌های دارویی'},
  {to:'tools',icon:Calculator,title:'محاسبه‌گرها',info:'محاسبات کاربردی بالینی'},
@@ -40,6 +42,13 @@ export default function Home(){
         <div className="hero-art"><img alt="تصویرسازی اسب، طوطی، سگ، گربه و ایگوانا" fetchPriority="high" src="/images/animals-clear.webp" width="1320" height="880"/></div>
       </div>
     </section>
+    <a className="ref-promo" href="/vetref/">
+      <div className="wrap">
+        <strong dir="ltr"><LibraryBig size={25}/>VetRef Pro</strong>
+        <span>سؤالت را فارسی بپرس، صفحهٔ دقیق کتاب انگلیسی‌ات را پیدا کن.</span>
+        <b>معرفی و دانلود برای ویندوز<ArrowLeft size={17}/></b>
+      </div>
+    </a>
     <div className="wrap home">
       <section>
         <SectionTitle title="دسترسی سریع" icon={LayoutGrid} link="/explore/" text="همه بخش‌ها"/>
@@ -59,7 +68,8 @@ export default function Home(){
       <section className="handout-band">
         <span className="big-qr"><ScanLine size={43}/></span><div><h2>راهنمای مراقبت بعد از ویزیت</h2>
           <p>راهنمای فارسی هر حیوان را روی گوشی صاحبش باز کنید. کافی است کد QR را اسکن کند.</p></div>
-        <a className="primary" href="/guides/">انتخاب از {number(handouts.length)} راهنما<ChevronLeft size={17}/></a>
+        <div className="care-actions"><a className="primary" href="/aftercare/">ساخت برگهٔ ویزیت<ChevronLeft size={17}/></a>
+        <a className="textlink" href="/guides/">مرور {number(handouts.length)} راهنما</a></div>
       </section>
       <section>
         <SectionTitle title="خدمات دامپزشکی" icon={Stethoscope} link="/systems/" text="همه سامانه‌ها"/>

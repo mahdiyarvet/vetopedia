@@ -70,6 +70,7 @@ export function Browse({path,start}:{path:string,start:URLSearchParams}){
 export function Tools(){
   return <Page title="ابزارهای بالینی" desc="محاسبه‌گرهای وتوپدیا روی همین دستگاه اجرا می‌شوند. مقدارهای واردشده ذخیره یا ارسال نمی‌شوند.">
     <SectionTitle title="محاسبه‌گرها" icon={Stethoscope}/><List items={calculators}/>
+    <a className="outline" style={{marginTop:18}} href="/aftercare/"><FileText size={18}/>ساخت برگهٔ مراقبت پس از ویزیت</a>
     <div className="subsection"><SectionTitle title="ابزارهای دیگر" icon={Globe2} link="/systems/" text="همه سامانه‌ها"/>
       <List items={systems.slice(0,4)}/></div>
   </Page>
