@@ -6,6 +6,7 @@ import {mkdirSync} from 'node:fs'
 import {resolve,dirname} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {homedir} from 'node:os'
+import {careService} from './care.mjs'
 
 const derive=promisify(scrypt)
 const random=()=>randomBytes(32).toString('base64url')
@@ -53,7 +54,7 @@ async function input(req){
  invalid()
 }
 
-export function membersServer({file,origin,proxy=false}){
+export function membersServer({file,origin,proxy=false,providers=[]}){
  const local=/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(origin)
  if(!local&&(!origin.startsWith('https://')||new URL(origin).origin!==origin))throw Error('Set SITE_ORIGIN to the exact HTTPS website origin')
  if(file!==':memory:')mkdirSync(dirname(file),{recursive:true,mode:0o700})
@@ -80,6 +81,7 @@ export function membersServer({file,origin,proxy=false}){
  created INTEGER NOT NULL, PRIMARY KEY(member,item));
  `)
  const query=sql=>db.prepare(sql)
+ const care=careService(db,{providers,text,invalid,fail})
  const cookie=local?'vet_session':'__Host-vet_session'
  const attempts=new Map()
  let jobs=0
@@ -146,12 +148,18 @@ export function membersServer({file,origin,proxy=false}){
      setCookie(res,'')
      return {user:null}
    }
+   if(route==='/care'){
+     if(!id||body.member!==id)unauthorized()
+     limit('care:'+id,300)
+     return transaction(()=>({...snapshot(id),care:care.run(id,body)}))
+   }
    if(route==='/planner'){
      if(!id||body.member!==id)unauthorized()
      const {kind,entry,revision,action}=body
      if(!['pet','task'].includes(kind))invalid()
      const params=[entry,revision,kind,id]
      if(action!=='add'&&(!Number.isSafeInteger(entry)||!Number.isSafeInteger(revision)))invalid()
+     if(kind==='pet'&&action!=='add'&&query("SELECT 1 FROM planner WHERE id=? AND member=? AND kind='pet'").get(entry,id))care.guard(id,entry)
      let result
      if(action==='remove')result=query('DELETE FROM planner WHERE id=? AND revision=? AND kind=? AND member=?').run(...params)
      else if(action==='toggle'&&kind==='task')result=query('UPDATE planner SET done=1-done,revision=revision+1 WHERE id=? AND revision=? AND kind=? AND member=?').run(...params)
@@ -173,6 +181,7 @@ export function membersServer({file,origin,proxy=false}){
      if(!id||body.member!==id)unauthorized()
      if(route==='/profile'){
        const {name,role}=profile(body)
+       if(query('SELECT role FROM member WHERE id=?').get(id).role!==role)care.guard(id)
        query('UPDATE member SET name=?,role=? WHERE id=?').run(name,role,id)
      }else{
        const item=validateItem(body.item)
@@ -220,6 +229,7 @@ export function membersServer({file,origin,proxy=false}){
        if(!fresh||fresh.salt!==user.salt||fresh.recovery!==user.recovery||(owner&&active(req)!==id))unauthorized()
        if(route==='/login')return login(req,res,user.id)
        if(route==='/delete'){
+         care.guard(id)
          query('DELETE FROM member WHERE id=?').run(id)
          setCookie(res,'')
          return {user:null}
@@ -252,5 +262,5 @@ if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.u
  const origin=process.env.SITE_ORIGIN||'http://127.0.0.1:4186'
  const file=process.env.MEMBERS_DB||resolve(homedir(),'.vetopedia','accounts.sqlite')
  const host=origin.startsWith('https:')?'0.0.0.0':'127.0.0.1'
- membersServer({origin,file,proxy:process.env.TRUST_ONE_PROXY==='1'}).listen(Number(process.env.PORT||8790),host,()=>console.log('Member service ready for '+origin))
+ membersServer({origin,file,providers:JSON.parse(process.env.VET_PROVIDERS||'[]'),proxy:process.env.TRUST_ONE_PROXY==='1'}).listen(Number(process.env.PORT||8790),host,()=>console.log('Member service ready for '+origin))
 }

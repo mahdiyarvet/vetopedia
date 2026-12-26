@@ -2,7 +2,11 @@ import {createContext,useEffect,useRef,useState} from 'react'
 
 export type Entry={id:number,kind:'pet'|'task',title:string,detail:string,done:number,revision:number}
 export type User={id:number,username:string,name:string,role:'vet'|'owner',created:number,saved:string[],entries:Entry[]}
-type Reply={user:User|null,code?:string}
+export type Identity={pet:number,birth:string,sex:string,breed:string,chip:string,version:number}
+export type RecordRow={id:number,pet:number,kind:'weight'|'vaccine',day:string,value:string,due:string,version:number}
+export type Visit={id:number,mine:boolean,label:string,time:number,title:string|null,detail:string|null,status:'open'|'pending'|'confirmed'|'cancelled'|'rejected'}
+export type CareData={identities:Identity[],history:RecordRow[],visits:Visit[],provider:string}
+type Reply={user:User|null,code?:string,care?:CareData}
 type Fields=Record<string,string|boolean|number>
 const service=String(import.meta.env.VITE_MEMBERS_API||'').replace(/\/$/,'')
 type Membership={enabled:boolean,user:User|null,checked:boolean,offline:boolean,busy:boolean,
@@ -33,7 +37,7 @@ export function useMembership():Membership{
        throw Error(result.error||'عملیات انجام نشد.')
      }
      store(result.user)
-     if(write){
+     if(write&&!(route==='care'&&data.action==='read')){
        try{localStorage.setItem('vetopedia.changed',String(Date.now()))}catch{}
      }
      return result

@@ -1,8 +1,9 @@
 import {useContext,useEffect,useRef,useState,type FormEvent} from 'react'
-import {CalendarDays,Check,ChevronLeft,ChevronRight,ClipboardCheck,PawPrint,Pencil,Plus,Trash2,X} from 'lucide-react'
+import {CalendarDays,Check,ChevronLeft,ChevronRight,ClipboardCheck,Pencil,Plus,Trash2,X} from 'lucide-react'
 import {Member,type Entry,type User} from './membership'
-import {domestic,handouts,lookup,number,date} from './catalog'
+import {domestic,handouts,number,date} from './catalog'
 import './planner.css'
+import {Care} from './Care'
 
 const species=[...domestic,...handouts]
 const iran=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tehran'})
@@ -68,7 +69,7 @@ export function Planner({user}:{user:User}){
  function tab(key:typeof filter){filterBy(key);show(4)}
  async function save(action:string,kind:Entry['kind'],item?:Entry,fields={}){
    if(busy)return
-   if(action==='remove'&&!confirm('«'+item?.title+'» حذف شود؟'))return
+   if(action==='remove'&&!confirm('«'+item?.title+'»'+(kind==='pet'?' و همهٔ سوابق و تاریخچهٔ نوبت‌هایش':'')+' حذف شود؟'))return
    warn('')
    try{
      await request('planner',{action,kind,...(item?{entry:item.id,revision:item.revision}:{}),...fields})
@@ -102,14 +103,7 @@ export function Planner({user}:{user:User}){
      </div>
     </div>
    </section>
-   {(!vet||pets.length>0)&&<section className="vp-box vp-pets">
-    <div className="vp-head"><h2><PawPrint size={21}/>حیوانات من</h2>{add('pet')}</div>
-    {pets.length? <div className="vp-cards">{pets.map(x=>{
-     const sp=lookup.get(x.detail)
-     return <div key={x.id}><a href={sp?'/'+sp.id+'/':'/species/'}>{sp?.picture&&<img alt="" src={'/photos/'+sp.picture}/>}<span>{x.title}<small>{sp?.species||'انتخاب گونه'} · راهنما</small></span></a>
-      <button aria-label={'ویرایش '+x.title} onClick={()=>begin('pet',x)}><Pencil size={16}/></button></div>
-    })}</div>:<p>نام و گونهٔ حیوانتان را وارد کنید تا راهنمای مخصوص آن را همین‌جا ببینید.</p>}
-   </section>}
+   <Care pets={pets} user={user} today={today} edit={item=>begin('pet',item)}/>
   </div>
   {draft&&<dialog className="account-box vp-dialog" ref={dialog} aria-labelledby="vp-title" onCancel={e=>{e.preventDefault();if(!busy){warn('');edit(null)}}}>
    <div className="vp-head"><h2 id="vp-title">{draft.item?'ویرایش': 'افزودن'} {pet?'حیوان':'کار'}</h2><button disabled={busy} aria-label="بستن" onClick={()=>{warn('');edit(null)}}><X size={20}/></button></div>

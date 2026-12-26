@@ -123,7 +123,7 @@ export default function Account(){
        <Password name={mode==='reset'?'next':'password'} label={mode==='reset'?'رمز عبور جدید':'رمز عبور'} fresh={mode!=='login'}/>
        {mode!=='login'&&<Password name="repeat" label="تکرار رمز عبور" fresh/>}
        {mode==='login'&&<button type="button" className="textlink" onClick={()=>change('reset')}>رمز را فراموش کرده‌اید؟</button>}
-       {mode==='register'&&<p className="privacy-hint">نام، نوع پنل، نشانک‌ها، حیوانات و کارها در حساب ذخیره می‌شوند. کد بازیابی بعد از ثبت‌نام فقط یک بار نمایش داده می‌شود.</p>}
+       {mode==='register'&&<p className="privacy-hint">نام، نوع پنل، نشانک‌ها، سوابق حیوانات، نوبت‌ها و کارها در حساب ذخیره می‌شوند. کد بازیابی بعد از ثبت‌نام فقط یک بار نمایش داده می‌شود.</p>}
        {feedback}
        <button className="primary" disabled={busy}>{busy?'در حال بررسی…':labels[mode]}<ArrowLeft size={19}/></button>
      </form>
