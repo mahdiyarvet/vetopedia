@@ -55,6 +55,20 @@ export default function Home(){
       </div>
     </section>
     <div className="wrap home">
+      <section className="audience-grid" aria-label="مسیرهای سریع وتوپدیا">
+        <a className="audience-card professional" href="/explore/">
+          <span className="audience-label">برای دامپزشک‌ها</span>
+          <h2>ابزارهای بالینی، کنار دست شما</h2>
+          <p>بانک دارو، محاسبه‌گر دوز و مایعات، کتابخانهٔ رفرنس و VetRef Pro در یک مسیر سریع.</p>
+          <span className="audience-link">ورود به ابزارهای بالینی <ArrowLeft size={18}/></span>
+        </a>
+        <a className="audience-card pet-owner" href="/guides/">
+          <span className="audience-label">برای صاحبان حیوان</span>
+          <h2>مراقبت مطمئن‌تر در خانه</h2>
+          <p>راهنماهای فارسی، برگهٔ پس از ویزیت و دسترسی مستقیم به پروندهٔ آنلاین حیوان.</p>
+          <span className="audience-link">مشاهدهٔ راهنماها <ArrowLeft size={18}/></span>
+        </a>
+      </section>
       <section>
         <SectionTitle title="دسترسی سریع" icon={LayoutGrid} link="/explore/" text="همه بخش‌ها"/>
         <div className="quick">
