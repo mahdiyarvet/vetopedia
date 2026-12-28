@@ -46,7 +46,7 @@ export default function VetRef(){
           <a className="primary" href={download} rel="noreferrer"><Download size={18}/>دانلود برای ویندوز</a>
           <button className="outline" onClick={toPlans}>مقایسهٔ اشتراک‌ها</button>
         </div>
-        <small>۱۵۳ مگابایت · ویندوز ۱۰ و ۱۱ نسخهٔ ۶۴ بیتی · ورود نیازمند اشتراک است. کتاب همراه برنامه نیست.</small>
+        <small>۱۸۱ مگابایت · ویندوز ۱۰ و ۱۱ نسخهٔ ۶۴ بیتی · ورود نیازمند اشتراک است. کتاب همراه برنامه نیست.</small>
         <div className="vr-share"><CopyText value="https://vetopedia.ir/vetref/">کپی لینک برای کامپیوتر</CopyText></div>
       </div>
       <ProductPreview/>
