@@ -4,6 +4,7 @@ import {recordsUrl} from './records'
 import {articles, lookup, number, handouts, references, searchURL, at, type Item} from './catalog'
 import {PhotoCard, SearchBox, SectionTitle, List} from './ui'
 import ProductPreview from './ProductPreview'
+import {ProductLinks} from './ProductLanding'
 
 const quick=[
   ['drugs','بانک داروها','جست‌وجوی فارسی و انگلیسی','vials'],
@@ -48,6 +49,7 @@ export default function Home(){
         <ProductPreview home/>
       </div>
     </section>
+    <ProductLinks/>
     <nav className="service-ribbon wrap" aria-label="خدمات پرکاربرد">
       <a href={recordsUrl}><FolderHeart size={22}/><span><strong>پرونده آنلاین</strong><small>روما، مانوک و میراکل</small></span><ChevronLeft size={17}/></a>
       <a href="/tools/"><Calculator size={22}/><span><strong>ابزارهای بالینی</strong><small>محاسبات کاربردی روزانه</small></span><ChevronLeft size={17}/></a>

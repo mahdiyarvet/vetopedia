@@ -5,7 +5,7 @@ import {mkdir} from 'node:fs/promises'
 const out=process.argv[2]||'test-results'
 const base=process.env.QA_BASE||'http://127.0.0.1:5173/'
 const at=p=>{const [a,q]=p.split('?');return (a?a+'/':'')+(q?'?'+q:'')}
-const pages={home:'',explore:'explore',about:'about',credits:'credits',vetref:'vetref',tools:'tools',saved:'saved',articles:'articles',species:'species',guides:'guides',
+const pages={home:'',explore:'explore',about:'about',credits:'credits',vetref:'vetref',vetdose:'vetdose',vetyab:'vetyab',tools:'tools',saved:'saved',articles:'articles',species:'species',guides:'guides',
  drugs:'drugs',systems:'systems',library:'library',search:'search?q='+encodeURIComponent('ایگوانا'),nothing:'search?q=zzzzqq',lost:'no-such-page',
  dose:'calc/dose',infusion:'calc/infusion',weight:'calc/weight',convert:'calc/convert'}
 const sizes=process.env.QA_SIZES?process.env.QA_SIZES.split(',').map(Number):[1440,1024,768,375,320]

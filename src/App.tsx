@@ -3,6 +3,7 @@ import {lookup, modernId} from './catalog'
 import {Saved,Page} from './ui'
 import {Header, Footer} from './Layout'
 import Home from './Home'
+import ProductLanding from './ProductLanding'
 import {About, Browse, isCollection, Tools, Explore} from './Browse'
 import {follow, here, type Place} from './navigate'
 import {retryFailed} from './reading'
@@ -21,6 +22,7 @@ function Route({path,start}:Place){
   if(path==='credits')return <Credits/>
   if(path==='tools')return <Tools/>
   if(path==='vetref')return <VetRef/>
+  if(path==='vetdose'||path==='vetyab')return <ProductLanding id={path}/>
   if(path==='aftercare')return <Aftercare initial={start.get('animal')||''}/>
   if(path==='saved'||isCollection(path))return <Browse path={path} start={start}/>
   const item=lookup.get(path)
