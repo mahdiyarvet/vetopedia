@@ -40,7 +40,7 @@
   .launch-actions{gap:2px 16px}
   .launch-copy .ref-promo{padding-inline:15px}
 }
-@media(min-width:1231px){
+@media(min-width:1351px){
   .masthead .head-inner{gap:22px}
   .masthead .head-inner .navigation{gap:clamp(14px,1.3vw,20px)}
 }

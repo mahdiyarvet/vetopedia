@@ -1,5 +1,5 @@
 /* Narrower screens. The menu folds before its words would touch. */
-@media (max-width:1230px){
+@media (max-width:1350px){
  .head-inner{height:70px;gap:14px}
  .hamburger{display:inline-flex;width:43px;height:43px;border-radius:12px;border:1px solid var(--line)}
  .navigation{display:none;position:absolute;top:100%;right:0;left:0;height:auto;flex-direction:column;align-items:stretch;gap:0;padding:8px 6% 18px;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 22px 34px #0b352c1f;max-height:calc(100dvh - 70px);overflow-y:auto;overscroll-behavior:contain}
