@@ -40,6 +40,10 @@
   .launch-actions{gap:2px 16px}
   .launch-copy .ref-promo{padding-inline:15px}
 }
+@media(min-width:1231px){
+  .masthead .head-inner{gap:22px}
+  .masthead .head-inner .navigation{gap:clamp(14px,1.3vw,20px)}
+}
 .product-links{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;padding-block:22px}
 .product-link{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:15px;padding:17px;border-radius:17px;border:1px solid var(--line);background:var(--paper)}
 .product-link.vetdose{background:var(--tint)}
