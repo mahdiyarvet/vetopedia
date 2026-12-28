@@ -1,3 +1,7 @@
+@media(max-width:480px){
+  .page .buttons a.outline[href^="/aftercare/?animal="]{max-width:100%;white-space:normal;text-align:center;padding:10px 12px;height:auto}
+  .page .buttons a.outline[href^="/aftercare/?animal="] svg{flex-shrink:0}
+}
 .tool-directory article>a{display:block;height:100%;padding:26px}
 .tool-directory article .save{position:absolute;inset:24px auto auto 22px;background:var(--paper);border:1px solid var(--line)}
 .ref-launch,.vetref .vr-top{
