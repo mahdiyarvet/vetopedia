@@ -77,11 +77,11 @@ export function Browse({path,start}:{path:string,start:URLSearchParams}){
 export function Tools(){
   return <Page title="ابزارهای بالینی" desc="محاسبه‌گرهای وتوپدیا روی همین دستگاه اجرا می‌شوند. مقدارهای واردشده ذخیره یا ارسال نمی‌شوند.">
     <SectionTitle title="محاسبه‌گرها" icon={Stethoscope}/>
-    <div className="tool-directory">{calculators.map((item,index)=><a key={item.id} href={at(item.id)}>
+    <div className="tool-directory">{calculators.map((item,index)=><article key={item.id}><a href={at(item.id)}>
       <span className="tool-number">{number(index+1).padStart(2,'۰')}</span>
       <h2>{item.title}</h2><p>{item.info}</p>
       <span className="textlink">باز کردن محاسبه‌گر<ArrowLeft size={17}/></span>
-    </a>)}</div>
+    </a><Save item={item}/></article>)}</div>
     <a className="outline" style={{marginTop:18}} href="/aftercare/"><FileText size={18}/>ساخت برگهٔ مراقبت پس از ویزیت</a>
     <div className="subsection"><SectionTitle title="ابزارهای دیگر" icon={Globe2} link="/systems/" text="همه سامانه‌ها"/>
       <List items={systems.slice(0,4)}/></div>

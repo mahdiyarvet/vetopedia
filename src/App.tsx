@@ -11,6 +11,7 @@ import {Member,useMembership} from './membership'
 import './styles.css'
 import './pages.css'
 import './mobile.css'
+import './showcase.css'
 
 function Route({path,start}:Place){
   if(path==='')return <Home/>

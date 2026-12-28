@@ -36,12 +36,12 @@ export default function VetRef(){
   useEffect(()=>{document.title='VetRef Pro، جست‌وجو در کتاب‌های خودتان | وتوپدیا'},[])
   const toPlans=()=>document.getElementById('plans')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})
   return <div className="wrap page vetref">
-    <nav className="crumb" aria-label="مسیر صفحه"><a href="#/">خانه</a><ChevronLeft size={15}/><a href="#/systems">سامانه‌ها</a><ChevronLeft size={15}/><span>VetRef Pro</span></nav>
+    <nav className="crumb" aria-label="مسیر صفحه"><a href="/">خانه</a><ChevronLeft size={15}/><a href="/systems/">سامانه‌ها</a><ChevronLeft size={15}/><span>VetRef Pro</span></nav>
     <section className="vr-top">
       <div>
         <div className="eyebrow">جست‌وجوی فارسی و انگلیسی برای دامپزشکان</div>
-        <h1><bdi dir="ltr">VetRef Pro</bdi><br/>از سؤال فارسی تا صفحهٔ کتاب</h1>
-        <p>«خرگوشم غذا نمی‌خوره» را جست‌وجو کنید. برنامه در فایل‌های PDF خودتان می‌گردد و متن مرتبط را با نام کتاب و شمارهٔ صفحه نشان می‌دهد.</p>
+        <h1><bdi dir="ltr">VetRef <span>Pro</span></bdi><br/>جست‌وجو در کتابخانهٔ شخصی شما</h1>
+        <p>مثلاً بنویسید «خرگوشم غذا نمی‌خوره». وت‌رف پرو در فایل‌های PDF شما می‌گردد و متن مرتبط را همراه نام کتاب و شمارهٔ صفحه نشان می‌دهد.</p>
         <div className="buttons">
           <a className="primary" href={download} rel="noreferrer"><Download size={18}/>دانلود برای ویندوز</a>
           <button className="outline" onClick={toPlans}>مقایسهٔ اشتراک‌ها</button>

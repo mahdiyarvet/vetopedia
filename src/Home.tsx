@@ -37,11 +37,13 @@ export default function Home(){
         <div className="launch-copy">
           <div className="launch-kicker"><LibraryBig size={20}/>جست‌وجو در منابع دامپزشکی</div>
           <h2 id="product-name" dir="ltr">VetRef <span>Pro</span></h2>
-          <strong>فارسی بپرس، صفحهٔ کتاب را پیدا کن</strong>
-          <p>بین کتاب‌های PDF خودت جست‌وجو کن. عبارت فارسی یا انگلیسی را بنویس تا متن مرتبط، نام کتاب و شمارهٔ صفحه را یک‌جا ببینی.</p>
+          <strong>فارسی بپرسید، به صفحهٔ کتاب برسید</strong>
+          <p>در کتاب‌های PDF خودتان به فارسی یا انگلیسی جست‌وجو کنید. کنار هر نتیجه، نام کتاب و شمارهٔ صفحه را ببینید.</p>
+          <div className="launch-actions">
           <a className="ref-promo" href="/vetref/">معرفی و دانلود VetRef Pro <ArrowLeft size={20}/></a>
+          <a className="plan-link" href="/vetref/#plans">مقایسهٔ اشتراک‌ها</a>
+          </div>
           <small>ویندوز ۱۰ و ۱۱ · نیازمند اشتراک · بدون کتاب همراه</small>
-          <div className="launch-benefits"><span><BookOpen size={16}/>نام کتاب و شمارهٔ صفحه</span><span><Globe2 size={16}/>جست‌وجوی فارسی و انگلیسی</span></div>
         </div>
         <ProductPreview home/>
       </div>
