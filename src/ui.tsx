@@ -69,7 +69,7 @@ export function SearchBox({popup=false}:{popup?:boolean}){
   useEffect(()=>{
     if(popup){field.current?.focus();return}
     const handler=(e:KeyboardEvent)=>{
-      if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!(e.target instanceof HTMLInputElement)&&!document.querySelector('dialog[open]')){
+      if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!(e.target instanceof HTMLInputElement)&&!(e.target instanceof HTMLTextAreaElement)&&!(e.target instanceof HTMLElement&&e.target.isContentEditable)&&!document.querySelector('dialog[open]')){
         e.preventDefault();field.current?.focus()
       }
     }
