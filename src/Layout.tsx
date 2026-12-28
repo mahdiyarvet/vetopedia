@@ -3,6 +3,7 @@ import {flushSync} from 'react-dom'
 import {Bookmark, ChevronDown, Menu, Moon, Sun, X, Search, House, Stethoscope, LibraryBig, ArrowLeft} from 'lucide-react'
 import {Saved,Brand,SearchBox} from './ui'
 import {number,at} from './catalog'
+import {recordsUrl} from './records'
 import {Member} from './membership'
 import {UserRound} from 'lucide-react'
 
@@ -76,6 +77,7 @@ export function Header({path}:{path:string}){
             {sub&&open===to&&<div className="sub">{sub.map(([text,url])=><a key={url} href={at(url)}>{text}</a>)}</div>}
           </div>
         })}
+        <div className="navitem"><a href={recordsUrl}>پرونده آنلاین</a></div>
       </nav>
       <div className="actions">
         <button className="action-icon search-action" onClick={quickSearch} title="جست‌وجوی سریع (Ctrl + K)" aria-label="جست‌وجوی سریع"><Search size={20}/></button>

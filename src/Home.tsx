@@ -1,5 +1,6 @@
 import {useEffect, useState} from 'react'
-import {ArrowLeft, BookOpen, Calculator, ChevronLeft, Compass, Globe2, LayoutGrid, LibraryBig, MapPin, PawPrint, Pill, Stethoscope, Sun, ScanLine, FileText} from 'lucide-react'
+import {ArrowLeft, BookOpen, Calculator, ChevronLeft, Compass, Globe2, LayoutGrid, LibraryBig, MapPin, PawPrint, Pill, Stethoscope, Sun, ScanLine, FileText,FolderHeart} from 'lucide-react'
+import {recordsUrl} from './records'
 import {articles, lookup, number, handouts, references, searchURL, at, type Item} from './catalog'
 import {PhotoCard, SearchBox, SectionTitle, List} from './ui'
 import ProductPreview from './ProductPreview'
@@ -68,6 +69,11 @@ export default function Home(){
           <div className="tabs">{choices.map(c=><button key={c} aria-pressed={c===category} onClick={()=>choose(c)}>{c}</button>)}</div>
         </SectionTitle>
         <div className="cards">{picks.map((item:Item)=><PhotoCard key={item.id} item={item}/>)}</div>
+      </section>
+      <section className="handout-band">
+        <span className="big-qr"><FolderHeart size={43}/></span><div><h2>پرونده آنلاین</h2>
+          <p>سوابق حیوان خود را در کلینیک روما، مانوک یا میراکل ببینید.</p></div>
+        <div className="care-actions"><a className="primary" href={recordsUrl}>ورود به پرونده<ChevronLeft size={17}/></a></div>
       </section>
       <section className="handout-band">
         <span className="big-qr"><ScanLine size={43}/></span><div><h2>راهنمای مراقبت بعد از ویزیت</h2>
