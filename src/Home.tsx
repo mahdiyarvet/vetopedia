@@ -41,10 +41,16 @@ export default function Home(){
           <p>بین کتاب‌های PDF خودت جست‌وجو کن. عبارت فارسی یا انگلیسی را بنویس تا متن مرتبط، نام کتاب و شمارهٔ صفحه را یک‌جا ببینی.</p>
           <a className="ref-promo" href="/vetref/">معرفی و دانلود VetRef Pro <ArrowLeft size={20}/></a>
           <small>ویندوز ۱۰ و ۱۱ · نیازمند اشتراک · بدون کتاب همراه</small>
+          <div className="launch-benefits"><span><BookOpen size={16}/>نام کتاب و شمارهٔ صفحه</span><span><Globe2 size={16}/>جست‌وجوی فارسی و انگلیسی</span></div>
         </div>
         <ProductPreview home/>
       </div>
     </section>
+    <nav className="service-ribbon wrap" aria-label="خدمات پرکاربرد">
+      <a href={recordsUrl}><FolderHeart size={22}/><span><strong>پرونده آنلاین</strong><small>روما، مانوک و میراکل</small></span><ChevronLeft size={17}/></a>
+      <a href="/tools/"><Calculator size={22}/><span><strong>ابزارهای بالینی</strong><small>محاسبات کاربردی روزانه</small></span><ChevronLeft size={17}/></a>
+      <a href="/account/"><PawPrint size={22}/><span><strong>حساب وتوپدیا</strong><small>ورود و عضویت در سایت</small></span><ChevronLeft size={17}/></a>
+    </nav>
     <section className="hero">
       <div className="wrap launch-search">
         <div><h1>مرجع جامع دامپزشکی ایران</h1>
