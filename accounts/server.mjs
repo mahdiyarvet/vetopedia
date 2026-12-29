@@ -18,6 +18,7 @@ function fail(status,message){throw Object.assign(new Error(message),{status})}
 const invalid=()=>fail(400,'اطلاعات واردشده معتبر نیست.')
 const unauthorized=()=>fail(401,'دوباره وارد حساب شوید.')
 const slow=()=>fail(429,'تعداد تلاش‌ها زیاد است. چند دقیقهٔ دیگر دوباره امتحان کنید.')
+const crowded=()=>fail(503,'سرویس شلوغ است. چند لحظهٔ دیگر دوباره امتحان کنید.')
 const wrong=()=>fail(403,'نام کاربری یا اطلاعات ورود درست نیست.')
 function text(value,min,max){
  if(typeof value!=='string')invalid()
@@ -71,6 +72,10 @@ export function membersServer({file,origin,proxy=false,providers=[]}){
  hash TEXT PRIMARY KEY, member INTEGER NOT NULL REFERENCES member ON DELETE CASCADE,
  expires INTEGER NOT NULL);
  CREATE INDEX IF NOT EXISTS sessions_member ON session(member);
+ CREATE TABLE IF NOT EXISTS device(
+ hash TEXT PRIMARY KEY, member INTEGER NOT NULL REFERENCES member ON DELETE CASCADE,
+ expires INTEGER NOT NULL);
+ CREATE INDEX IF NOT EXISTS devices_member ON device(member);
  CREATE TABLE IF NOT EXISTS planner(
  id INTEGER PRIMARY KEY AUTOINCREMENT, member INTEGER NOT NULL REFERENCES member ON DELETE CASCADE,
  kind TEXT NOT NULL, title TEXT NOT NULL, detail TEXT NOT NULL, done INTEGER NOT NULL DEFAULT 0,
@@ -83,8 +88,24 @@ export function membersServer({file,origin,proxy=false,providers=[]}){
  const query=sql=>db.prepare(sql)
  const care=careService(db,{providers,text,invalid,fail})
  const cookie=local?'vet_session':'__Host-vet_session'
+ // Marks a browser that has signed in before. It opens nothing by itself, but strangers guessing a password cannot use up its attempts.
+ const deviceCookie=local?'vet_device':'__Host-vet_device'
+ // Without a trusted proxy every visitor may arrive from the same address, so these limits then cover the whole site.
+ const allowed=proxy||local?{ip:60,join:20}:{ip:600,join:60}
  const attempts=new Map()
+ const queue=[]
  let jobs=0
+ // Password hashing is heavy: two at a time, the next ones wait their turn.
+ async function turn(){
+   if(jobs<2){jobs++;return}
+   if(queue.length>=20)crowded()
+   await new Promise(resolve=>queue.push(resolve))
+ }
+ function release(){
+   const next=queue.shift()
+   if(next)next()
+   else jobs--
+ }
  function limit(key,max){
    const now=Date.now()
    const count=attempts.get(key)
@@ -92,9 +113,13 @@ export function membersServer({file,origin,proxy=false,providers=[]}){
    if(attempts.size>=10000)slow()
    attempts.set(key,{until:now+10*60000,n:1})
  }
+ function refund(key){
+   const count=attempts.get(key)
+   if(count&&count.n>0)count.n--
+ }
  const clean=()=>{
    for(const [k,v] of attempts)if(v.until<Date.now())attempts.delete(k)
-   query('DELETE FROM session WHERE expires<=?').run(Date.now())
+   for(const table of ['session','device'])query('DELETE FROM '+table+' WHERE expires<=?').run(Date.now())
  }
  clean()
  const timer=setInterval(clean,60000).unref()
@@ -105,8 +130,12 @@ export function membersServer({file,origin,proxy=false,providers=[]}){
    const entries=query('SELECT id,kind,title,detail,done,revision FROM planner WHERE member=? ORDER BY id DESC').all(id)
    return {user:{...user,saved,entries}}
  }
- function sessionToken(req){
-   return digest((req.headers.cookie||'').split(/;\s*/).find(x=>x.startsWith(cookie+'='))?.slice(cookie.length+1)||'')
+ function readToken(req,name){
+   return digest((req.headers.cookie||'').split(/;\s*/).find(x=>x.startsWith(name+'='))?.slice(name.length+1)||'')
+ }
+ const sessionToken=req=>readToken(req,cookie)
+ function device(req,id){
+   return query('SELECT hash FROM device WHERE hash=? AND member=? AND expires>?').get(readToken(req,deviceCookie),id??0,Date.now())?.hash
  }
  function active(req){
    return query('SELECT member FROM session WHERE hash=? AND expires>?').get(sessionToken(req),Date.now())?.member
@@ -115,8 +144,8 @@ export function membersServer({file,origin,proxy=false,providers=[]}){
    db.exec('BEGIN IMMEDIATE')
    try{const result=fn();db.exec('COMMIT');return result}catch(e){db.exec('ROLLBACK');throw e}
  }
- function setCookie(res,token){
-   res.setHeader('Set-Cookie',cookie+'='+token+'; Path=/; HttpOnly; SameSite=Strict; Max-Age='+(token?14*86400:0)+(local?'':'; Secure'))
+ function setCookie(res,token,name=cookie,days=14){
+   res.appendHeader('Set-Cookie',name+'='+token+'; Path=/; HttpOnly; SameSite=Strict; Max-Age='+(token?days*86400:0)+(local?'':'; Secure'))
  }
  function login(req,res,id){
    const token=random()
@@ -124,6 +153,12 @@ export function membersServer({file,origin,proxy=false,providers=[]}){
    query('INSERT INTO session VALUES(?,?,?)').run(digest(token),id,Date.now()+14*day)
    query('DELETE FROM session WHERE member=? AND hash NOT IN (SELECT hash FROM session WHERE member=? ORDER BY expires DESC,rowid DESC LIMIT 10)').run(id,id)
    setCookie(res,token)
+   if(!device(req,id)){
+     const mark=random()
+     query('INSERT INTO device VALUES(?,?,?)').run(digest(mark),id,Date.now()+365*day)
+     query('DELETE FROM device WHERE member=? AND hash NOT IN (SELECT hash FROM device WHERE member=? ORDER BY expires DESC,rowid DESC LIMIT 10)').run(id,id)
+     setCookie(res,mark,deviceCookie,365)
+   }
    return snapshot(id)
  }
  async function processRequest(req,res){
@@ -197,22 +232,33 @@ export function membersServer({file,origin,proxy=false,providers=[]}){
    if(!owner&&!['/register','/login','/reset'].includes(route))fail(404,'مسیر پیدا نشد.')
    if(owner&&(!id||body.member!==id))unauthorized()
    const ip=proxy&&req.headers['x-forwarded-for']?.split(',').at(-1).trim()||req.socket.remoteAddress
-   limit('ip:'+ip,60)
    const handle=owner?query('SELECT username FROM member WHERE id=?').get(id).username:username(body.username)
-   limit('user:'+handle,15)
-   if(jobs>=2)slow()
-   jobs++
+   // Each group of attempts has its own allowance, and only failed ones count in the end.
+   const familiar=route==='/login'&&device(req,query('SELECT id FROM member WHERE username=?').get(handle)?.id)
+   const key=owner?'member:'+id:familiar?'device:'+familiar:route==='/login'?'user:'+handle:null
+   const address=owner||familiar?null:'ip:'+ip
+   if(address)limit(address,allowed.ip)
+   if(key)limit(key,15)
+   if(route==='/register')limit('new:'+ip,allowed.join)
+   // Successful ones have their own ceiling, which only someone with the right password can reach.
+   const done='done:'+handle
+   if(attempts.get(done)?.n>=30&&attempts.get(done).until>Date.now())slow()
+   const giveBack=()=>{for(const k of [address,key])if(k)refund(k)}
+   const succeed=()=>{giveBack();limit(done,Infinity)}
+   try{await turn()}catch(e){giveBack();throw e}
    try{
+     if(res.destroyed)crowded()
      if(route==='/register'){
-       limit('new:'+ip,10)
        const {name,role}=profile(body)
        const salt=random(),code=recovery()
        const secret=await hash(password(body.password),salt)
-       return transaction(()=>{
+       const joined=transaction(()=>{
          const result=query('INSERT OR IGNORE INTO member(username,name,role,salt,secret,recovery,created) VALUES(?,?,?,?,?,?,?)').run(handle,name,role,salt,secret,keyHash(code),Date.now())
          if(!result.changes)fail(409,'این نام کاربری در دسترس نیست. نام دیگری انتخاب کنید.')
          return {...login(req,res,result.lastInsertRowid),code}
        })
+       succeed()
+       return joined
      }
      const user=query('SELECT * FROM member WHERE username=?').get(handle)
      if(route==='/reset'){
@@ -224,7 +270,7 @@ export function membersServer({file,origin,proxy=false,providers=[]}){
      }
      const salt=random()
      const secret=['/reset','/password'].includes(route)?await hash(password(body.next),salt):null
-     return transaction(()=>{
+     const reply=transaction(()=>{
        const fresh=query('SELECT salt,recovery FROM member WHERE id=?').get(user.id)
        if(!fresh||fresh.salt!==user.salt||fresh.recovery!==user.recovery||(owner&&active(req)!==id))unauthorized()
        if(route==='/login')return login(req,res,user.id)
@@ -232,15 +278,19 @@ export function membersServer({file,origin,proxy=false,providers=[]}){
          care.guard(id)
          query('DELETE FROM member WHERE id=?').run(id)
          setCookie(res,'')
+         setCookie(res,'',deviceCookie)
          return {user:null}
        }
        const code=recovery()
        if(secret)query('UPDATE member SET salt=?,secret=? WHERE id=?').run(salt,secret,user.id)
        query('UPDATE member SET recovery=? WHERE id=?').run(keyHash(code),user.id)
        query('DELETE FROM session WHERE member=?').run(user.id)
+       if(secret)query('DELETE FROM device WHERE member=?').run(user.id)
        return {...login(req,res,user.id),code}
      })
-   }finally{jobs--}
+     succeed()
+     return reply
+   }finally{release()}
  }
  const server=createServer({requestTimeout:15000,headersTimeout:10000},async(req,res)=>{
    res.setHeader('Content-Type','application/json; charset=utf-8')

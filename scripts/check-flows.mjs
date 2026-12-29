@@ -50,6 +50,15 @@ await Promise.all([
   await page.goto(base+'saved/')
   await page.locator('.result').nth(2).waitFor()
  }),
+ ...[['cannot be reached',r=>r.abort()],['never answers',()=>{}]].map(([state,reply])=>
+ flow('a visitor can bookmark while the account service '+state,async page=>{
+  await page.route(url=>url.hostname.startsWith('members.'),reply)
+  await page.goto(base+'drug/meloxicam/')
+  await page.getByRole('button',{name:/نشان کردن ملوکسیکام/}).click()
+  await page.locator('.toast',{hasText:'اضافه شد'}).waitFor()
+  await page.goto(base+'saved/')
+  await page.locator('.result',{hasText:'ملوکسیکام'}).waitFor()
+ })),
  flow('search from home, with a question nothing used to answer',async page=>{
   await page.goto(base)
   await page.getByRole('combobox').fill('نارسایی کلیه گربه')

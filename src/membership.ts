@@ -9,9 +9,13 @@ export type CareData={identities:Identity[],history:RecordRow[],visits:Visit[],p
 type Reply={user:User|null,code?:string,care?:CareData}
 type Fields=Record<string,string|boolean|number>
 const service=String(import.meta.env.VITE_MEMBERS_API||'').replace(/\/$/,'')
-type Membership={enabled:boolean,user:User|null,checked:boolean,offline:boolean,busy:boolean,
+// Only whether this browser was signed in. Everyone else keeps working when the service is slow or away.
+const known='vetopedia.member'
+function wasMember(){try{return localStorage.getItem(known)==='1'}catch{return false}}
+function remember(member:boolean){try{if(member)localStorage.setItem(known,'1');else localStorage.removeItem(known)}catch{}}
+type Membership={enabled:boolean,user:User|null,checked:boolean,offline:boolean,busy:boolean,guest:()=>boolean,
  request:(route:string,data?:Fields)=>Promise<Reply>, refresh:()=>void}
-export const Member=createContext<Membership>({enabled:false,user:null,checked:false,offline:false,busy:false,request:async()=>({user:null}),refresh:()=>{}})
+export const Member=createContext<Membership>({enabled:false,user:null,checked:false,offline:false,busy:false,guest:()=>true,request:async()=>({user:null}),refresh:()=>{}})
 export function useMembership():Membership{
  const [user,store]=useState<User|null>(null)
  const [checked,mark]=useState(!service)
@@ -33,10 +37,11 @@ export function useMembership():Membership{
      if(seq!==sequence.current)return {user:null}
      disconnect(false)
      if(!response.ok){
-       if(response.status===401)store(null)
+       if(response.status===401){store(null);remember(false)}
        throw Error(result.error||'عملیات انجام نشد.')
      }
      store(result.user)
+     remember(!!result.user)
      if(write&&!(route==='care'&&data.action==='read')){
        try{localStorage.setItem('vetopedia.changed',String(Date.now()))}catch{}
      }
@@ -67,5 +72,5 @@ export function useMembership():Membership{
      document.removeEventListener('visibilitychange',visible)
    }
  },[])
- return {user,checked,busy,offline,enabled:!!service,request,refresh}
+ return {user,checked,busy,offline,enabled:!!service,guest:()=>!user&&!wasMember(),request,refresh}
 }

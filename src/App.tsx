@@ -55,8 +55,10 @@ export default function App({path}:{path:string}){
   useEffect(()=>{if(message){const t=setTimeout(()=>tell(''),2300);return ()=>clearTimeout(t)}},[message])
   const saved=member.user?member.user.saved.filter(id=>lookup.has(id)):ids
   async function toggle(id:string){
-    if(!member.checked||member.busy){tell('لطفاً کمی صبر کنید.');return}
-    if(member.offline){tell('ارتباط با حساب برقرار نیست.');member.refresh();return}
+    if(!member.guest()){
+      if(!member.checked||member.busy){tell('لطفاً کمی صبر کنید.');return}
+      if(member.offline){tell('ارتباط با حساب برقرار نیست.');member.refresh();return}
+    }
     const remove=saved.includes(id)
     if(member.user){
       try{
@@ -72,7 +74,7 @@ export default function App({path}:{path:string}){
       tell(remove?'نشانک حذف شد':'به نشان‌شده‌ها اضافه شد')
     }catch{tell('نشانک فقط تا زمان بستن صفحه می‌ماند')}
   }
-  return <Member.Provider value={member}><Saved.Provider value={{ids:saved,toggle,ready:ready&&member.checked}}>
+  return <Member.Provider value={member}><Saved.Provider value={{ids:saved,toggle,ready:ready&&(member.checked||member.guest())}}>
     <Header path={route.path}/>
     <main><Suspense fallback={<div className="wrap page">در حال بارگذاری…</div>}><Route {...route} key={route.key}/></Suspense></main>
     <Footer/>

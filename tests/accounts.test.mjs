@@ -9,20 +9,21 @@ import {join} from 'node:path'
 const origin='https://vetopedia.ir'
 const password=randomUUID()
 const form={name:'نمونه',username:'Sample_1',role:'owner',password}
-async function fixture(t,file=':memory:',providers=[]){
- const server=membersServer({file,origin,providers})
+async function fixture(t,file=':memory:',providers=[],proxy=false){
+ const server=membersServer({file,origin,providers,proxy})
  server.listen(0,'127.0.0.1')
  await once(server,'listening')
  const base='http://127.0.0.1:'+server.address().port
  const close=()=>new Promise(resolve=>server.close(resolve))
  t.after(async()=>{if(server.listening)await close()})
- const call=async (path,body={},cookie='',status=200,site=origin)=>{
-   const response=await fetch(base+'/'+path,{method:'POST',headers:{origin:site,'Content-Type':'application/json','X-Vetopedia':'1',cookie},body:JSON.stringify(body)})
+ const call=async (path,body={},cookie='',status=200,site=origin,ip='')=>{
+   const response=await fetch(base+'/'+path,{method:'POST',headers:{origin:site,...(ip&&{'x-forwarded-for':ip}),'Content-Type':'application/json','X-Vetopedia':'1',cookie},body:JSON.stringify(body)})
    assert.equal(response.status,status,path)
    const result=await response.json()
-   const header=response.headers.get('set-cookie')
-   if(header)assert.match(header,/^__Host-vet_session=.*; Path=\/; HttpOnly; SameSite=Strict; Max-Age=\d+; Secure$/)
-   return {...result,cookie:header?.split(';')[0]}
+   const headers=response.headers.getSetCookie()
+   for(const header of headers)assert.match(header,/^__Host-vet_(session|device)=.*; Path=\/; HttpOnly; SameSite=Strict; Max-Age=\d+; Secure$/)
+   const named=name=>headers.find(x=>x.startsWith('__Host-vet_'+name+'='))?.split(';')[0]
+   return {...result,cookie:named('session'),device:named('device')}
  }
  return Object.assign(call,{close})
 }
@@ -146,4 +147,54 @@ test('accounts: rejects unauthorized writes, invalid profiles and untrusted orig
  await call('bookmark',{member:user.id,item:'<invalid>',on:true},cookie,400)
  await call('logout',{},cookie)
  assert.equal((await call('session',{},cookie)).user,null)
+})
+test('sign-in: a stranger guessing passwords cannot shut a member out',async t=>{
+ const call=await fixture(t)
+ const a=await call('register',form)
+ const b=await call('register',{...form,username:'second'})
+ assert.ok(a.device)
+ const guess={...form,password:'incorrect'}
+ for(let i=0;i<15;i++)await call('login',guess,'',403)
+ await call('login',guess,'',429)
+ await call('login',form,b.device,429) // another member's browser gets no way around the limit
+ await call('login',form,'__Host-vet_device=forged',429)
+ const back=await call('login',form,a.device)
+ assert.equal(back.user.id,a.user.id)
+ await call('recovery',{member:a.user.id,password},back.cookie)
+ for(let i=0;i<15;i++)await call('login',guess,a.device,403)
+ await call('login',form,a.device,429) // a familiar browser is limited too
+})
+test('sign-in: the recovery code still works while guesses are being refused',async t=>{
+ const call=await fixture(t)
+ const a=await call('register',form)
+ for(let i=0;i<15;i++)await call('login',{...form,password:'incorrect'},'',403)
+ const fresh=await call('reset',{username:form.username,code:a.code,next:password})
+ await call('login',form,a.device,429) // browsers known before the reset are forgotten
+ await call('login',form,fresh.device)
+})
+test('sign-in: right passwords do not use up the allowance, within reason',async t=>{
+ const call=await fixture(t)
+ await call('register',form)
+ for(const count of [10,10,9])await Promise.all(Array.from({length:count},()=>call('login',form)))
+ await call('login',form,'',429)
+})
+test('sign-in: people arriving together wait their turn',async t=>{
+ const call=await fixture(t)
+ const names=['ali','sara','reza','mina','omid','neda']
+ const all=await Promise.all(names.map(username=>call('register',{...form,username})))
+ assert.equal(new Set(all.map(x=>x.user.id)).size,6)
+ await Promise.all(names.map(username=>call('login',{...form,username})))
+})
+test('sign-up: many people behind one unknown address, few from one known address',async t=>{
+ const join=(call,i,status,ip)=>call('register',{...form,username:'member'+i},'',status,origin,ip)
+ await t.test('address unknown',async t=>{
+  const call=await fixture(t)
+  await Promise.all(Array.from({length:14},(_,i)=>join(call,i,200)))
+ })
+ await t.test('address known',async t=>{
+  const call=await fixture(t,':memory:',[],true)
+  await Promise.all(Array.from({length:20},(_,i)=>join(call,i,200,'9.9.9.9, 192.0.2.1')))
+  await join(call,20,429,'8.8.8.8, 192.0.2.1')
+  await join(call,21,200,'192.0.2.2')
+ })
 })
