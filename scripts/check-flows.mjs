@@ -15,6 +15,8 @@ async function flow(name,run,options={}){
   catch(e){failed.push(name);console.log('FAIL '+name+'\n     '+String(e.message).slice(0,500))}
   await context.close()
 }
+// The prepared page is visible a moment before its buttons work.
+const interactive=page=>page.waitForFunction(()=>Object.keys(document.querySelector('main button')||{}).some(k=>k.startsWith('__react')))
 const h1=(page,text)=>page.locator('h1',{hasText:text}).waitFor()
 const path=page=>decodeURIComponent(new URL(page.url()).pathname+new URL(page.url()).search)
 await Promise.all([
@@ -46,6 +48,7 @@ await Promise.all([
   await page.goto(base+'saved/')
   await page.locator('.result').nth(1).waitFor()
   await page.goto(base+'drug/meloxicam/')
+  await interactive(page)
   await page.getByRole('button',{name:/نشان کردن ملوکسیکام/}).click()
   await page.goto(base+'saved/')
   await page.locator('.result').nth(2).waitFor()
@@ -54,6 +57,7 @@ await Promise.all([
  flow('a visitor can bookmark while the account service '+state,async page=>{
   await page.route(url=>url.hostname.startsWith('members.'),reply)
   await page.goto(base+'drug/meloxicam/')
+  await interactive(page)
   await page.getByRole('button',{name:/نشان کردن ملوکسیکام/}).click()
   await page.locator('.toast',{hasText:'اضافه شد'}).waitFor()
   await page.goto(base+'saved/')
