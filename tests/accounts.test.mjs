@@ -6,6 +6,8 @@ import {randomUUID} from 'node:crypto'
 import {mkdtempSync,rmSync,rmdirSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
+import {DatabaseSync} from 'node:sqlite'
+import {scryptSync} from 'node:crypto'
 const origin='https://vetopedia.ir'
 const password=randomUUID()
 const form={name:'نمونه',username:'Sample_1',role:'owner',password}
@@ -206,4 +208,31 @@ test('sign-up: many people behind one unknown address, few from one known addres
   await join(call,20,429,'8.8.8.8, 192.0.2.1')
   await join(call,21,200,'192.0.2.2')
  })
+})
+test('accounts made with the older password format still open, and move to the new one',async t=>{
+ const dir=mkdtempSync(join(tmpdir(),'vp-old-')),file=join(dir,'test.sqlite')
+ const stored=()=>{const db=new DatabaseSync(file);const row=db.prepare('SELECT salt,secret FROM member').get();db.close();return row}
+ try{
+  await t.test('older account',async t=>{
+   let call=await fixture(t,file)
+   const a=await call('register',form)
+   assert.match(stored().salt,/^argon2id:/)
+   await call.close()
+   const db=new DatabaseSync(file),salt='older-salt'
+   db.prepare('UPDATE member SET salt=?,secret=?').run(salt,scryptSync(password,salt,64,{N:65536,r:8,p:2,maxmem:96*1024*1024}))
+   db.close()
+   call=await fixture(t,file)
+   await call('login',{...form,password:'incorrect'},'',403)
+   assert.equal(stored().salt,salt)
+   await call('login',form)
+   assert.match(stored().salt,/^argon2id:/)
+   assert.equal((await call('session',{},a.cookie)).user.id,a.user.id) // other devices stay signed in
+   await call('login',{...form,password:'incorrect'},'',403)
+   await call('login',form)
+   await call.close()
+  })
+ }finally{
+  for(const suffix of ['','-wal','-shm'])rmSync(file+suffix,{force:true})
+  rmdirSync(dir)
+ }
 })

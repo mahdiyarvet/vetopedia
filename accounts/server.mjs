@@ -1,6 +1,6 @@
 import {createServer} from 'node:http'
 import {DatabaseSync} from 'node:sqlite'
-import {scrypt,randomBytes,createHash,timingSafeEqual} from 'node:crypto'
+import {scrypt,argon2,randomBytes,createHash,timingSafeEqual} from 'node:crypto'
 import {promisify} from 'node:util'
 import {mkdirSync} from 'node:fs'
 import {resolve,dirname} from 'node:path'
@@ -9,6 +9,7 @@ import {homedir} from 'node:os'
 import {careService} from './care.mjs'
 
 const derive=promisify(scrypt)
+const deriveArgon=promisify(argon2)
 const random=()=>randomBytes(32).toString('base64url')
 const digest=s=>createHash('sha256').update(s).digest('hex')
 const recovery=()=>randomBytes(20).toString('hex').match(/.{5}/g).join('-')
@@ -40,7 +41,12 @@ function password(value){
  if(typeof value!=='string'||value.trim().length<12||value.length>128)fail(400,'رمز عبور باید بین ۱۲ تا ۱۲۸ نویسه باشد.')
  return value
 }
+// Argon2id with the settings OWASP recommends (19 MiB, 2 passes): the older scrypt took about seven seconds on the small server.
+// Accounts made before keep their scrypt salt until the member next signs in.
+const modern='argon2id:'
+const newSalt=()=>modern+random()
 async function hash(value,salt){
+ if(salt.startsWith(modern))return deriveArgon('argon2id',{message:value,nonce:Buffer.from(salt),parallelism:1,tagLength:64,memory:19456,passes:2})
  return derive(value,salt,64,{N:65536,r:8,p:2,maxmem:96*1024*1024})
 }
 function validateItem(value){
@@ -96,7 +102,7 @@ export function membersServer({file,origin,proxy=false,providers=[]}){
  const queue=[]
  let jobs=0
  // Password hashing is heavy: two at a time, the next ones wait their turn.
- // A check takes over a second on the small server, and the page gives up after 15 seconds.
+ // The queue stays short because the page gives up after 15 seconds.
  async function turn(){
    if(jobs<2){jobs++;return}
    if(queue.length>=6)crowded()
@@ -251,7 +257,7 @@ export function membersServer({file,origin,proxy=false,providers=[]}){
      if(res.destroyed)crowded()
      if(route==='/register'){
        const {name,role}=profile(body)
-       const salt=random(),code=recovery()
+       const salt=newSalt(),code=recovery()
        const secret=await hash(password(body.password),salt)
        const joined=transaction(()=>{
          const result=query('INSERT OR IGNORE INTO member(username,name,role,salt,secret,recovery,created) VALUES(?,?,?,?,?,?,?)').run(handle,name,role,salt,secret,keyHash(code),Date.now())
@@ -266,14 +272,17 @@ export function membersServer({file,origin,proxy=false,providers=[]}){
        if(!user||keyHash(body.code)!==user.recovery)fail(403,'نام کاربری یا کد بازیابی درست نیست.')
      }else{
        if(typeof body.password!=='string'||body.password.length>128)wrong()
-       const test=await hash(body.password,user?.salt||random())
+       const test=await hash(body.password,user?.salt||newSalt())
        if(!user||!timingSafeEqual(test,user.secret))wrong()
      }
-     const salt=random()
-     const secret=['/reset','/password'].includes(route)?await hash(password(body.next),salt):null
+     const salt=newSalt()
+     const changed=['/reset','/password'].includes(route)
+     const upgrade=route==='/login'&&!user.salt.startsWith(modern)
+     const secret=changed?await hash(password(body.next),salt):upgrade?await hash(body.password,salt):null
      const reply=transaction(()=>{
        const fresh=query('SELECT salt,recovery FROM member WHERE id=?').get(user.id)
        if(!fresh||fresh.salt!==user.salt||fresh.recovery!==user.recovery||(owner&&active(req)!==id))unauthorized()
+       if(secret)query('UPDATE member SET salt=?,secret=? WHERE id=?').run(salt,secret,user.id)
        if(route==='/login')return login(req,res,user.id)
        if(route==='/delete'){
          care.guard(id)
@@ -283,10 +292,9 @@ export function membersServer({file,origin,proxy=false,providers=[]}){
          return {user:null}
        }
        const code=recovery()
-       if(secret)query('UPDATE member SET salt=?,secret=? WHERE id=?').run(salt,secret,user.id)
        query('UPDATE member SET recovery=? WHERE id=?').run(keyHash(code),user.id)
        query('DELETE FROM session WHERE member=?').run(user.id)
-       if(secret)query('DELETE FROM device WHERE member=?').run(user.id)
+       if(changed)query('DELETE FROM device WHERE member=?').run(user.id)
        return {...login(req,res,user.id),code}
      })
      succeed()
