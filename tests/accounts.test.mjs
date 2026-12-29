@@ -175,7 +175,7 @@ test('sign-in: the recovery code still works while guesses are being refused',as
 test('sign-in: right passwords do not use up the allowance, within reason',async t=>{
  const call=await fixture(t)
  await call('register',form)
- for(const count of [10,10,9])await Promise.all(Array.from({length:count},()=>call('login',form)))
+ for(const count of [8,8,8,5])await Promise.all(Array.from({length:count},()=>call('login',form)))
  await call('login',form,'',429)
 })
 test('sign-in: people arriving together wait their turn',async t=>{
@@ -185,15 +185,24 @@ test('sign-in: people arriving together wait their turn',async t=>{
  assert.equal(new Set(all.map(x=>x.user.id)).size,6)
  await Promise.all(names.map(username=>call('login',{...form,username})))
 })
+test('sign-in: a crowd is told at once that the service is busy, and nobody is charged for it',async t=>{
+ const call=await fixture(t)
+ await call('register',form)
+ const all=await Promise.allSettled(Array.from({length:12},()=>call('login',form)))
+ const refused=all.filter(x=>x.status==='rejected')
+ assert.equal(refused.length,4)
+ for(const x of refused)assert.equal(x.reason.actual,503)
+ for(let i=0;i<2;i++)await call('login',form)
+})
 test('sign-up: many people behind one unknown address, few from one known address',async t=>{
  const join=(call,i,status,ip)=>call('register',{...form,username:'member'+i},'',status,origin,ip)
  await t.test('address unknown',async t=>{
   const call=await fixture(t)
-  await Promise.all(Array.from({length:14},(_,i)=>join(call,i,200)))
+  for(const start of [0,7])await Promise.all(Array.from({length:7},(_,i)=>join(call,start+i,200)))
  })
  await t.test('address known',async t=>{
   const call=await fixture(t,':memory:',[],true)
-  await Promise.all(Array.from({length:20},(_,i)=>join(call,i,200,'9.9.9.9, 192.0.2.1')))
+  for(const start of [0,5,10,15])await Promise.all(Array.from({length:5},(_,i)=>join(call,start+i,200,'9.9.9.9, 192.0.2.1')))
   await join(call,20,429,'8.8.8.8, 192.0.2.1')
   await join(call,21,200,'192.0.2.2')
  })

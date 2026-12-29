@@ -96,9 +96,10 @@ export function membersServer({file,origin,proxy=false,providers=[]}){
  const queue=[]
  let jobs=0
  // Password hashing is heavy: two at a time, the next ones wait their turn.
+ // A check takes over a second on the small server, and the page gives up after 15 seconds.
  async function turn(){
    if(jobs<2){jobs++;return}
-   if(queue.length>=20)crowded()
+   if(queue.length>=6)crowded()
    await new Promise(resolve=>queue.push(resolve))
  }
  function release(){
