@@ -4,197 +4,450 @@
     "caption": "ضایعهٔ قارچی پشت جوجه‌تیغی کوتولهٔ آفریقایی",
     "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10744110/",
     "author": "Kottferová",
-    "license": "4.0",
+    "license": "CC BY 4.0",
     "figure": 2,
-    "title": "Hedgehog Dermatophytosis: Understanding Trichophyton erinacei Infection in Pet Hedgehogs and Its Implications for Human Health"
+    "title": "Hedgehog Dermatophytosis: Understanding Trichophyton erinacei Infection in Pet Hedgehogs and Its Implications for Human Health",
+    "sensitive": false,
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
   },
   "article/dental-jaw-abscess-rabbits": {
     "file": "11047664-2.jpg",
     "caption": "گسترش آبسه‌های اطراف ریشهٔ دندان خرگوش به بافت نرم در سی‌تی‌اسکن",
     "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11047664/",
     "author": "Borawski",
-    "license": "4.0",
+    "license": "CC BY 4.0",
     "figure": 3,
-    "title": "Computed Tomographic Findings of Dental Disease and Secondary Diseases of the Head Area in Client-Owned Domestic Rabbits (Oryctolagus cuniculus): 90 Cases"
+    "title": "Computed Tomographic Findings of Dental Disease and Secondary Diseases of the Head Area in Client-Owned Domestic Rabbits (Oryctolagus cuniculus): 90 Cases",
+    "sensitive": false,
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
   },
   "article/rabbit-ear-droop-ear-infection": {
     "file": "11047664-5.jpg",
     "caption": "سی‌تی‌اسکن گوش میانی خرگوش مبتلا به التهاب ثانویه به بیماری دندان",
     "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11047664/",
     "author": "Borawski",
-    "license": "4.0",
+    "license": "CC BY 4.0",
     "figure": 6,
-    "title": "Computed Tomographic Findings of Dental Disease and Secondary Diseases of the Head Area in Client-Owned Domestic Rabbits (Oryctolagus cuniculus): 90 Cases"
+    "title": "Computed Tomographic Findings of Dental Disease and Secondary Diseases of the Head Area in Client-Owned Domestic Rabbits (Oryctolagus cuniculus): 90 Cases",
+    "sensitive": false,
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
   },
   "article/dental-malocclusion-rodents-lagomorphs": {
     "file": "11047664-1.jpg",
     "caption": "سطح نامنظم تماس دندان‌ها و تغییر شکل تاج در سی‌تی‌اسکن خرگوش",
     "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11047664/",
     "author": "Borawski",
-    "license": "4.0",
+    "license": "CC BY 4.0",
     "figure": 2,
-    "title": "Computed Tomographic Findings of Dental Disease and Secondary Diseases of the Head Area in Client-Owned Domestic Rabbits (Oryctolagus cuniculus): 90 Cases"
+    "title": "Computed Tomographic Findings of Dental Disease and Secondary Diseases of the Head Area in Client-Owned Domestic Rabbits (Oryctolagus cuniculus): 90 Cases",
+    "sensitive": false,
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
   },
   "article/pdd-proventricular-dilatation-disease-parrots": {
     "file": "11125704-2.jpg",
     "caption": "مقایسهٔ رادیوگرافی پیش‌معدهٔ متسع (A) و طبیعی (B) در طوطی‌سانان",
     "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11125704/",
     "author": "Villanueva",
-    "license": "4.0",
+    "license": "CC BY 4.0",
     "figure": 3,
-    "title": "Surveillance of Parrot Bornavirus in Taiwan Captive Psittaciformes"
+    "title": "Surveillance of Parrot Bornavirus in Taiwan Captive Psittaciformes",
+    "sensitive": false,
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
   },
   "article/egg-binding-dystocia-in-reptiles": {
     "file": "12846459-4.jpg",
     "caption": "تصویربرداری از سخت‌زایی در لاک‌پشت‌ها",
     "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12846459/",
     "author": "Morel",
-    "license": "4.0",
+    "license": "CC BY 4.0",
     "figure": 5,
-    "title": "Biochemical and Hepatic Determinants of Reproductive Failure in Reptiles: A Review of Dystocia Pathophysiology and Management"
+    "title": "Biochemical and Hepatic Determinants of Reproductive Failure in Reptiles: A Review of Dystocia Pathophysiology and Management",
+    "sensitive": false,
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
   },
   "article/ovarian-cysts-guinea-pigs": {
     "file": "12846476-1.jpg",
     "caption": "نمای جراحی خوکچهٔ هندی مبتلا به کیست‌های شبکهٔ تخمدانی و تغییرات کیستی رحم",
     "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12846476/",
     "author": "García-González",
-    "license": "4.0",
+    "license": "CC BY 4.0",
     "figure": 2,
-    "title": "Coexistence of Rete Ovarii Cysts and Cystic Endometrial Hyperplasia in a Guinea Pig (Cavia porcellus)—A Detailed Clinical Case Report"
+    "title": "Coexistence of Rete Ovarii Cysts and Cystic Endometrial Hyperplasia in a Guinea Pig (Cavia porcellus)—A Detailed Clinical Case Report",
+    "sensitive": true,
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
   },
   "article/paramyxovirus-ppmv1-pigeons-doves": {
     "file": "13401163-0.jpg",
     "caption": "کجی گردن و اختلال تعادل در کبوتر خانگی مبتلا به پارامیکسوویروس نوع یک",
     "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13401163/",
     "author": "Abdulrasol",
-    "license": "4.0",
+    "license": "CC BY 4.0",
     "figure": 1,
-    "title": "Field Investigation and Molecular Detection of Pigeon Paramyxovirus‐1 (PPMV‐1) in Domestic Pigeons (Columba livia) From Selected Egyptian Governorates"
+    "title": "Field Investigation and Molecular Detection of Pigeon Paramyxovirus‐1 (PPMV‐1) in Domestic Pigeons (Columba livia) From Selected Egyptian Governorates",
+    "sensitive": false,
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
   },
   "article/avian-gout": {
     "file": "2812785-0.jpg",
     "caption": "رسوب گچی اورات روی اندام‌های داخلی مرغ لگهورن پس از مسمومیت با دیکلوفناک",
     "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2812785/",
     "author": "Jain",
-    "license": "2.0",
+    "license": "CC BY 2.0",
     "figure": 1,
-    "title": "Diclofenac-induced biochemical and histopathological changes in white leghorn birds (Gallus domesticus)"
+    "title": "Diclofenac-induced biochemical and histopathological changes in white leghorn birds (Gallus domesticus)",
+    "sensitive": true,
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
   },
   "article/yellow-fungus-disease-canv-reptiles": {
     "file": "7708475-0.jpg",
     "caption": "پلاک و زخم پوستی در مارمولک‌های استرالیایی مبتلا به عفونت نانیزیئوپسیس",
     "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7708475/",
     "author": "Peterson (B: Dr. S. Simpson)",
-    "license": "4.0",
+    "license": "CC BY 4.0",
     "figure": 1,
-    "title": "Cross-continental emergence of Nannizziopsis barbatae disease may threaten wild Australian lizards"
+    "title": "Cross-continental emergence of Nannizziopsis barbatae disease may threaten wild Australian lizards",
+    "sensitive": true,
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
   },
   "article/aspergillosis-pet-birds": {
     "file": "7767009-1.jpg",
     "caption": "ضایعات آسپرژیلوز روی کیسه‌های هوایی پرندگان، از جمله پنگوئن ماژلان",
     "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7767009/",
     "author": "Melo",
-    "license": "4.0",
+    "license": "CC BY 4.0",
     "figure": 2,
-    "title": "Aspergillosis, Avian Species and the One Health Perspective: The Possible Importance of Birds in Azole Resistance"
+    "title": "Aspergillosis, Avian Species and the One Health Perspective: The Possible Importance of Birds in Azole Resistance",
+    "sensitive": true,
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
   },
   "article/myxomatosis-rhd-rabbit-viral-disease": {
     "file": "9599488-1.jpg",
     "caption": "نماهای متفاوت میکسوماتوز در خرگوش‌های مطالعه پس از مرگ",
     "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9599488/",
     "author": "Kerr",
-    "license": "4.0",
+    "license": "CC BY 4.0",
     "figure": 2,
-    "title": "Divergent Evolutionary Pathways of Myxoma Virus in Australia: Virulence Phenotypes in Susceptible and Partially Resistant Rabbits Indicate Possible Selection for Transmissibility"
+    "title": "Divergent Evolutionary Pathways of Myxoma Virus in Australia: Virulence Phenotypes in Susceptible and Partially Resistant Rabbits Indicate Possible Selection for Transmissibility",
+    "sensitive": true,
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
   },
   "article/inclusion-body-disease-boas-pythons": {
     "file": "9602588-0.jpg",
     "caption": "اجسام انکلوزیونی در مقاطع میکروسکوپی ساقهٔ مغز بوآی درختی",
     "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9602588/",
     "author": "Alfaro-Alarcón",
-    "license": "4.0",
+    "license": "CC BY 4.0",
     "figure": 1,
-    "title": "Boid Inclusion Body Disease Is Also a Disease of Wild Boa Constrictors"
+    "title": "Boid Inclusion Body Disease Is Also a Disease of Wild Boa Constrictors",
+    "sensitive": false,
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
   },
   "article/urinary-sludge-bladder-stones-rabbits-guinea-pigs": {
     "file": "9817880-0.jpg",
     "caption": "سنگ مثانه در رادیوگرافی خوکچهٔ هندی نر؛ پیکان‌ها محل سنگ را نشان می‌دهند",
     "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9817880/",
     "author": "Azevedo",
-    "license": "4.0",
+    "license": "CC BY 4.0",
     "figure": 1,
-    "title": "Lower Urinary Tract Diseases in Guinea Pigs: A 14-Year Retrospective Study (2004–2018)"
+    "title": "Lower Urinary Tract Diseases in Guinea Pigs: A 14-Year Retrospective Study (2004–2018)",
+    "sensitive": false,
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
   },
   "article/dysecdysis-in-reptiles": {
     "file": "9825044-3.jpg",
     "caption": "اختلال پوست‌اندازی در مارهای آلوده به مایت در بخش‌های A و D",
     "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9825044/",
     "author": "Alfonso Mendoza-Roldan",
-    "license": "4.0",
+    "license": "CC BY 4.0",
     "figure": 4,
-    "title": "Afoxolaner (NexGard®) in pet snakes for the treatment and control of Ophionyssus natricis (Mesostigmata: Macronyssidae)"
+    "title": "Afoxolaner (NexGard®) in pet snakes for the treatment and control of Ophionyssus natricis (Mesostigmata: Macronyssidae)",
+    "sensitive": true,
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
   },
   "article/snake-mites": {
     "file": "9825044-2.jpg",
     "caption": "نمای نزدیک مایت روی بدن مار",
     "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9825044/",
     "author": "Alfonso Mendoza-Roldan",
-    "license": "4.0",
+    "license": "CC BY 4.0",
     "figure": 3,
-    "title": "Afoxolaner (NexGard®) in pet snakes for the treatment and control of Ophionyssus natricis (Mesostigmata: Macronyssidae)"
+    "title": "Afoxolaner (NexGard®) in pet snakes for the treatment and control of Ophionyssus natricis (Mesostigmata: Macronyssidae)",
+    "sensitive": false,
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
   },
   "article/ophidiomycosis-snake-fungal-disease": {
     "file": "13208571-0.jpg",
     "caption": "ضایعات پوستی مارهای کاج با آزمایش مثبت قارچ اوفیدیومایسس",
     "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13208571/",
     "author": "Burger",
-    "license": "4.0",
+    "license": "CC BY 4.0",
     "figure": 1,
-    "title": "Ophidiomyces ophidiicola in Northern Pine Snakes (Pituophis m. melanoleucus) in New Jersey: Known-Aged Individuals Indicate Endemic Status, Recovery and Reinfection, and Survival at Least 8 Years Post-Infection"
+    "title": "Ophidiomyces ophidiicola in Northern Pine Snakes (Pituophis m. melanoleucus) in New Jersey: Known-Aged Individuals Indicate Endemic Status, Recovery and Reinfection, and Survival at Least 8 Years Post-Infection",
+    "sensitive": true,
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
   },
   "article/avian-pox-avipoxvirus-birds": {
     "file": "11718893-0.jpg",
     "caption": "ضایعات زگیل‌مانند آبلهٔ پرندگان روی سر درنای اوراسیایی",
     "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11718893/",
     "author": "Kaszab",
-    "license": "4.0",
+    "license": "CC BY 4.0",
     "figure": 1,
-    "title": "Near-Complete Avipoxvirus Genome Assembled from Skin Lesions of Dead Eurasian Crane (Grus grus)"
+    "title": "Near-Complete Avipoxvirus Genome Assembled from Skin Lesions of Dead Eurasian Crane (Grus grus)",
+    "sensitive": true,
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
   },
   "article/uterine-adenocarcinoma-rabbits": {
     "file": "11590897-1.jpg",
     "caption": "نمای میکروسکوپی آدنوکارسینوم پوشش داخلی رحم خرگوش",
     "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11590897/",
     "author": "Vaccaro",
-    "license": "4.0",
+    "license": "CC BY 4.0",
     "figure": 2,
-    "title": "Immunohistochemical Investigation of Cyclooxygenase-2 Expression in Rabbit Uterine Adenocarcinoma and the Potential Use of COX-2 Inhibitors in Cancer Therapy"
+    "title": "Immunohistochemical Investigation of Cyclooxygenase-2 Expression in Rabbit Uterine Adenocarcinoma and the Potential Use of COX-2 Inhibitors in Cancer Therapy",
+    "sensitive": false,
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
   },
   "article/trichomoniasis-canker-pet-birds": {
     "file": "11240329-1.jpg",
     "caption": "مقاطع میکروسکوپی چینه‌دان و مری در مطالعهٔ تریکومونیاز کبوتر",
     "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11240329/",
     "author": "Ni",
-    "license": "4.0",
+    "license": "CC BY 4.0",
     "figure": 2,
-    "title": "Prevalence Study of Trichomonas gallinae in Domestic Pigeons in Northeastern Beijing and Experimental Model of Trichomoniasis in White King Squabs Measuring In Situ Apoptosis and Immune Factors in Crop and Esophagus"
+    "title": "Prevalence Study of Trichomonas gallinae in Domestic Pigeons in Northeastern Beijing and Experimental Model of Trichomoniasis in White King Squabs Measuring In Situ Apoptosis and Immune Factors in Crop and Esophagus",
+    "sensitive": false,
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
   },
   "article/ringworm-dermatophytosis-rabbits-guinea-pigs-chinchillas": {
     "file": "6756135-0.jpg",
     "caption": "عفونت قارچی پوست خرگوش در بخش A و نمای عامل قارچی",
     "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6756135/",
     "author": "Xiao",
-    "license": "4.0",
+    "license": "CC BY 4.0",
     "figure": 1,
-    "title": "Effects of Trichophyton mentagrophytes infection on the immune response of rabbits"
+    "title": "Effects of Trichophyton mentagrophytes infection on the immune response of rabbits",
+    "sensitive": false,
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
   },
   "article/coccidiosis-in-rabbits": {
     "file": "11459662-6.jpg",
     "caption": "کوکسیدیوز رودهٔ باریک در خرگوش صحرایی قهوه‌ای اروپایی؛ نمای کالبدگشایی و بافت‌شناسی",
     "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11459662/",
     "author": "Hughes",
-    "license": "4.0",
+    "license": "CC BY 4.0",
     "figure": 7,
-    "title": "Endoparasites of rabbits and hares"
+    "title": "Endoparasites of rabbits and hares",
+    "sensitive": true,
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "article/avian-malaria-canaries": {
+    "file": "10924391-2.jpg",
+    "caption": "مراحل خونی انگل مالاریای پرندگان در قناری، هنگام نهفتگی و پس از ظهور مجدد انگل در خون",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10924391/",
+    "author": "Himmel",
+    "license": "CC BY 4.0",
+    "figure": 3,
+    "title": "RNAscope in situ hybridization reveals microvascular sequestration of Plasmodium relictum pSGS1 blood stages but absence of exo-erythrocytic dormant stages during latent infection of Serinus canaria",
+    "sensitive": false,
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "article/pregnancy-toxemia-dystocia-guinea-pigs": {
+    "file": "11244642-0.jpg",
+    "caption": "رادیوگرافی خوکچهٔ هندی مبتلا به سخت‌زایی در دو نما",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11244642/",
+    "author": "de Andrade",
+    "license": "CC BY 4.0",
+    "figure": 1,
+    "title": "Fetal dystocia in guinea pigs: A case report",
+    "sensitive": false,
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "article/head-tilt-e-cuniculi-rabbits": {
+    "file": "7036226-0.jpg",
+    "caption": "کجی سر خرگوش مبتلا به عفونت ای‌کونیکولی در بخش A، همراه با سایر یافته‌های بالینی و کالبدگشایی",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7036226/",
+    "author": "Morsy",
+    "license": "CC BY 4.0",
+    "figure": 1,
+    "title": "Encephalitozoon cuniculi infection in farmed rabbits in Egypt",
+    "sensitive": true,
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "article/tumors-cancer-in-hedgehogs": {
+    "file": "12573668-0.jpg",
+    "caption": "سارکوم سلول غول‌آسا در هر دو کلیهٔ جوجه‌تیغی کوتولهٔ آفریقایی",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12573668/",
+    "author": "Díaz-Santana",
+    "license": "CC BY 4.0",
+    "figure": 1,
+    "title": "Case Report: Metastatic renal giant-cell sarcoma in an African pygmy hedgehog (Atelerix albiventris)",
+    "sensitive": true,
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "article/cryptosporidiosis-in-reptiles": {
+    "file": "12784683-7.jpg",
+    "caption": "نمای میکروسکوپی ضایعهٔ روده در گکوی پلنگی مبتلا به کریپتوسپوریدیوز",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12784683/",
+    "author": "Nipithakul",
+    "license": "CC BY 4.0",
+    "figure": 8,
+    "title": "Cryptosporidium varanii Infection in Captive Leopard Gecko (Eublepharis macularius) and Its Association with Wasting Syndrome in Thailand",
+    "sensitive": false,
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "article/ranavirus-turtles-amphibians": {
+    "file": "4015033-0.jpg",
+    "caption": "ضایعات ناشی از عفونت راناویروس در سمندر غول‌پیکر چینی، از جمله تورم اطراف چشم و خون‌مردگی مخاط دهان",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4015033/",
+    "author": "Chen",
+    "license": "CC BY 2.0",
+    "figure": 1,
+    "title": "Genome architecture changes and major gene variations of Andrias davidianus ranavirus (ADRV)",
+    "sensitive": true,
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "article/external-parasites-lice-mites-pet-birds": {
+    "file": "4193178-0.jpg",
+    "caption": "پوسته‌ریزی و ضخیم‌شدن پوست ناشی از آلودگی به مایت در عقاب طلایی",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4193178/",
+    "author": "Mete",
+    "license": "CC BY 4.0",
+    "figure": 1,
+    "title": "Knemidocoptic Mange in Wild Golden Eagles, California, USA",
+    "sensitive": true,
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "article/mange-mites-rabbits-guinea-pigs": {
+    "file": "5785474-2.jpg",
+    "caption": "تغییرات ضایعات گوش خرگوش‌های مبتلا به آلودگی مایت پسورپتس در طول مطالعه",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5785474/",
+    "author": "Shang",
+    "license": "CC BY 4.0",
+    "figure": 3,
+    "title": "Application of Sustainable Natural Resources in Agriculture: Acaricidal and Enzyme Inhibitory Activities of Naphthoquinones and Their Analogs against Psoroptes cuniculi",
+    "sensitive": false,
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "article/feather-cysts-in-birds": {
+    "file": "7061314-4.jpg",
+    "caption": "نمای نزدیک پر درون کیست در مرغ تخم‌گذار؛ پیکان محل پر را نشان می‌دهد",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7061314/",
+    "author": "Samkange",
+    "license": "CC BY 4.0",
+    "figure": 5,
+    "title": "A feather cyst causing vertebral bone lysis and spinal cord compression in a Lohmann Brown layer",
+    "sensitive": true,
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "article/avian-influenza-newcastle-disease-pet-birds": {
+    "file": "commons-200.webp",
+    "caption": "مقطع ملتحمهٔ مرغ مبتلا به نیوکاسل؛ رنگ قهوه‌ای محل شناسایی ویروس را نشان می‌دهد",
+    "source": "https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_323_Chicken_Conjunctiva_Infected_with_Newcastle_Virus.jpg",
+    "author": "Dr. Peter Hooper, CSIRO",
+    "license": "CC BY 3.0",
+    "figure": 0,
+    "title": "File:CSIRO ScienceImage 323 Chicken Conjunctiva Infected with Newcastle Virus.jpg",
+    "sensitive": false,
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "article/feather-plucking-in-parrots": {
+    "file": "commons-254.webp",
+    "caption": "ناحیهٔ کم‌پر سینهٔ کاکادوی ملوک در نمونهٔ گزارش‌شدهٔ پرکنی",
+    "source": "https://commons.wikimedia.org/wiki/File:Moluccan_Cockatoo_(Cacatua_moluccensis)_-feather_plucking.jpg",
+    "author": "julie corsi",
+    "license": "CC BY 2.0",
+    "figure": 0,
+    "title": "File:Moluccan Cockatoo (Cacatua moluccensis) -feather plucking.jpg",
+    "sensitive": false,
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "article/bumblefoot-in-pet-birds": {
+    "file": "commons-227.webp",
+    "caption": "ضایعهٔ کف پای خروس مبتلا به پودودرماتیت پیش از جراحی",
+    "source": "https://commons.wikimedia.org/wiki/File:Pododermatitis_(Bumblefoot)_in_a_rooster.jpg",
+    "author": "Sylvain Larrat",
+    "license": "CC BY 4.0",
+    "figure": 0,
+    "title": "File:Pododermatitis (Bumblefoot) in a rooster.jpg",
+    "sensitive": true,
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "article/pododermatitis-sore-hocks-rabbits-guinea-pigs": {
+    "file": "commons-152.webp",
+    "caption": "زخم کف پا در خوکچهٔ هندی مبتلا به پودودرماتیت",
+    "source": "https://commons.wikimedia.org/wiki/File:Sohlengeschwuer.jpg",
+    "author": "Uwe Gille",
+    "license": "CC BY-SA 3.0",
+    "figure": 0,
+    "title": "File:Sohlengeschwuer.jpg",
+    "sensitive": true,
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "article/shell-pyramiding-tortoises": {
+    "file": "commons-153.webp",
+    "caption": "نمای برجستگی هرمی صفحات لاک در لاک‌پشت سولکاتا",
+    "source": "https://commons.wikimedia.org/wiki/File:African_Sylcotta_with_Shell_Deformations.jpg",
+    "author": "MC Squinty",
+    "license": "CC BY 4.0",
+    "figure": 0,
+    "title": "File:African Sylcotta with Shell Deformations.jpg",
+    "sensitive": false,
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "article/pbfd-avian-polyomavirus-parrots": {
+    "file": "commons-244.webp",
+    "caption": "آسیب پرهای مرغ عشق مبتلا به بیماری منقار و پر طوطی‌سانان",
+    "source": "https://commons.wikimedia.org/wiki/File:Budgerigar_PBFD_affected_feathers.jpg",
+    "author": "Sulz at German Wikipedia",
+    "license": "Public domain",
+    "figure": 0,
+    "title": "File:Budgerigar PBFD affected feathers.jpg",
+    "sensitive": false,
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "article/chytrid-fungal-skin-disease-amphibians": {
+    "file": "commons-194.webp",
+    "caption": "وضعیت غیرطبیعی بدن قورباغهٔ پای‌زرد کوهستانی در جریان شیوع کیتریدیومایکوز",
+    "source": "https://commons.wikimedia.org/wiki/File:Chytridiomycosis_in_Rana_muscosa.png",
+    "author": "Jamie Voyles, Vance T. Vredenburg, Tate S. Tunstall, John M. Parker, Cheryl J. Briggs, Erica Bree Rosenblum",
+    "license": "CC BY 2.5",
+    "figure": 0,
+    "title": "File:Chytridiomycosis in Rana muscosa.png",
+    "sensitive": false,
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+  },
+  "article/beak-health-overgrowth-birds": {
+    "file": "commons-245.webp",
+    "caption": "رشد غیرطبیعی منقار در چرخ‌ریسک سرسیاه مبتلا به اختلال کراتین پرندگان",
+    "source": "https://commons.wikimedia.org/wiki/File:Avian_keratin_disorder.jpg",
+    "author": "U.S. Geological Survey",
+    "license": "Public domain",
+    "figure": 0,
+    "title": "File:Avian keratin disorder.jpg",
+    "sensitive": false,
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "article/beak-trauma-fractures-pet-birds": {
+    "file": "commons-80.webp",
+    "caption": "شکستگی منقار در توکان وحشی",
+    "source": "https://commons.wikimedia.org/wiki/File:Bico_quebrado.jpg",
+    "author": "Renato Capello",
+    "license": "CC BY-SA 4.0",
+    "figure": 0,
+    "title": "File:Bico quebrado.jpg",
+    "sensitive": false,
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "article/tail-loss-autotomy-geckos-lizards": {
+    "file": "commons-121.webp",
+    "caption": "شروع رشد مجدد دم مارمولک پس از خودبری",
+    "source": "https://commons.wikimedia.org/wiki/File:Lucertola_con_inizio_di_ricrescita_di_coda.jpg",
+    "author": "Bramfab",
+    "license": "CC0",
+    "figure": 0,
+    "title": "File:Lucertola con inizio di ricrescita di coda.jpg",
+    "sensitive": false,
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
   }
 }
