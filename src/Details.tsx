@@ -19,10 +19,10 @@ function Drug({item,save}:{item:Item,save:ReactNode}){
   const related=glossary.filter(x=>x.id!==item.id&&item.groups!.some(g=>x.groups!.includes(g)))
   const named=((mentions as Record<string,string[]>)[id]??[]).map(key=>lookup.get('article/'+key)).filter((x):x is Item=>!!x)
   const other=item.keys.slice(item.groups!.length)
-  return <Page title={item.title} tab={tabTitle(item)} back={['drugs','بانک داروها']} action={save} narrow>
+  return <Page title={item.title} tab={tabTitle(item)} back={['vetdose/drugs','بانک داروهای وت‌دوز پرو']} action={save} narrow>
     <section className="drug-detail">
       <div className="art vials"/><div><h2 dir="ltr">{item.subtitle}</h2>
-        <div className="tabs">{item.groups?.map(g=><a key={g} href={at('drugs?group='+g)}>{g}</a>)}</div>
+        <div className="tabs">{item.groups?.map(g=><a key={g} href={at('vetdose/drugs?group='+g)}>{g}</a>)}</div>
         {other.length>0&&<p>نام دیگر در منبع · {other.join('، ')}</p>}
         <p>منبع نام و گروه · Vet Hospital 2.4</p></div>
       <CopyText value={item.subtitle!}>کپی نام انگلیسی</CopyText>
@@ -32,10 +32,10 @@ function Drug({item,save}:{item:Item,save:ReactNode}){
     <section className="subsection"><SectionTitle title="این دارو در منابع معتبر" icon={Globe2}/>
       <div className="directory facts">{facts(encodeURIComponent(item.subtitle!)).map(f=><a key={f.name} href={f.url} target="_blank" rel="noreferrer"><div><h3 dir="ltr">{f.name}</h3><p>{f.about}</p></div><ArrowUpLeft size={18}/></a>)}</div>
       <div className="buttons after"><a className="primary" href="/calc/dose/">محاسبه با دوز تجویزشده<ArrowLeft size={17}/></a>
-        <a className="outline" href="https://vetdosepro.ir/" rel="noreferrer" target="_blank">ورود به VetDose Pro<ArrowUpLeft size={17}/></a></div>
+        <a className="outline" href="/vetdose/">ورود به VetDose Pro<ArrowUpLeft size={17}/></a></div>
     </section>
     {named.length>0&&<section className="subsection"><SectionTitle title="در مقاله‌های دانشنامه" icon={BookOpen}/><List items={named.slice(0,4)}/></section>}
-    {related.length>0&&<section className="subsection"><SectionTitle title="در همین گروه" icon={LibraryBig} link={at('drugs?group='+item.category)} text="مرور گروه"/><List items={related.slice(0,4)}/></section>}
+    {related.length>0&&<section className="subsection"><SectionTitle title="در همین گروه" icon={LibraryBig} link={at('vetdose/drugs?group='+item.category)} text="مرور گروه"/><List items={related.slice(0,4)}/></section>}
   </Page>
 }
 function Record({record}:{record:Clinical}){

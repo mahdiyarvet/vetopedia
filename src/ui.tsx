@@ -1,6 +1,6 @@
 import {createContext, useContext, useState, useEffect, useRef, useId, type ReactNode} from 'react'
 import {ArrowLeft, Bookmark, Check, ChevronLeft, Copy, ExternalLink, FileText, LibraryBig, Globe2, PawPrint, Pill, Stethoscope, Calculator, Search, X, BookOpen, CornerDownLeft, type LucideIcon} from 'lucide-react'
-import {type Item, type Kind, number, kinds, linkProps, photo, date, searchURL, at} from './catalog'
+import {type Item, type Kind, number, kinds, productResults, linkProps, photo, date, searchURL, at} from './catalog'
 import {find, loadBodies} from './search'
 import {go} from './navigate'
 
@@ -43,7 +43,7 @@ export function PhotoCard({item}:{item:Item}){
 }
 export function Result({item}:{item:Item}){
   const Icon=symbols[item.kind]
-  const service=item.id==='system/vetdose'?'vetdose':item.url?.startsWith('https://vetyab.ir/')?'vetyab':null
+  const service=item.id==='system/vetdose'?'vetdose':item.id==='system/vetyab'||item.url?.startsWith('https://vetyab.ir/')?'vetyab':null
   const external=!linkProps(item).href.startsWith('/')
   return <article className="result"><a {...linkProps(item)}>
     {service?<img className="service-logo" alt="" src={`/products/${service}.webp`}/>:item.picture&&item.kind!=='reference'?<img alt="" loading="lazy" src={photo(item)}/>:<span className="type-icon"><Icon size={24}/></span>}
@@ -63,7 +63,8 @@ export function SearchBox({popup=false}:{popup?:boolean}){
   const [index,pick]=useState(-1)
   const field=useRef<HTMLInputElement>(null)
   const [,arrived]=useState(false)
-  const {items,near}=query.trim()?find(query):{items:[],near:false}
+  const {items:raw,near}=query.trim()?find(query):{items:[],near:false}
+  const items=productResults(raw,query)
   const found=items.slice(0,5)
   const expanded=focused&&!!query.trim()
   const close=()=>{show(false);pick(-1)}

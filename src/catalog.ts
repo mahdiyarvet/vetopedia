@@ -65,7 +65,7 @@ export const calculators:Item[] = [
 ].map(([key,title,info,terms])=>({id:'calc/'+key,kind:'tool',title,info,category:'محاسبه‌گر',keys:[terms]}))
 
 const portals = [
-  ['vetdose','وت‌دوز پرو','فرمولاری دامپزشکی و محاسبات دارویی بر پایهٔ Plumb’s و BSAVA برای کاربران دارای حساب.','https://vetdosepro.ir/','VetDose Pro','ابزار بالینی','محاسبه دوز دارو'],
+  ['vetdose','وت‌دوز پرو','فرمولاری دامپزشکی و محاسبات دارویی بر پایهٔ Plumb’s و BSAVA برای کاربران دارای حساب.','/vetdose/','VetDose Pro','ابزار بالینی','محاسبه دوز دارو'],
   ['uvb','نور و حرارت خزندگان','محاسبه‌گر نور فرابنفش و گرمای تراریوم با فهرست لامپ‌های بازار ایران.',origin+'/tools/reptile-lighting/','Exoticsbymahdiyar','ابزار بالینی','UVB UVA ایگوانا نور خزنده نور'],
   ['xray','رادیولوژی دامپزشکی','ابزار کمکی تحلیل رادیوگرافی با هوش مصنوعی. تفسیر نهایی با دامپزشک است.','https://mahdiyarvet.pythonanywhere.com/xray','VetXray Pro','ابزار بالینی','تصویربرداری عکس رادیولوژی'],
   ['vetref','VetRef Pro، جست‌وجو در کتاب‌های خودتان','برنامهٔ ویندوز برای پیدا کردن مطلب در کتاب‌های PDF خودتان، با نام کتاب و شمارهٔ صفحه.','/vetref/','VetRef Pro','ابزار بالینی','رفرنس جستجو کتاب منابع دانلود نرم‌افزار ویندوز'],
@@ -74,9 +74,9 @@ const portals = [
   ['courses','دوره‌های عملی','جست‌وجوی دوره‌های عملی ویژهٔ دانشجویان دامپزشکی در وت‌یاب.','https://vetyab.ir/courses','وت‌یاب','آموزش','دانشگاه کارآموزی'],
   ['exotics','اگزوتیک با مهدیار','مقالات فارسی، کتابخانه، راهنمای حیوانات اگزوتیک و نوبت ویزیت.',origin+'/','Exoticsbymahdiyar','آموزش','پرندگان خزندگان'],
   ['birds','باغ پرندگان تهران','ورود کارکنان مجاز به بخش‌های کلینیک و قرنطینهٔ باغ پرندگان تهران.','https://tehranbirdgarden.ir/','باغ پرندگان تهران','سازمانی','درمانگاه قرنطینه'],
-  ['vetyab','وت‌یاب','خدمات ویزیت در محل و ورود همکاران دامپزشک.','https://vetyab.ir/','Vetyab','ارجاع','دامپزشک ویزیت'],
+  ['vetyab','وت‌یاب','خدمات ویزیت در محل و ورود همکاران دامپزشک.','/vetyab/','Vetyab','ارجاع','دامپزشک ویزیت نقشه تهران کلینیک بیمارستان شبانه روزی دوره عملی'],
 ]
-export const systems:Item[]=portals.map(([key,title,info,url,source,category,terms])=>({
+const allSystems:Item[]=portals.map(([key,title,info,url,source,category,terms])=>({
   id:'system/'+key,kind:'system',title,info,url,source,category,keys:[terms,key,source]
 }))
 
@@ -100,9 +100,29 @@ export const references:Item[]=international.map(([key,title,source,url,species,
 export const aftercare:Item={id:'aftercare',kind:'tool',title:'برگهٔ پس از ویزیت',category:'پیگیری',
   info:'تهیهٔ برگهٔ مراقبت، زمان پیگیری و کد راهنمای صاحب حیوان برای چاپ در درمانگاه.',
   keys:['ترخیص','برگه ویزیت','دستور مراقبت','پیگیری','چاپ','aftercare','discharge','QR']}
-export const catalogue=[...domestic,...handouts,...calculators,aftercare,...references,...systems,...books,...articles,...glossary]
+const nestedServices = new Set(['system/map','system/hospitals','system/courses'])
+export const systems = allSystems.filter(item=>!nestedServices.has(item.id))
+export const catalogue=[...domestic,...handouts,...calculators,aftercare,...references,...allSystems,...books,...articles,...glossary]
 export const lookup = new Map(catalogue.map(x=>[x.id,x]))
-export const href=(item:Item)=> item.kind==='system'||item.kind==='reference'?item.url!:at(item.id)
+export function productResults(items:Item[],query:string){
+  const found:Item[]=[]
+  let doseShown=false
+  let vetYabShown=false
+  for(const item of items){
+    if(nestedServices.has(item.id)||item.id==='system/vetyab'){
+      if(vetYabShown)continue
+      vetYabShown=true
+      found.push(lookup.get('system/vetyab')!)
+    }else if(item.kind==='drug'||item.id==='system/vetdose'){
+      if(doseShown)continue
+      doseShown=true
+      const dose=lookup.get('system/vetdose')!
+      found.push(item.kind==='drug'?{...dose,title:'جست‌وجوی دارو در وت‌دوز پرو',url:at('vetdose/drugs?q='+encodeURIComponent(query))}:dose)
+    }else found.push(item)
+  }
+  return found
+}
+export const href=(item:Item)=> nestedServices.has(item.id)?'/vetyab/':item.kind==='system'||item.kind==='reference'?item.url!:at(item.id)
 export const linkProps=(item:Item)=>({href:href(item),...(!href(item).startsWith('/')?{target:'_blank',rel:'noreferrer'}:{})})
 export const photo=(item:Item)=>item.picture?'/photos/'+item.picture:'/images/animals.webp'
 // The browser tab and Google's heading; the page itself may use a shorter one

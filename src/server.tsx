@@ -10,6 +10,7 @@ export const site='https://vetopedia.ir'
 export type Head={title:string,description:string,canonical:string,image:string,hidden:boolean}
 const main='وتوپدیا | مرجع جامع دامپزشکی ایران'
 const own:Record<string,[string,string]>={
+  'vetdose/drugs':['بانک داروها | وت‌دوز پرو','جست‌وجوی فارسی و انگلیسی نام داروها و گروه‌های دارویی.'],
   vetdose:['وت‌دوز پرو | وتوپدیا','معرفی فرمولاری دامپزشکی و محاسبات دارویی VetDose Pro.'],
   vetyab:['وت‌یاب | وتوپدیا','معرفی نقشهٔ دامپزشکان، مراکز دامپزشکی و دوره‌های عملی وت‌یاب.'],
   account:['حساب کاربری | وتوپدیا','ورود و ثبت‌نام در وتوپدیا، پنل شخصی و نشانک‌های من.'],
@@ -25,7 +26,7 @@ const isPage=(x:Item)=>x.kind!=='reference'&&x.kind!=='system'
 export const paths=[...Object.keys(own),...Object.keys(collections),...catalogue.filter(isPage).map(x=>x.id)]
 
 export function head(path:string):Head{
-  const canonical=site+at(path),image=site+'/images/animals.webp',hidden=path==='saved'||path==='search'||path==='account'
+  const canonical=site+at(path),image=site+'/images/animals.webp',hidden=path==='drugs'||path==='saved'||path==='search'||path==='account'
   if(own[path])return {title:own[path][0],description:own[path][1],canonical,image:path==='vetdose'||path==='vetyab'?site+'/products/'+path+'.webp':path==='vetref'?site+'/vetref/search-light.webp':image,hidden}
   if(collections[path])return {title:collections[path][0]+' | وتوپدیا',description:collections[path][1],canonical,image,hidden}
   const item=lookup.get(path)!

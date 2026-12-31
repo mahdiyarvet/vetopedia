@@ -72,7 +72,7 @@ export function Header({path}:{path:string}){
       <Brand/>
       <nav className={'navigation'+(menu?' visible':'')} aria-label="اصلی">
         {links.map(({to,label,sub})=>{
-          const active=path===to||sub?.some(a=>a[1]===path)||to==='articles'&&/^(guide|article|species)\//.test(path)||to==='drugs'&&path.startsWith('drug/')||to==='library'&&path.startsWith('book/')
+          const active=path===to||sub?.some(a=>a[1]===path)||to==='articles'&&/^(guide|article|species)\//.test(path)||to==='vetdose'&&(path.startsWith('drug')||path==='vetdose/drugs')||to==='library'&&path.startsWith('book/')
           return <div key={to} className={'navitem'+(active?' active':'')}>
             {sub?<button aria-expanded={open===to} onClick={()=>setOpen(open===to?'':to)}>{label}<ChevronDown size={15}/></button>:<a href={at(to)}>{label}</a>}
             {sub&&open===to&&<div className="sub">{sub.map(([text,url])=><a key={url} href={at(url)}>{text}</a>)}</div>}

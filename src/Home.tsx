@@ -7,10 +7,10 @@ import ProductPreview from './ProductPreview'
 import {ProductLinks} from './ProductLanding'
 
 const quick=[
-  ['drugs','بانک داروها','جست‌وجوی فارسی و انگلیسی','vials'],
+  ['articles','دانشنامه','مرور مقاله‌های فارسی','books'],
   ['tools','محاسبه‌گرها','دوز، مایعات و تبدیل واحد','calculator'],
   ['species','اطلس گونه‌ها','شناخت و مراقبت از حیوانات','animals'],
-  ['library','کتابخانه','کتاب‌ها و راهنماهای بالینی','books']
+  ['library','کتابخانه','کتاب‌ها و راهنماهای بالینی','books library-art']
 ]
 const suggestions=['ملوکسیکام','عروس هلندی','مایع‌درمانی','ایگوانا']
 const choices=['همه','دام کوچک','پرندگان','خزندگان','پستانداران کوچک','دام بزرگ']
@@ -23,13 +23,11 @@ export const sections=[
  {to:'vetyab',icon:MapPin,title:'وت‌یاب',info:'نقشه و فهرست مراکز دامپزشکی'},
  {to:'aftercare',icon:FileText,title:'برگهٔ پس از ویزیت',info:'دستور مراقبت و زمان پیگیری'},
  {to:'articles',icon:BookOpen,title:'مقالات دانشنامه',info:number(articles.length)+' مقالهٔ فارسی'},
- {to:'drugs',icon:Pill,title:'بانک داروها',info:'فرهنگ نام‌های دارویی'},
  {to:'tools',icon:Calculator,title:'محاسبه‌گرها',info:'محاسبات کاربردی بالینی'},
  {to:'species',icon:PawPrint,title:'اطلس گونه‌ها',info:'مرور منابع بر اساس حیوان'},
  {to:'guides',icon:FileText,title:'راهنمای صاحب حیوان',info:number(handouts.length)+' فایل برای بعد از ویزیت'},
  {to:'library',icon:LibraryBig,title:'کتابخانه',info:'کتاب‌ها و دستورالعمل‌ها'},
  {to:'systems',icon:Globe2,title:'سامانه‌ها',info:'خدمات دامپزشکی و ارجاع'},
- {to:'systems?group=ارجاع',icon:MapPin,title:'ارجاع بیمار',info:'دامپزشکان و بیمارستان‌ها'},
  {to:'search',icon:Compass,title:'جست‌وجوی سراسری',info:'همهٔ منابع وتوپدیا'}
 ]
 export default function Home(){
@@ -80,7 +78,7 @@ export default function Home(){
           <h2><PawPrint/> برای صاحبان حیوانات</h2>
           <a href={recordsUrl}>دیدن پرونده</a>
           <a href="/guides/">راهنمای نگهداری</a>
-          <a href="https://vetyab.ir/map">پیدا کردن دامپزشک</a>
+          <a href="/vetyab/">وت‌یاب</a>
         </div>
       </section>
       <section>
@@ -115,7 +113,7 @@ export default function Home(){
       </section>
       <section>
         <SectionTitle title="خدمات دامپزشکی" icon={Stethoscope} link="/systems/" text="همه سامانه‌ها"/>
-        <List items={['vetdose','map','uvb','hospitals'].map(k=>lookup.get('system/'+k)!)}/>
+        <List items={['vetref','vetdose','vetyab','uvb'].map(k=>lookup.get('system/'+k)!)}/>
       </section>
     </div>
   </>

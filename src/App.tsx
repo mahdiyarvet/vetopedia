@@ -21,6 +21,7 @@ function Route({path,start}:Place){
   if(path==='about')return <About/>
   if(path==='credits')return <Credits/>
   if(path==='tools')return <Tools/>
+  if(path==='vetdose/drugs')return <Browse path="drugs" start={start}/>
   if(path==='vetref')return <VetRef/>
   if(path==='vetdose'||path==='vetyab')return <ProductLanding id={path}/>
   if(path==='aftercare')return <Aftercare initial={start.get('animal')||''}/>

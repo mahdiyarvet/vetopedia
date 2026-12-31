@@ -14,7 +14,7 @@ const products = {
       {icon: UserRound, title: 'حساب وت‌دوز پرو', text: 'اگر اولین بار است که از وت‌دوز استفاده می‌کنید، حساب کاربری خود را در سامانه بسازید.', url: 'https://vetdosepro.ir/register', action: 'ثبت‌نام در وت‌دوز'},
       {icon: Calculator, title: 'محاسبه‌گر وتوپدیا', text: 'اگر دوز تجویزشده را در اختیار دارید، از ابزار محاسبهٔ جداگانهٔ وتوپدیا استفاده کنید.', url: '/calc/dose/', action: 'باز کردن ابزار'},
     ],
-    extra: [['بانک داروهای وتوپدیا','/drugs/'],['محاسبهٔ سرعت انفوزیون','/calc/infusion/'],['جست‌وجو در کتاب‌ها با وت‌رف پرو','/vetref/']]
+    extra: [['محاسبهٔ سرعت انفوزیون','/calc/infusion/'],['جست‌وجو در کتاب‌ها با وت‌رف پرو','/vetref/']]
   },
   vetyab: {
     name: 'وت‌یاب', english: 'VetYab', image: '/products/vetyab.webp',
@@ -79,6 +79,9 @@ export default function ProductLanding({id}:{id:keyof typeof products}){
       </div>
       {id==='vetdose'?<DoseGallery/>:<img className="visit-photo" src="/products/visit.jpg" alt="معاینهٔ گربه توسط دامپزشک در منزل"/>}
     </section>
+    {id==='vetdose'&&<a className="dose-directory" href="/vetdose/drugs/">
+      <BookOpen/><div><strong>بانک داروها</strong><span>جست‌وجوی نام فارسی، انگلیسی یا گروه دارویی</span></div><ArrowLeft/>
+    </a>}
     <h2 className="product-heading">{product.heading}</h2>
     <div className="product-features">
       {features.map(({icon:FeatureIcon,title,text,url,action})=><a key={title} href={url}>

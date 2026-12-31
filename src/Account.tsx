@@ -10,14 +10,14 @@ type Screen='login'|'register'|'reset'|'home'|'profile'|'security'
 const labels={login:'ورود به حساب',register:'ساخت حساب',reset:'بازیابی رمز عبور',home:'پنل من',profile:'ویرایش پروفایل',security:'امنیت حساب'}
 const vetLinks=[
   {icon:Calculator,name:'محاسبات بالینی',link:'/tools/'},
-  {icon:BookOpen,name:'بانک داروها',link:'/drugs/'},
+  {icon:BookOpen,name:'وت‌دوز پرو',link:'/vetdose/'},
   {icon:FileText,name:'برگهٔ پس از ویزیت',link:'/aftercare/'},
   {icon:LibraryBig,name:'منابع بالینی',link:'/library/'}
 ]
 const ownerLinks=[
   {icon:PawPrint,name:'حیوانات و گونه‌ها',link:'/species/'},
   {icon:FileText,name:'راهنمای مراقبت',link:'/guides/'},
-  {icon:MapPin,name:'یافتن دامپزشک',link:'https://vetyab.ir/map'},
+  {icon:MapPin,name:'وت‌یاب',link:'/vetyab/'},
   {icon:LibraryBig,name:'دانشنامه',link:'/articles/'}
 ]
 function Password({name,label,fresh=false}:{name:string,label:string,fresh?:boolean}){
