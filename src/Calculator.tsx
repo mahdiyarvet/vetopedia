@@ -132,7 +132,7 @@ function ToolForm({ type }: {type: Tool}) {
     if (isConverter && unit === to) setDestination(units[0])
   }
 
-  return <section className="calc-grid" dir="rtl" aria-label="محاسبه‌گر">
+  return <section className="calc-grid" data-tool={type} dir="rtl" aria-label="محاسبه‌گر">
     <div className="calc-panel">
       <div className="calc-top">
         <h2 className="calc-title">مقادیر ورودی</h2>
@@ -154,6 +154,14 @@ function ToolForm({ type }: {type: Tool}) {
           <div className={'calc-entry' + (errors[i] ? ' calc-invalid' : '')} dir="ltr">
             <input id={fieldId} className="calc-number" type="text" inputMode={temperature ? 'text' : 'decimal'}
               dir="ltr" autoComplete="off" spellCheck={false} value={raw[i] ?? ''}
+              enterKeyHint={i===inputs.length-1?'done':'next'}
+              onKeyDown={event=>{
+                if(event.key!=='Enter'||event.nativeEvent.isComposing)return
+                event.preventDefault()
+                const next=document.getElementById(id+'-input-'+(i+1))
+                if(next)next.focus()
+                else if(results.length)document.getElementById(id+'-summary')?.focus()
+              }}
               aria-invalid={errors[i]} aria-describedby={fieldId + '-info'}
               onChange={event => {
                 setRaw(inputs.map((_, j) => i === j ? event.target.value : raw[j] ?? ''))
@@ -179,9 +187,10 @@ function ToolForm({ type }: {type: Tool}) {
           {options.filter(unit => unit !== units[0]).map(u => <option key={u} value={u}>{unitLabel(u)}</option>)}
         </select>
       </label>}
+      {results.length>0&&<button className="primary jump-result" onClick={()=>document.getElementById(id+'-summary')?.focus()}>دیدن نتیجهٔ محاسبه</button>}
       <p className="calc-help">اعداد فارسی و انگلیسی پذیرفته می‌شوند. برای اعشار از «٫» یا «.» استفاده کنید.</p>
     </div>
-    <div className="calc-panel calc-summary">
+    <div className="calc-panel calc-summary" tabIndex={-1} id={id+'-summary'} data-ready={results.length>0}>
       <h2 className="calc-title"><CalculatorIcon size={20} aria-hidden /> نتیجه محاسبه</h2>
       <div className="calc-output" role="status" aria-live="polite" aria-atomic="true">
         {results.length ? results.map(([label, value, unit]) =>

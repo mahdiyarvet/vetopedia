@@ -1,4 +1,4 @@
-import {use} from 'react'
+import {use,useState} from 'react'
 import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import {lookup,origin,at,number,type Item} from './catalog'
@@ -13,13 +13,23 @@ function articleLink(href:string){
   return lookup.has(key)?at(key):origin+href
 }
 export default function Reader({item}:{item:Item}){
+  const [size,resize]=useState(0)
   const text=use(articleText(item.id.slice(8)))
   if(!text)return <div className="note">متن مقاله در دسترس نیست. از دکمهٔ «مشاهده در منبع» استفاده کنید.</div>
   const headings=Array.from(text.matchAll(/^##\s+(.+)$/gm),m=>({
     id:'section-'+m.index,
     title:m[1].replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/[*_`]/g,'').trim()
   }))
-  return <article className="prose reader">
+  const minutes=Math.max(1,Math.ceil(text.trim().split(/\s+/).length/200))
+  return <article className="prose reader" data-size={size}>
+    <div className="reading-options">
+      <span>حدود {number(minutes)} دقیقه مطالعه</span>
+      <div role="group" aria-label="اندازهٔ متن مقاله">
+        <button aria-label="کوچک‌تر کردن متن" disabled={size===-1} onClick={()=>resize(size-1)}>−</button>
+        <button aria-label="اندازهٔ پیش‌فرض" onClick={()=>resize(0)}>الف</button>
+        <button aria-label="بزرگ‌تر کردن متن" disabled={size===2} onClick={()=>resize(size+1)}>+</button>
+      </div>
+    </div>
     {headings.length>1&&<details className="contents" id="contents">
       <summary><ListTree size={21}/>فهرست مقاله <small>{number(headings.length)} بخش</small><ChevronDown size={18}/></summary>
       <ol>{headings.map(h=><li key={h.id}><a href={'#'+h.id}>{h.title}</a></li>)}</ol>

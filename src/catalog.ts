@@ -1,3 +1,4 @@
+import articlePhotos from './data/articlePhotos.json' with { type: 'json' }
 import rawLibrary from './data/library.json' with { type: 'json' }
 import rawDrugs from './data/drugs.json' with { type: 'json' }
 import {international} from './references.ts'
@@ -10,7 +11,7 @@ export const kinds = {
 export type Kind = keyof typeof kinds
 export type Item = {
   id:string, kind:Kind, title:string, info:string, category:string, keys:string[], topic?:string,
-  picture?:string, url?:string, time?:number, subtitle?:string, groups?:string[],
+  cover?:string, picture?:string, url?:string, time?:number, subtitle?:string, groups?:string[],
   species?:string, pdf?:string, source?:string
 }
 export const number = (n:number) => n.toLocaleString('fa-IR')
@@ -35,6 +36,7 @@ export const normalize = (s:string) => s.normalize('NFKC').toLowerCase()
   .replace(/[أإآ]/g,'ا').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[ۀة]/g,'ه')
   .replace(/[۰-۹٠-٩]/g,d=>String(d.charCodeAt(0)&15))
   .replace(/[\u064b-\u065f\u0670ـ]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim()
+const articleImages:Record<string,string>=articlePhotos
 const library:Item[] = rawLibrary.map(entry=>{
   const slug = entry.url.split('/').pop()!
   const isGuide = entry.kind==='guide'
@@ -43,7 +45,9 @@ const library:Item[] = rawLibrary.map(entry=>{
   return {
     id:isGuide?'guide/'+name:entry.kind+'/'+slug, title:entry.title.replace(' (PDF)',''), info:entry.description,
     category:entry.category==='پستانداران'?'پستانداران کوچک':entry.category,
-    kind:entry.kind as Kind, picture:pic.endsWith('.jpg')?pic.replace('.jpg','.webp'):undefined,
+    cover:entry.kind==='book'?pic:undefined,
+    topic:entry.kind==='article'?pic.replace(/-\d+\.jpg$/,''):undefined,
+    kind:entry.kind as Kind, picture:entry.kind==='article'?articleImages[slug]:pic.endsWith('.jpg')?pic.replace('.jpg','.webp'):undefined,
     time:entry.timestamp, keys:[...entry.keywords,name], url:origin+entry.url+'/', source:'اگزوتیک با مهدیار',
     species:entry.species, pdf:isGuide?slug+'.pdf':undefined,
     subtitle:isGuide?name.replaceAll('-',' ').replace(/\b[a-z]/g,c=>c.toUpperCase()):undefined
@@ -124,7 +128,7 @@ export function productResults(items:Item[],query:string){
 }
 export const href=(item:Item)=> nestedServices.has(item.id)?'/vetyab/':item.kind==='system'||item.kind==='reference'?item.url!:at(item.id)
 export const linkProps=(item:Item)=>({href:href(item),...(!href(item).startsWith('/')?{target:'_blank',rel:'noreferrer'}:{})})
-export const photo=(item:Item)=>item.picture?'/photos/'+item.picture:'/images/animals.webp'
+export const photo=(item:Item)=>item.cover?'/books/'+item.cover:item.picture?'/photos/'+item.picture:'/images/animals.webp'
 // The browser tab and Google's heading; the page itself may use a shorter one
 export const tabTitle=(item:Item)=>item.kind==='drug'?item.title+' ('+item.subtitle+')'
   :item.kind==='species'?item.title+'، منابع بالینی':item.title

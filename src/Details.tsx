@@ -56,18 +56,19 @@ export default function Detail({item}:{item:Item}){
   const save=<Save item={item} label/>
   const action=<a className="outline" href={item.url} rel="noreferrer" target="_blank">مشاهده در منبع<ArrowUpLeft size={17}/></a>
   if(item.kind==='tool')return <Page title={item.title} narrow desc={item.info} action={save} back={['tools','ابزارهای بالینی']}>
-    <div className="tabs filters">{calculators.map(x=><a key={x.id} aria-current={x.id===item.id?'page':undefined} href={at(x.id)}>{x.title}</a>)}</div>
+    <div className="tabs filters calculator-tabs">{calculators.map(x=><a key={x.id} aria-current={x.id===item.id?'page':undefined} href={at(x.id)}>{x.title}</a>)}</div>
     <Calculator type={item.id.split('/')[1] as 'dose'|'convert'|'weight'|'infusion'}/>
   </Page>
   if(item.kind==='drug')return <Drug item={item} save={save}/>
   if(item.kind==='article'){
     const related=articles.filter(x=>x.id!==item.id&&item.category===x.category)
-    const guides=handouts.filter(x=>item.title.includes(x.species!)||x.picture===item.picture)
+      .sort((a,b)=>Number(b.topic===item.topic)-Number(a.topic===item.topic))
+    const guides=handouts.filter(x=>item.title.includes(x.species!)||x.id==='guide/'+item.topic)
     return <Page title={item.title} back={['articles','دانشنامه']} narrow>
       <div className="reader-meta"><span>{item.category}</span>دکتر مهدیار رمزگویان · {date(item.time!)}
         <div>{save}<button className="outline" title="چاپ" onClick={()=>window.print()}><Printer size={18}/></button></div>
       </div>
-      <img className="reader-photo" src={photo(item)} alt=""/>
+      <img className="reader-photo" src={photo(item)} alt={item.species||item.category} fetchPriority="high"/>
       <div className="source">مقالهٔ آموزشی برای صاحبان حیوانات · {item.source}</div>
       <Suspense fallback={<p>در حال دریافت متن…</p>}><Reader item={item}/></Suspense>
       <div className="buttons">{action}<CopyText value={item.url!}>کپی لینک اصلی</CopyText></div>
@@ -77,8 +78,14 @@ export default function Detail({item}:{item:Item}){
   }
   if(item.kind==='book'){
     return <Page title={item.title} back={['library','کتابخانه']} action={save} narrow>
-      <div className="drug-detail"><div className="art books"/><div><h3>معرفی منبع</h3><p>{item.info}</p></div></div>
-      <div className="buttons">{action}<CopyText value={item.url!}>کپی لینک کتاب</CopyText></div>
+      <div className="book-showcase">
+        <img src={photo(item)} width="210" height="280" alt="" fetchPriority="high"/>
+        <div><span>{item.category}</span><h2>دربارهٔ کتاب</h2><p>{item.info}</p>
+          <a className="primary" href={item.url} target="_blank" rel="noreferrer">مشاهدهٔ معرفی کامل<ArrowUpLeft size={17}/></a>
+        </div>
+      </div>
+      <div className="buttons book-actions"><CopyText value={item.url!}>کپی لینک کتاب</CopyText>
+        <a className="textlink" href="/vetref/"><LibraryBig size={18}/>جست‌وجو در فایل‌های خودتان با وت‌رف پرو</a></div>
       <div className="subsection"><SectionTitle title="سایر منابع" icon={LibraryBig} link="/library/" text="کتابخانه"/><List items={books.filter(x=>x.id!==item.id).slice(0,4)}/></div>
     </Page>
   }
