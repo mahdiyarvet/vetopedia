@@ -107,6 +107,6 @@ export function Header({path}:{path:string}){
 export function Footer(){
   return <footer><div className="wrap footer-inner">
     <Brand/><div className="footer-copy">توسعه و گردآوری دکتر مهدیار رمزگویان<br/>استفادهٔ بالینی از منابع نیازمند بررسی دامپزشک است.</div>
-    <nav><a href="/about/">درباره وتوپدیا</a><a href="/credits/">منابع تصاویر</a><a href="/systems/">سامانه‌ها</a><a href="/explore/">همه بخش‌ها</a></nav>
+    <nav><a href="/about/">درباره وتوپدیا و دکتر مهدیار رمزگویان</a><a href="/credits/">منابع تصاویر</a><a href="/systems/">سامانه‌ها</a><a href="/explore/">همه بخش‌ها</a></nav>
   </div></footer>
 }

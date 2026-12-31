@@ -196,3 +196,39 @@
 .case-photo figcaption{padding:14px 18px;font-size:15px;line-height:2}
 .case-photo figcaption div{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-size:13px;margin-top:8px}
 .case-photo figcaption a{text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+.vp-mission{display:grid;grid-template-columns:1.55fr 1fr;align-items:center;background:radial-gradient(circle at 12% 65%,#25695e,transparent 46%),#103c3b;color:white;border-radius:26px;overflow:hidden}
+.vp-mission div{padding:clamp(22px,4vw,42px)}
+.vp-mission span{color:#f5ce86;font-size:14px;font-weight:700}
+.vp-mission h2{color:white;font-size:clamp(22px,3vw,30px);line-height:1.65;margin:10px 0}
+.vp-mission p{color:#e1f4ef;line-height:2.05;margin:0}
+.vp-mission img{width:100%;align-self:end}
+.vp-bio{margin:38px 0}
+.vp-bio header{display:flex;align-items:center;gap:18px;margin-bottom:22px}
+.vp-bio header img{border-radius:24px;outline:1px solid var(--line);outline-offset:4px;flex:none}
+.vp-bio h2,.vp-paths h2{font-size:clamp(19px,3vw,24px);margin:0 0 4px}
+.vp-bio span{font-size:14px;color:var(--accent)}
+.vp-story,.vp-paths{display:grid;grid-template-columns:1.55fr 1fr;gap:32px;align-items:start}
+.vp-story p,.vp-paths p{line-height:2.12;margin:0 0 14px}
+.vp-story aside{background:var(--tint);padding:22px;font-size:14px;border-radius:20px}
+.vp-story aside h3{margin:0 0 16px;color:var(--accent)}
+.vp-story aside p{color:var(--muted)}
+.vp-story ul{border-top:1px solid var(--line);padding:14px 18px 0 0;line-height:2.3;margin:0}
+.vp-story li::marker{color:var(--accent)}
+.vp-paths{grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+.vp-paths section{padding:22px;border:1px solid var(--line);border-radius:22px}
+.vp-paths svg{color:var(--accent);margin-bottom:10px}
+.vp-paths p{font-size:15px;color:var(--muted)}
+.vp-paths section div{display:flex;flex-wrap:wrap;gap:8px}
+.vp-paths a{background:var(--tint);padding:9px 11px;border-radius:10px;color:var(--accent);font-size:13px;font-weight:700}
+.vp-paths a:hover{outline:1px solid currentColor}
+.vp-policy{margin-top:28px}
+.vp-policy details{border-top:1px solid var(--line)}
+.vp-policy summary{cursor:pointer;padding:18px 0;font-weight:700;color:var(--ink)}
+@media(max-width:720px){
+.vp-mission,.vp-story,.vp-paths{grid-template-columns:1fr;gap:16px}
+.vp-mission img{max-width:210px;justify-self:center}
+.vp-mission div{padding-bottom:0}
+.vp-bio header img{width:64px;height:64px;border-radius:18px}
+.vp-bio span{font-size:12px}
+.vp-story p,.vp-mission p{font-size:15px}
+}
