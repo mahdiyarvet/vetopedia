@@ -43,9 +43,10 @@ export function PhotoCard({item}:{item:Item}){
 }
 export function Result({item}:{item:Item}){
   const Icon=symbols[item.kind]
+  const service=item.id==='system/vetdose'?'vetdose':item.url?.startsWith('https://vetyab.ir/')?'vetyab':null
   const external=!linkProps(item).href.startsWith('/')
   return <article className="result"><a {...linkProps(item)}>
-    {item.picture&&item.kind!=='reference'?<img alt="" loading="lazy" src={photo(item)}/>:<span className="type-icon"><Icon size={24}/></span>}
+    {service?<img className="service-logo" alt="" src={`/products/${service}.webp`}/>:item.picture&&item.kind!=='reference'?<img alt="" loading="lazy" src={photo(item)}/>:<span className="type-icon"><Icon size={24}/></span>}
     <div><small>{kinds[item.kind]} · {item.kind==='reference'?item.topic:item.category}{item.pdf?' · PDF':''}</small>
     <h3 dir="auto">{item.title}{external&&<ExternalLink size={15}/>}</h3><p dir="auto">{item.subtitle||item.info}</p></div>
   </a><Save item={item}/></article>

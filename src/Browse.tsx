@@ -89,7 +89,7 @@ export function Tools(){
 }
 export function Explore(){
   return <Page title="همه بخش‌ها" desc="برای پیدا کردن یک منبع یا انجام یک کار بالینی، از اینجا شروع کنید.">
-    <div className="directory">{sections.map(({to,icon:Icon,title,info})=><a href={at(to)} key={to}><span className="type-icon"><Icon/></span><div><h3>{title}</h3><p>{info}</p></div><ChevronLeft size={18}/></a>)}</div>
+    <div className="directory">{sections.map(({to,icon:Icon,title,info})=><a href={at(to)} key={to}>{to==='vetdose'||to==='vetyab'?<img className="type-icon" src={`/products/${to}.webp`} alt=""/>:<span className="type-icon"><Icon/></span>}<div><h3>{title}</h3><p>{info}</p></div><ChevronLeft size={18}/></a>)}</div>
   </Page>
 }
 export function About(){
