@@ -1,7 +1,7 @@
 import {useEffect, useState} from 'react'
 import {ArrowLeft, BookOpen, Calculator, ChevronLeft, Compass, Globe2, LayoutGrid, LibraryBig, MapPin, PawPrint, Pill, Stethoscope, Sun, ScanLine, FileText,FolderHeart} from 'lucide-react'
 import {recordsUrl} from './records'
-import {articles, lookup, number, handouts, references, searchURL, at, type Item} from './catalog'
+import {articles, lookup, number, handouts, references, searchURL, at, photo, type Item} from './catalog'
 import {PhotoCard, SearchBox, SectionTitle, List} from './ui'
 import ProductPreview from './ProductPreview'
 import {ProductLinks} from './ProductLanding'
@@ -14,9 +14,13 @@ const quick=[
 ]
 const suggestions=['ملوکسیکام','عروس هلندی','مایع‌درمانی','ایگوانا']
 const choices=['همه','دام کوچک','پرندگان','خزندگان','پستانداران کوچک','دام بزرگ']
+const guidePicks=['cockatiel','rabbit','african-grey','bearded-dragon','budgerigar','ball-python']
+  .map(slug=>lookup.get('guide/'+slug)).filter((item):item is Item=>!!item)
 const featured=['article/chronic-egg-laying-birds','article/reptile-uvb-lighting','article/dental-jaw-abscess-rabbits','reference/fluids'].map(key=>lookup.get(key)!)
 export const sections=[
  {to:'vetref',icon:LibraryBig,title:'VetRef Pro',info:'جست‌وجو در کتاب‌های PDF دامپزشکی'},
+ {to:'vetdose',icon:Pill,title:'وت‌دوز پرو',info:'فرمولاری و محاسبات دارویی'},
+ {to:'vetyab',icon:MapPin,title:'وت‌یاب',info:'نقشه و فهرست مراکز دامپزشکی'},
  {to:'aftercare',icon:FileText,title:'برگهٔ پس از ویزیت',info:'دستور مراقبت و زمان پیگیری'},
  {to:'articles',icon:BookOpen,title:'مقالات دانشنامه',info:number(articles.length)+' مقالهٔ فارسی'},
  {to:'drugs',icon:Pill,title:'بانک داروها',info:'فرهنگ نام‌های دارویی'},
@@ -66,18 +70,18 @@ export default function Home(){
     </section>
     <div className="wrap home">
       <section className="audience-grid" aria-label="مسیرهای سریع وتوپدیا">
-        <a className="audience-card professional" href="/explore/">
-          <span className="audience-label">برای دامپزشک‌ها</span>
-          <h2>ابزارهای بالینی، کنار دست شما</h2>
-          <p>بانک دارو، محاسبه‌گر دوز و مایعات، کتابخانهٔ رفرنس و VetRef Pro در یک مسیر سریع.</p>
-          <span className="audience-link">ورود به ابزارهای بالینی <ArrowLeft size={18}/></span>
-        </a>
-        <a className="audience-card pet-owner" href="/guides/">
-          <span className="audience-label">برای صاحبان حیوان</span>
-          <h2>مراقبت مطمئن‌تر در خانه</h2>
-          <p>راهنماهای فارسی، برگهٔ پس از ویزیت و دسترسی مستقیم به پروندهٔ آنلاین حیوان.</p>
-          <span className="audience-link">مشاهدهٔ راهنماها <ArrowLeft size={18}/></span>
-        </a>
+        <div className="audience-card professional">
+          <h2><Stethoscope/> برای دامپزشک‌ها</h2>
+          <a href="/calc/dose/">محاسبهٔ دوز دارو</a>
+          <a href="/calc/infusion/">سرعت انفوزیون</a>
+          <a href="/aftercare/">ساخت برگهٔ ویزیت</a>
+        </div>
+        <div className="audience-card pet-owner">
+          <h2><PawPrint/> برای صاحبان حیوانات</h2>
+          <a href={recordsUrl}>دیدن پرونده</a>
+          <a href="/guides/">راهنمای نگهداری</a>
+          <a href="https://vetyab.ir/map">پیدا کردن دامپزشک</a>
+        </div>
       </section>
       <section>
         <SectionTitle title="دسترسی سریع" icon={LayoutGrid} link="/explore/" text="همه بخش‌ها"/>
@@ -94,10 +98,14 @@ export default function Home(){
         </SectionTitle>
         <div className="cards">{picks.map((item:Item)=><PhotoCard key={item.id} item={item}/>)}</div>
       </section>
-      <section className="handout-band">
-        <span className="big-qr"><FolderHeart size={43}/></span><div><h2>پرونده آنلاین</h2>
-          <p>سوابق حیوان خود را در کلینیک روما، مانوک یا میراکل ببینید.</p></div>
-        <div className="care-actions"><a className="primary" href={recordsUrl}>ورود به پرونده<ChevronLeft size={17}/></a></div>
+      <section>
+        <SectionTitle title="راهنمای نگهداری حیوانات" icon={PawPrint} link="/guides/" text="همهٔ راهنماها"/>
+        <div className="guide-picks">{guidePicks.map(item=>
+          <a href={at(item.id)} key={item.id}>
+            <img loading="lazy" src={photo(item)} alt=""/>
+            <strong>{item.species}</strong>
+          </a>
+        )}</div>
       </section>
       <section className="handout-band">
         <span className="big-qr"><ScanLine size={43}/></span><div><h2>راهنمای مراقبت بعد از ویزیت</h2>

@@ -29,10 +29,11 @@ export const products = {
 export function ProductLinks(){
   return <div className="wrap product-links" aria-label="محصولات وتوپدیا">
     {(Object.keys(products) as (keyof typeof products)[]).map(id=>{
-      const {name,headline,icon:Icon}=products[id]
+      const {name,headline,english,image}=products[id]
       return <a key={id} href={`/${id}/`} className={`product-link ${id}`}>
-        <span className="product-icon"><Icon size={24}/></span>
-        <span><strong>{name}</strong><small>{headline}</small></span><ArrowLeft size={20}/>
+        <img src={image} alt="" width="150" height="134"/>
+        <span><bdi dir="ltr">{english}</bdi><strong>{name}</strong><small>{headline}</small></span>
+        <ArrowLeft size={20}/>
       </a>
     })}
   </div>
