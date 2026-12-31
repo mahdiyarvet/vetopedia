@@ -1,3 +1,4 @@
+import cases from './data/cases.json'
 import {Suspense, type ReactNode} from 'react'
 import {ArrowLeft, ArrowUpLeft, BookOpen, Download, FileText, Globe2, Info, LibraryBig, ShieldAlert, Stethoscope, Printer} from 'lucide-react'
 import {QRCodeSVG} from 'qrcode.react'
@@ -61,6 +62,18 @@ export default function Detail({item}:{item:Item}){
   </Page>
   if(item.kind==='drug')return <Drug item={item} save={save}/>
   if(item.kind==='article'){
+    const example=cases[item.id as keyof typeof cases]
+    const sensitive=example && /^(12846476|2812785|7767009|9599488|11459662|11718893|7708475|9825044-3|13208571)/.test(example.file)
+    const clinical=example && <figure className="case-photo">
+      <a href={'/cases/'+example.file} target="_blank" rel="noreferrer" aria-label="باز کردن تصویر در اندازهٔ اصلی">
+        <img src={'/cases/'+example.file} alt={example.caption} loading={sensitive?'lazy':'eager'}/>
+      </a>
+      <figcaption>{example.caption}
+        <div><a href={example.source} title={example.title} target="_blank" rel="noreferrer">منبع شکل {number(example.figure)} · <bdi>{example.author}</bdi></a>
+        <a dir="ltr" href={'https://creativecommons.org/licenses/by/'+example.license+'/'}>CC BY {example.license}</a>
+        <a href={'/cases/'+example.file} target="_blank" rel="noreferrer">اندازهٔ اصلی ↗</a></div>
+      </figcaption>
+    </figure>
     const related=articles.filter(x=>x.id!==item.id&&item.category===x.category)
       .sort((a,b)=>Number(b.topic===item.topic)-Number(a.topic===item.topic))
     const guides=handouts.filter(x=>item.title.includes(x.species!)||x.id==='guide/'+item.topic)
@@ -68,7 +81,8 @@ export default function Detail({item}:{item:Item}){
       <div className="reader-meta"><span>{item.category}</span>دکتر مهدیار رمزگویان · {date(item.time!)}
         <div>{save}<button className="outline" title="چاپ" onClick={()=>window.print()}><Printer size={18}/></button></div>
       </div>
-      <img className="reader-photo" src={photo(item)} alt={item.species||item.category} fetchPriority="high"/>
+      {example && !sensitive ? clinical : <img className="reader-photo" src={photo(item)} alt={item.species||item.category} fetchPriority="high"/>}
+      {sensitive && <details className="case-warning"><summary>مشاهدهٔ تصویر بالینی (ممکن است آزاردهنده باشد)</summary>{clinical}</details>}
       <div className="source">مقالهٔ آموزشی برای صاحبان حیوانات · {item.source}</div>
       <Suspense fallback={<p>در حال دریافت متن…</p>}><Reader item={item}/></Suspense>
       <div className="buttons">{action}<CopyText value={item.url!}>کپی لینک اصلی</CopyText></div>

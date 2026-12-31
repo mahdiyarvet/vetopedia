@@ -189,3 +189,10 @@
  .calculator-tabs a{font-size:13px;padding:6px;border:1px solid var(--line)}
 }
 @media print{.reading-options{display:none}}
+.case-photo,.case-warning{margin:0 0 16px;border:1px solid #87999855;border-radius:18px;overflow:hidden}
+.case-warning summary{padding:16px;cursor:pointer;background:#d78c2117;font-weight:700}
+.case-warning .case-photo{margin:0;border:0;border-radius:0}
+.case-photo img{display:block;width:100%;height:auto;max-height:65vh;object-fit:contain;background:#10191d}
+.case-photo figcaption{padding:14px 18px;font-size:15px;line-height:2}
+.case-photo figcaption div{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-size:13px;margin-top:8px}
+.case-photo figcaption a{text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
