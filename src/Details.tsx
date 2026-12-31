@@ -87,6 +87,13 @@ export default function Detail({item}:{item:Item}){
       <div className="source">مقالهٔ آموزشی برای صاحبان حیوانات · {item.source}</div>
       <Suspense fallback={<p>در حال دریافت متن…</p>}><Reader item={item}/></Suspense>
       <div className="buttons">{action}<CopyText value={item.url!}>کپی لینک اصلی</CopyText></div>
+      <a className="article-author" href="/about/" rel="author">
+        <img src="/images/mahdiyar.webp" width="64" height="64" loading="lazy" alt=""/>
+        <span><small>دربارهٔ نویسنده</small><strong>دکتر مهدیار رمزگویان</strong>
+          <span className="author-note">دامپزشک باغ پرندگان تهران و سازندهٔ وتوپدیا هستم. دربارهٔ سلامت و رفتار پرندگان، خزندگان و دیگر حیوانات اگزوتیک می‌نویسم.</span>
+        </span>
+        <b>بیشتر دربارهٔ من <ArrowLeft size={16}/></b>
+      </a>
       <section className="subsection"><SectionTitle title="برای مطالعه بیشتر" icon={BookOpen}/>
         <List items={[...guides.slice(0,2),...related.slice(0,2)]}/></section>
     </Page>
