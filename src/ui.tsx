@@ -1,5 +1,5 @@
 import {createContext, useContext, useState, useEffect, useRef, useId, type ReactNode} from 'react'
-import {ArrowLeft, Bookmark, Check, ChevronLeft, Copy, ExternalLink, FileText, LibraryBig, Globe2, PawPrint, Pill, Stethoscope, Calculator, Search, X, BookOpen, CornerDownLeft, type LucideIcon} from 'lucide-react'
+import {ArrowLeft, Bookmark, Check, ChevronLeft, Copy, ExternalLink, FileText, LibraryBig, Globe2, PawPrint, Pill, Stethoscope, Calculator, Search, X, BookOpen, CornerDownLeft, ScanLine, Bird, type LucideIcon} from 'lucide-react'
 import {type Item, type Kind, number, kinds, productResults, linkProps, photo, date, searchURL, at} from './catalog'
 import {find, loadBodies} from './search'
 import {go} from './navigate'
@@ -41,12 +41,29 @@ export function PhotoCard({item}:{item:Item}){
     <h3 dir="auto">{item.title}</h3></div>
   </a><Save item={item}/></article>
 }
+const serviceImages:Record<string,string> = {
+  vetdose:'/products/vetdose.webp',
+  vetyab:'/products/vetyab.webp',
+  uvb:'/products/reptile-light.svg',
+  exotics:'/products/exotics.svg',
+}
+const serviceIcons:Record<string,LucideIcon> = {vetref:LibraryBig,xray:ScanLine,birds:Bird}
+
 export function Result({item}:{item:Item}){
   const Icon=symbols[item.kind]
-  const service=item.id==='system/vetdose'?'vetdose':item.id==='system/vetyab'||item.url?.startsWith('https://vetyab.ir/')?'vetyab':null
   const external=!linkProps(item).href.startsWith('/')
+  if(item.kind==='system'){
+    const key=item.url?.startsWith('https://vetyab.ir/')?'vetyab':item.id.slice('system/'.length)
+    const logo=serviceImages[key]
+    const ServiceIcon=serviceIcons[key]||Stethoscope
+    return <article className="result service-result"><a {...linkProps(item)}>
+      <span className="service-mark" aria-hidden="true">{logo?<img src={logo} alt="" width="44" height="44" loading="lazy"/>:<ServiceIcon size={24}/>}</span>
+      <div><h3 dir="auto">{item.title}</h3><p dir="auto">{item.info}</p></div>
+      {external?<ExternalLink className="service-arrow" size={16}/>:<ChevronLeft className="service-arrow" size={18}/>}
+    </a></article>
+  }
   return <article className="result"><a {...linkProps(item)}>
-    {service?<img className="service-logo" alt="" src={`/products/${service}.webp`}/>:(item.cover||item.picture)&&item.kind!=='reference'?<img alt="" loading="lazy" src={photo(item)}/>:<span className="type-icon"><Icon size={24}/></span>}
+    {(item.cover||item.picture)&&item.kind!=='reference'?<img alt="" loading="lazy" src={photo(item)}/>:<span className="type-icon"><Icon size={24}/></span>}
     <div><small>{kinds[item.kind]} · {item.kind==='reference'?item.topic:item.category}{item.pdf?' · PDF':''}</small>
     <h3 dir="auto">{item.title}{external&&<ExternalLink size={15}/>}</h3><p dir="auto">{item.subtitle||item.info}</p></div>
   </a><Save item={item}/></article>

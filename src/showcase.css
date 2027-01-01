@@ -278,3 +278,12 @@
   .home .audience-grid .audience-card{padding:16px}
   .home .audience-card a{min-height:44px}
 }
+.result.service-result{position:relative;padding:0;border-radius:14px;box-shadow:none;background:var(--paper)}
+.result.service-result>a{display:grid;grid-template-columns:48px minmax(0,1fr) 18px;gap:12px;padding:13px 15px}
+.result.service-result .service-mark{width:48px;height:48px;display:grid;place-items:center;border-radius:12px;color:var(--accent);background:var(--tint)}
+.result.service-result .service-mark img{width:44px;height:44px;object-fit:contain;background:white;border-radius:9px}
+.result.service-result h3{margin:0;line-height:1.55;font-size:15px}
+.result.service-result p{margin:3px 0 0;font-size:13px;line-height:1.65;color:var(--muted)}
+.result.service-result .service-arrow{color:var(--accent)}
+.result.service-result:hover{border-color:var(--accent)}
+@media(max-width:480px){.result.service-result>a{gap:9px;padding:11px}}
