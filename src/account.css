@@ -115,4 +115,10 @@
  .dashboard nav button{flex-direction:column;font-size:11px}
  .account-switch button{font-size:12px}
 }
-@media(max-width:385px){.dashboard nav button svg,.dash-links svg:last-child{display:none}.dashboard nav button{font-size:10px}.dashboard .section-title{gap:8px}.role-picker label{font-size:12px}}
+@media(max-width:385px){
+ .dashboard nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .dashboard nav button{min-height:56px;padding:7px 3px;gap:4px;line-height:1.35;white-space:normal}
+ .dash-links svg:last-child{display:none}
+ .dashboard .section-title{gap:8px}
+ .role-picker label{font-size:12px}
+}
