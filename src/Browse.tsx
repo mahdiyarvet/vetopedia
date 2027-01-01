@@ -93,11 +93,11 @@ export function Browse({path,start}:{path:string,start:URLSearchParams}){
     {curated&&(savedOnly||query||active||sort)&&<button className="reset-collection" onClick={()=>update('','','',false)}>پاک کردن جست‌وجو و فیلترها</button>}
     {near&&shown.length>0&&<p className="near" role="status">موردی با همهٔ این کلمات پیدا نشد. این‌ها نزدیک‌ترین نتیجه‌ها هستند.</p>}
     {path==='saved'&&!items.length?<div className="blank"><Bookmark size={40}/><h3>هنوز چیزی نشان نکرده‌اید</h3><p>کنار مقاله، ابزار یا دارو روی نشانک بزنید تا اینجا در دسترس باشد.</p><a className="primary" href="/explore/">مرور بخش‌ها<ArrowLeft size={17}/></a></div>
-    :shown.length&&path==='articles'?<div className="cards">{shown.map(x=><PhotoCard key={x.id} item={x}/>)}</div>
+    :shown.length&&path==='articles'?<div className="cards editorial-grid">{shown.map(x=><PhotoCard key={x.id} item={x} editorial/>)}</div>
     :shown.length&&['species','guides'].includes(path)?<div className="cards species-grid">{shown.map(x=><article key={x.id} className="animal">
       <a {...linkProps(x)}><img alt="" src={photo(x)} loading="lazy"/><div><h3>{x.species}</h3><small dir="ltr">{x.subtitle}</small></div></a><Save item={x}/>
     </article>)}</div>
-    :<List items={shown} empty={active&&matches.length?<><h3>در این گروه نتیجه‌ای پیدا نشد</h3>
+    :<List items={shown} compact={path==='library'} empty={active&&matches.length?<><h3>در این گروه نتیجه‌ای پیدا نشد</h3>
       <button className="outline" onClick={()=>update(query,'')}>دیدن {number(matches.length)} مورد در همهٔ گروه‌ها<ArrowLeft size={16}/></button></>:undefined}/>}
     <More total={filtered.length} shown={limit} increase={()=>{history.replaceState({limit:limit+16},'');more(limit+16)}}/>
     {path==='systems'&&<div className="note">

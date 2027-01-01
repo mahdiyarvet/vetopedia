@@ -35,12 +35,12 @@ export function Page({title,desc,children,back,action,tab=title,narrow=false}:{t
 export function SectionTitle({title,link,text,icon:Icon,children}:{title:string,link?:string,text?:string,icon:LucideIcon,children?:ReactNode}){
   return <div className="section-title"><h2><Icon size={25} strokeWidth={1.9}/>{title}</h2>{children}{link&&<a href={link}>{text}<ArrowLeft size={18}/></a>}</div>
 }
-export function PhotoCard({item}:{item:Item}){
-  return <article className="photo-card"><a {...linkProps(item)}>
+export function PhotoCard({item,editorial=false}:{item:Item,editorial?:boolean}){
+  return <article className={editorial?'photo-card editorial-card':'photo-card'} dir={editorial?'rtl':undefined}><a {...linkProps(item)}>
     <div className="photo"><img alt="" src={photo(item).replace(/^\/photos\/(bearded-dragon-2|rabbit-1)\.webp$/,'/fast/$1.webp')} loading="lazy" decoding="async" fetchPriority="low"/></div>
     <div className="caption"><div><span>{item.category}</span>{item.time?<time>{date(item.time)}</time>:<small dir="auto">{item.source}</small>}</div>
-    <h3 dir="auto">{item.title}</h3></div>
-  </a><Save item={item}/></article>
+    <h3 dir={editorial?'rtl':'auto'}>{item.title}</h3></div>
+  </a>{!editorial&&<Save item={item}/>}</article>
 }
 const serviceImages:Record<string,string> = {
   vetdose:'/products/vetdose.webp',
@@ -60,9 +60,9 @@ export function Result({item,compact=false}:{item:Item,compact?:boolean}){
     const key=item.url?.startsWith('https://vetyab.ir/')?'vetyab':item.id.replace(/^system\//,'')
     const logo=serviceImages[key]
     const ServiceIcon=serviceIcons[key]||Stethoscope
-    return <article className="result service-result" dir="rtl"><a {...linkProps(item)}>
+    return <article className={'result service-result'+(item.cover?' result-with-cover':'')} dir="rtl"><a {...linkProps(item)}>
       <span className={key==='vetref'?'service-mark vetref-mark':'service-mark'} aria-hidden="true">
-        {logo?<img src={logo} alt="" width="44" height="44" loading="lazy"/>:key==='vetref'?<><BookOpen size={26}/><Search className="vetref-mark-search" size={16}/></>:<ServiceIcon size={24}/>}
+        {item.cover?<img src={photo(item)} alt="" width="60" height="80" loading="lazy"/>:logo?<img src={logo} alt="" width="44" height="44" loading="lazy"/>:key==='vetref'?<><BookOpen size={26}/><Search className="vetref-mark-search" size={16}/></>:<ServiceIcon size={24}/>}
       </span>
       <div><h3>{key==='vetref'?<>وت‌رف پرو <bdi dir="ltr">VetRef Pro</bdi></>:item.title}</h3>
         <p>{key==='vetref'?<>جست‌وجو در کتاب‌های <bdi dir="ltr">PDF</bdi> و پیدا کردن نام کتاب و شمارهٔ صفحه.</>:key==='vetdose'?<>فرمولاری دامپزشکی بر پایهٔ <bdi dir="ltr">Plumb’s</bdi> و <bdi dir="ltr">BSAVA</bdi>، همراه با محاسبهٔ دوز.</>:item.info}</p></div>
@@ -75,9 +75,9 @@ export function Result({item,compact=false}:{item:Item,compact?:boolean}){
     <h3 dir="auto">{item.title}{external&&<ExternalLink size={15}/>}</h3><p dir="auto">{item.subtitle||item.info}</p></div>
   </a><Save item={item}/></article>
 }
-export function List({items,empty}:{items:Item[],empty?:ReactNode}){
+export function List({items,empty,compact=false}:{items:Item[],empty?:ReactNode,compact?:boolean}){
   if(!items.length) return <div className="blank"><Search size={34}/>{empty||<><h3>نتیجه‌ای پیدا نشد</h3><p>نام کوتاه‌تر یا معادل انگلیسی را امتحان کنید.</p></>}</div>
-  return <div className="results">{items.map(item=><Result item={item} key={item.id}/>)}</div>
+  return <div className="results">{items.map(item=><Result item={item} key={item.id} compact={compact}/>)}</div>
 }
 
 export function SearchBox({popup=false}:{popup?:boolean}){

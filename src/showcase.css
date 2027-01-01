@@ -297,3 +297,18 @@
 .vetref-mark-search{position:absolute;inset:auto 6px 6px auto;box-sizing:content-box;padding:2px;border-radius:50%;background:#102e39;color:#ffda90}
 .clinical-results{margin-bottom:24px}
 @media(max-width:640px){.clinical-results{grid-template-columns:minmax(0,1fr);gap:10px}}
+.editorial-card{text-align:start;border-radius:14px}
+.editorial-card .caption{padding:14px 15px}
+.editorial-card .caption h3{margin:8px 0 0;font-size:16px;line-height:1.75;overflow-wrap:anywhere}
+.editorial-card .caption>div{flex-wrap:wrap;gap:4px 8px}
+.result.result-with-cover>a{grid-template-columns:58px minmax(0,1fr) 18px}
+.result.result-with-cover .service-mark{width:58px;height:78px;border:0;border-radius:6px;background:transparent}
+.result.result-with-cover .service-mark img{background:transparent}
+@media(max-width:600px){
+  .editorial-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+  .editorial-card>a{display:grid;grid-template-columns:clamp(86px,29%,126px) minmax(0,1fr);align-items:stretch}
+  .editorial-card .photo{aspect-ratio:auto;min-height:94px}
+  .editorial-card .photo img{width:100%;height:100%;object-fit:cover}
+  .editorial-card .caption{min-width:0;padding:10px 12px}
+  .editorial-card .caption h3{font-size:14px;margin-top:5px}
+}
