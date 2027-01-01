@@ -1,7 +1,7 @@
 import {useEffect, useState} from 'react'
 import {ArrowLeft, BookOpen, Calculator, ChevronLeft, Compass, Globe2, LayoutGrid, LibraryBig, MapPin, PawPrint, Pill, Stethoscope, Sun, ScanLine, FileText,FolderHeart} from 'lucide-react'
 import {recordsUrl} from './records'
-import {articles, lookup, number, handouts, references, searchURL, at, photo, type Item} from './catalog'
+import {articles, lookup, number, handouts, references, at, photo, type Item} from './catalog'
 import {PhotoCard, SearchBox, SectionTitle, List} from './ui'
 import ProductPreview from './ProductPreview'
 import {ProductLinks} from './ProductLanding'
@@ -12,7 +12,6 @@ const quick=[
   ['species','اطلس گونه‌ها','شناخت و مراقبت از حیوانات','animals'],
   ['library','کتابخانه','کتاب‌ها و راهنماهای بالینی','books library-art']
 ]
-const suggestions=['ملوکسیکام','عروس هلندی','مایع‌درمانی','ایگوانا']
 const choices=['همه','دام کوچک','پرندگان','خزندگان','پستانداران کوچک','دام بزرگ']
 const guidePicks=['cockatiel','rabbit','african-grey','bearded-dragon','budgerigar','ball-python']
   .map(slug=>lookup.get('guide/'+slug)).filter((item):item is Item=>!!item)
@@ -60,7 +59,6 @@ export default function Home(){
     <section className="hero">
       <div className="wrap launch-search">
         <div><h1>مرجع جامع دامپزشکی ایران</h1>
-          <div className="frequent"><span>برای نمونه</span>{suggestions.map(q=><a key={q} href={searchURL(q)}>{q}</a>)}</div>
         </div>
         <SearchBox/>
         <img src="/fast/animals-420.webp" alt="" width="420" height="280" decoding="async"/>

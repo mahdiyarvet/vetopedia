@@ -251,3 +251,30 @@
   .article-author b{grid-column:1/-1}
 }
 @media(max-width:680px){.article-author .author-note{display:block;grid-column:1/-1}}
+
+/* Homepage polish. Keep the existing section order and responsive grid. */
+.ref-launch{background:radial-gradient(ellipse at 18% 44%,#22655e,transparent 58%),linear-gradient(130deg,#133d42,#09272e);border-bottom:1px solid #ffffff20}
+.ref-launch::before{opacity:.42}
+.ref-launch .launch-copy p{line-height:1.9;max-width:48ch}
+.ref-launch .launch-kicker{border-radius:10px;gap:8px}
+.ref-launch .ref-promo{min-height:48px;border-radius:12px}
+.ref-launch .plan-link{display:inline-flex;align-items:center;min-height:44px}
+.ref-launch .preview-window{border-color:#b3dfdb4d;box-shadow:0 12px 32px #071d2980}
+.ref-launch + .product-links .product-link{border-radius:16px;box-shadow:0 3px 12px #112f3210}
+.service-ribbon{gap:10px}
+.service-ribbon>a,.service-ribbon>a:last-child{border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.service-ribbon>a:hover{background:var(--tint)}
+.service-ribbon small{font-size:12px}
+.launch-search .searchbox{border-radius:15px}
+.home .quick-card,.home .collection .cards article,.home .audience-card{border-radius:18px}
+.home .guide-picks img{border-radius:14px}
+@media(max-width:640px){
+  .ref-launch .launch-grid{padding-block:26px 22px;gap:18px}
+  .ref-launch .launch-copy p{margin-inline:auto;font-size:14px}
+  .ref-launch .launch-actions{gap:4px 14px}
+  .service-ribbon{gap:7px}
+  .service-ribbon>a{padding:10px 12px;min-height:58px}
+  .launch-search h1{font-size:21px;line-height:1.55}
+  .home .audience-grid .audience-card{padding:16px}
+  .home .audience-card a{min-height:44px}
+}
