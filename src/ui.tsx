@@ -47,7 +47,7 @@ const serviceImages:Record<string,string> = {
   uvb:'/products/reptile-light.svg',
   exotics:'/products/exotics.svg',
 }
-const serviceIcons:Record<string,LucideIcon> = {vetref:LibraryBig,xray:ScanLine,birds:Bird}
+const serviceIcons:Record<string,LucideIcon> = {xray:ScanLine,birds:Bird}
 
 export function Result({item}:{item:Item}){
   const Icon=symbols[item.kind]
@@ -56,9 +56,12 @@ export function Result({item}:{item:Item}){
     const key=item.url?.startsWith('https://vetyab.ir/')?'vetyab':item.id.slice('system/'.length)
     const logo=serviceImages[key]
     const ServiceIcon=serviceIcons[key]||Stethoscope
-    return <article className="result service-result"><a {...linkProps(item)}>
-      <span className="service-mark" aria-hidden="true">{logo?<img src={logo} alt="" width="44" height="44" loading="lazy"/>:<ServiceIcon size={24}/>}</span>
-      <div><h3 dir="auto">{item.title}</h3><p dir="auto">{item.info}</p></div>
+    return <article className="result service-result" dir="rtl"><a {...linkProps(item)}>
+      <span className={key==='vetref'?'service-mark vetref-mark':'service-mark'} aria-hidden="true">
+        {logo?<img src={logo} alt="" width="44" height="44" loading="lazy"/>:key==='vetref'?<><BookOpen size={26}/><Search className="vetref-mark-search" size={16}/></>:<ServiceIcon size={24}/>}
+      </span>
+      <div><h3>{key==='vetref'?<>وت‌رف پرو <bdi dir="ltr">VetRef Pro</bdi></>:item.title}</h3>
+        <p>{key==='vetref'?<>جست‌وجو در کتاب‌های <bdi dir="ltr">PDF</bdi> و پیدا کردن نام کتاب و شمارهٔ صفحه.</>:key==='vetdose'?<>فرمولاری دامپزشکی بر پایهٔ <bdi dir="ltr">Plumb’s</bdi> و <bdi dir="ltr">BSAVA</bdi>، همراه با محاسبهٔ دوز.</>:item.info}</p></div>
       {external?<ExternalLink className="service-arrow" size={16}/>:<ChevronLeft className="service-arrow" size={18}/>}
     </a></article>
   }
