@@ -449,5 +449,82 @@
     "title": "File:Lucertola con inizio di ricrescita di coda.jpg",
     "sensitive": false,
     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "article/infectious-stomatitis-mouth-rot-reptiles": {
+    "file": "10044692-34.jpg",
+    "caption": "استوماتیت پنیری در دهان پایتون مشبک",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10044692/",
+    "author": "Hellebuyck",
+    "license": "CC BY 4.0",
+    "figure": 35,
+    "title": "Anatomy, Physiology, and Disorders of the Spectacle, Subspectacular Space, and Its Lacrimal Drainage System in Squamates",
+    "sensitive": true,
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "article/abscesses-in-reptiles": {
+    "file": "10044692-30.jpg",
+    "caption": "آبسهٔ عفونی زیر پوشش شفاف چشم در گکوی دم‌کلفت",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10044692/",
+    "author": "Hellebuyck",
+    "license": "CC BY 4.0",
+    "figure": 31,
+    "title": "Anatomy, Physiology, and Disorders of the Spectacle, Subspectacular Space, and Its Lacrimal Drainage System in Squamates",
+    "sensitive": false,
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "article/eye-problems-in-reptiles": {
+    "file": "10044692-31.jpg",
+    "caption": "آبسهٔ دوطرفه زیر پوشش شفاف چشم در پایتون برمه‌ای",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10044692/",
+    "author": "Hellebuyck",
+    "license": "CC BY 4.0",
+    "figure": 32,
+    "title": "Anatomy, Physiology, and Disorders of the Spectacle, Subspectacular Space, and Its Lacrimal Drainage System in Squamates",
+    "sensitive": false,
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "article/pneumonia-buoyancy-disorder-aquatic-turtles": {
+    "file": "8532748-0.jpg",
+    "caption": "رادیوگرافی لاک‌پشت دریایی کمپ؛ مقایسهٔ ریهٔ طبیعی با درجات مختلف درگیری ریوی",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8532748/",
+    "author": "McNally",
+    "license": "CC BY 4.0",
+    "figure": 1,
+    "title": "Evaluation of the Respiratory Microbiome and the Use of Tracheal Lavage as a Diagnostic Tool in Kemp’s Ridley Sea Turtles (Lepidochelys kempii)",
+    "sensitive": false,
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "article/shell-fractures-turtles-tortoises": {
+    "file": "8697913-0.jpg",
+    "caption": "شکستگی و نقص لاک پشتی و شکمی در لاک‌پشت دریایی سبز پس از پاک‌سازی زخم",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8697913/",
+    "author": "Wang",
+    "license": "CC BY 4.0",
+    "figure": 1,
+    "title": "Disseminated Candidiasis and Candidemia Caused by Candida palmioleophila in a Green Sea Turtle (Chelonia mydas)",
+    "sensitive": true,
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "article/liver-lobe-torsion-rabbits": {
+    "file": "9544057-2.jpg",
+    "caption": "پیچ‌خوردگی لوب دمی کبد خرگوش در نماهای سی‌تی‌اسکن و بازسازی سه‌بعدی؛ ستاره محل پیچ‌خوردگی را نشان می‌دهد",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9544057/",
+    "author": "Leonard",
+    "license": "CC BY 4.0",
+    "figure": 3,
+    "title": "Paracostal versus ventral midline approach for caudate liver lobectomy in the rabbit",
+    "sensitive": false,
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "article/megabacteriosis-avian-gastric-yeast": {
+    "file": "4405692-2.jpg",
+    "caption": "نمای میکروسکوپی ماکرورابدوس در اسمیر مخاط پیش‌معدهٔ قناری؛ پیکان محل عامل را نشان می‌دهد",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4405692/",
+    "author": "Madani",
+    "license": "CC BY 3.0",
+    "figure": 3,
+    "title": "Concurrent atypical diffused tuberculosis and macrorhabdosis in a canary (Serinus canaria)",
+    "sensitive": false,
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
   }
 }
