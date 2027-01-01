@@ -3,6 +3,7 @@ import {ArrowLeft, Bookmark, Check, ChevronLeft, Copy, ExternalLink, FileText, L
 import {type Item, type Kind, number, kinds, productResults, linkProps, photo, date, searchURL, at} from './catalog'
 import {find, loadBodies} from './search'
 import {go} from './navigate'
+import {Syringe, Droplets, Scale, ArrowLeftRight} from 'lucide-react'
 
 export const Saved = createContext<{ids:string[],toggle:(id:string)=>void,ready:boolean}>({ids:[],toggle:()=>{},ready:false})
 export const symbols:Record<Kind,LucideIcon> = {drug:Pill,guide:FileText,book:LibraryBig,article:BookOpen,reference:Globe2,tool:Calculator,system:Stethoscope,species:PawPrint}
@@ -47,13 +48,16 @@ const serviceImages:Record<string,string> = {
   uvb:'/products/reptile-light.svg',
   exotics:'/products/exotics.svg',
 }
-const serviceIcons:Record<string,LucideIcon> = {xray:ScanLine,birds:Bird}
+const serviceIcons:Record<string,LucideIcon> = {
+  xray:ScanLine,birds:Bird,
+  'calc/dose':Syringe,'calc/infusion':Droplets,'calc/weight':Scale,'calc/convert':ArrowLeftRight,aftercare:FileText,
+}
 
-export function Result({item}:{item:Item}){
+export function Result({item,compact=false}:{item:Item,compact?:boolean}){
   const Icon=symbols[item.kind]
   const external=!linkProps(item).href.startsWith('/')
-  if(item.kind==='system'){
-    const key=item.url?.startsWith('https://vetyab.ir/')?'vetyab':item.id.slice('system/'.length)
+  if(item.kind==='system'||compact){
+    const key=item.url?.startsWith('https://vetyab.ir/')?'vetyab':item.id.replace(/^system\//,'')
     const logo=serviceImages[key]
     const ServiceIcon=serviceIcons[key]||Stethoscope
     return <article className="result service-result" dir="rtl"><a {...linkProps(item)}>

@@ -1,8 +1,8 @@
 import {useState,useContext,useEffect} from 'react'
-import {ArrowLeft, BookOpen, Droplets, Scale, Syringe, ArrowLeftRight, ArrowUpLeft, Bookmark, ChevronLeft, FileText, Globe2, LibraryBig, ShieldAlert, Stethoscope} from 'lucide-react'
+import {ArrowLeft, BookOpen, ArrowUpLeft, Bookmark, ChevronLeft, Globe2, LibraryBig, ShieldAlert, Stethoscope} from 'lucide-react'
 import {aftercare, articles, books, calculators, catalogue, domestic, glossary, handouts, kinds, linkProps, lookup, number, photo, productResults, references, systems, at, type Item} from './catalog'
 import {find, loadBodies} from './search'
-import {Filter, List, More, Page, PhotoCard, Save, Saved, SectionTitle} from './ui'
+import {Filter, List, More, Page, PhotoCard, Result, Save, Saved, SectionTitle} from './ui'
 import {sections} from './Home'
 import {Member} from './membership'
 
@@ -105,7 +105,6 @@ export function Browse({path,start}:{path:string,start:URLSearchParams}){
     </div>}
   </Page>
 }
-const toolIcons=[Syringe,Droplets,Scale,ArrowLeftRight]
 export function Tools(){
   const [query,change]=useState('')
   const entries=[...calculators,aftercare]
@@ -117,14 +116,7 @@ export function Tools(){
     </div>
     {!tools.length&&<div className="blank"><h3>ابزاری با این نام پیدا نشد</h3>
       <button className="outline" onClick={()=>change('')}>نمایش همهٔ ابزارها</button></div>}
-    <div className="tool-directory">{tools.map(item=>{
-      const Icon=toolIcons[calculators.indexOf(item)]||FileText
-      return <article key={item.id}><a href={at(item.id)}>
-        <span className="tool-number"><Icon size={24}/></span>
-        <h2>{item.title}</h2><p>{item.info}</p>
-        <span className="textlink">{item.id==='aftercare'?'ساخت برگه':'باز کردن محاسبه‌گر'}<ArrowLeft size={17}/></span>
-      </a><Save item={item}/></article>
-    })}</div>
+    <div className="results clinical-results">{tools.map(item=><Result key={item.id} item={item} compact/>)}</div>
     <div className="subsection"><SectionTitle title="ابزارهای دیگر" icon={Globe2} link="/systems/" text="همه سامانه‌ها"/>
       <List items={systems.slice(0,4)}/></div>
   </Page>

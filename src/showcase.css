@@ -295,3 +295,5 @@
 .result.service-result .vetref-mark{position:relative;background:linear-gradient(145deg,#19374b,#0d252f);color:#89ead9;border-color:#1f5360}
 .vetref-mark>svg:first-child{transform:translate(-3px,-2px)}
 .vetref-mark-search{position:absolute;inset:auto 6px 6px auto;box-sizing:content-box;padding:2px;border-radius:50%;background:#102e39;color:#ffda90}
+.clinical-results{margin-bottom:24px}
+@media(max-width:640px){.clinical-results{grid-template-columns:minmax(0,1fr);gap:10px}}
