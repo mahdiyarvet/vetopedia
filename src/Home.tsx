@@ -1,11 +1,18 @@
 import {useEffect, useState} from 'react'
-import {ArrowLeft, BookOpen, Calculator, ChevronLeft, Compass, Globe2, LibraryBig, MapPin, PawPrint, Pill, Stethoscope, Sun, ScanLine, FileText} from 'lucide-react'
+import {ArrowLeft, BookOpen, Calculator, ChevronLeft, Compass, Globe2, LayoutGrid, LibraryBig, MapPin, PawPrint, Pill, Stethoscope, Sun, ScanLine, FileText,FolderHeart} from 'lucide-react'
 import {recordsUrl} from './records'
-import {articles, lookup, number, handouts, references, at, photo, type Item} from './catalog'
+import {articles, lookup, number, handouts, references, searchURL, at, photo, type Item} from './catalog'
 import {PhotoCard, SearchBox, SectionTitle, List} from './ui'
 import ProductPreview from './ProductPreview'
 import {ProductLinks} from './ProductLanding'
 
+const quick=[
+  ['articles','دانشنامه','مرور مقاله‌های فارسی','books'],
+  ['tools','محاسبه‌گرها','دوز، مایعات و تبدیل واحد','calculator'],
+  ['species','اطلس گونه‌ها','شناخت و مراقبت از حیوانات','animals'],
+  ['library','کتابخانه','کتاب‌ها و راهنماهای بالینی','books library-art']
+]
+const suggestions=['ملوکسیکام','عروس هلندی','مایع‌درمانی','ایگوانا']
 const choices=['همه','دام کوچک','پرندگان','خزندگان','پستانداران کوچک','دام بزرگ']
 const guidePicks=['cockatiel','rabbit','african-grey','bearded-dragon','budgerigar','ball-python']
   .map(slug=>lookup.get('guide/'+slug)).filter((item):item is Item=>!!item)
@@ -28,17 +35,6 @@ export default function Home(){
   useEffect(()=>{document.title='وتوپدیا | مرجع جامع دامپزشکی ایران'},[])
   const picks=category==='همه'?featured:[...articles,...references].filter(a=>a.category===category||(category==='دام بزرگ'&&['اسب','دام سبک'].includes(a.category))).slice(0,4)
   return <>
-    <section className="wrap home-start" aria-labelledby="home-title">
-      <div className="home-find">
-        <h1 id="home-title">مرجع جامع دامپزشکی ایران</h1>
-        <p>نام بیماری، دارو یا حیوان را جست‌وجو کنید.</p>
-        <SearchBox/>
-      </div>
-      <nav className="home-routes" aria-label="شروع بر اساس نیاز">
-        <div><h2><Stethoscope size={19}/> برای دامپزشکان</h2><a href="/tools/">ابزارهای بالینی</a><a href="/library/">کتابخانه</a><a href="/aftercare/">برگهٔ ویزیت</a></div>
-        <div><h2><PawPrint size={19}/> برای صاحبان حیوانات</h2><a href="/guides/">راهنمای مراقبت</a><a href="/vetyab/">پیدا کردن دامپزشک</a><a href={recordsUrl}>پرونده آنلاین</a></div>
-      </nav>
-    </section>
     <section className="ref-launch" aria-labelledby="product-name">
       <div className="wrap launch-grid">
         <div className="launch-copy">
@@ -56,7 +52,44 @@ export default function Home(){
       </div>
     </section>
     <ProductLinks/>
+    <nav className="service-ribbon wrap" aria-label="خدمات پرکاربرد">
+      <a href={recordsUrl}><FolderHeart size={22}/><span><strong>پرونده آنلاین</strong><small>روما، مانوک و میراکل</small></span><ChevronLeft size={17}/></a>
+      <a href="/tools/"><Calculator size={22}/><span><strong>ابزارهای بالینی</strong><small>محاسبات کاربردی روزانه</small></span><ChevronLeft size={17}/></a>
+      <a href="/account/"><PawPrint size={22}/><span><strong>حساب وتوپدیا</strong><small>ورود و عضویت در سایت</small></span><ChevronLeft size={17}/></a>
+    </nav>
+    <section className="hero">
+      <div className="wrap launch-search">
+        <div><h1>مرجع جامع دامپزشکی ایران</h1>
+          <div className="frequent"><span>برای نمونه</span>{suggestions.map(q=><a key={q} href={searchURL(q)}>{q}</a>)}</div>
+        </div>
+        <SearchBox/>
+        <img src="/fast/animals-420.webp" alt="" width="420" height="280" decoding="async"/>
+      </div>
+    </section>
     <div className="wrap home">
+      <section className="audience-grid" aria-label="مسیرهای سریع وتوپدیا">
+        <div className="audience-card professional">
+          <h2><Stethoscope/> برای دامپزشک‌ها</h2>
+          <a href="/calc/dose/">محاسبهٔ دوز دارو</a>
+          <a href="/calc/infusion/">سرعت انفوزیون</a>
+          <a href="/aftercare/">ساخت برگهٔ ویزیت</a>
+        </div>
+        <div className="audience-card pet-owner">
+          <h2><PawPrint/> برای صاحبان حیوانات</h2>
+          <a href={recordsUrl}>دیدن پرونده</a>
+          <a href="/guides/">راهنمای نگهداری</a>
+          <a href="/vetyab/">وت‌یاب</a>
+        </div>
+      </section>
+      <section>
+        <SectionTitle title="دسترسی سریع" icon={LayoutGrid} link="/explore/" text="همه بخش‌ها"/>
+        <div className="quick">
+          {quick.map(([path,title,info,which])=><a href={at(path)} key={path} className={'quick-card '+which}>
+            <div><h3>{title}</h3><p>{info}</p><ArrowLeft size={22} strokeWidth={1.9}/></div>
+            <span className="art" aria-hidden="true"/>
+          </a>)}
+        </div>
+      </section>
       <section className="collection">
         <SectionTitle title="منتخب دانشنامه" icon={BookOpen} link={['دام کوچک','دام بزرگ'].includes(category)?'/library/':'/articles/'+(category==='همه'?'':'?group='+category)} text="مشاهده همه">
           <div className="tabs">{choices.map(c=><button key={c} aria-pressed={c===category} onClick={()=>choose(c)}>{c}</button>)}</div>
@@ -80,7 +113,7 @@ export default function Home(){
       </section>
       <section>
         <SectionTitle title="خدمات دامپزشکی" icon={Stethoscope} link="/systems/" text="همه سامانه‌ها"/>
-        <List items={[lookup.get('system/uvb')!]}/>
+        <List items={['vetref','vetdose','vetyab','uvb'].map(k=>lookup.get('system/'+k)!)}/>
       </section>
     </div>
   </>
